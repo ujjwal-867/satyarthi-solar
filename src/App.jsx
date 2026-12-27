@@ -256,15 +256,17 @@ function AppContent() {
               </CurtainSection>
             </main>
 
-            {/* Comprehensive Clean Footer with Direct Portal Links & Socials */}
-            <LazySection minHeight="240px">
-              <Suspense fallback={<div className="min-h-[200px]" />}>
-                <Footer 
-                  onOpenAdmin={() => setIsAdminOpen(true)} 
-                  onNavigate={navigateTo}
-                />
-              </Suspense>
-            </LazySection>
+            {/* Comprehensive Clean Footer wrapped as Final Curtain */}
+            <div className="relative z-[60] bg-[#0a1e3b] shadow-[0_-22px_50px_-12px_rgba(10,30,59,0.35)]">
+              <LazySection minHeight="160px">
+                <Suspense fallback={<div className="min-h-[160px]" />}>
+                  <Footer 
+                    onOpenAdmin={() => setIsAdminOpen(true)} 
+                    onNavigate={navigateTo}
+                  />
+                </Suspense>
+              </LazySection>
+            </div>
           </div>
         )}
       </Suspense>
