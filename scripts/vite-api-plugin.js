@@ -69,9 +69,16 @@ export function localApiPlugin() {
           if (action === "login" && req.method === "POST") {
             const body = await parseBody(req);
             const password = body.password || "";
+            const devPassword = process.env.ADMIN_DEV_PASSWORD || "";
 
-            // Check admin PIN (Default: satyarthi2026)
-            if (password === "satyarthi2026") {
+            if (!devPassword) {
+              res.statusCode = 503;
+              return res.end(JSON.stringify({
+                error: "Local dev admin password not configured. Set ADMIN_DEV_PASSWORD in your environment."
+              }));
+            }
+
+            if (password === devPassword) {
               const token = "dev_token_" + Date.now() + "_" + Math.random().toString(36).substring(2);
               const expiresAt = Math.floor(Date.now() / 1000) + 14400; // 4 hours
 
@@ -89,7 +96,7 @@ export function localApiPlugin() {
             } else {
               res.statusCode = 401;
               return res.end(JSON.stringify({
-                error: "Invalid administrative PIN. (Use 'satyarthi2026')"
+                error: "Invalid administrative password."
               }));
             }
           }

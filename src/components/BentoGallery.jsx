@@ -298,7 +298,7 @@ export function BentoGallery() {
       badgeColor: "bg-slate-900 text-white font-bold",
       span: "col-span-1 row-span-1",
       description: "Er. Satyaprakash Satyarthi conducting final commissioning quality audit on a newly installed high-efficiency rooftop solar plant.",
-      specs: ["UPNEDA Approved Vendor GKP2604066741", "Quality Tested Solar Arrays", "2,200+ kW Capacity Built", "24x7 Direct Helpline: 8112991941"]
+      specs: ["UPNEDA Approved Vendor GKP2604066741", "Quality Tested Solar Arrays", "Direct Engineering Supervision", "24x7 Direct Helpline: 8112991941"]
     },
     {
       id: "bento-gautam-solar-expo",
@@ -359,37 +359,6 @@ export function BentoGallery() {
       span: "col-span-1 row-span-1",
       description: "Detailed engineering inspection of anti-reflective tempered glass and corrosion-resistant mid and end clamps on high-wattage Mono PERC modules.",
       specs: ["Class-A Anti-Reflective Glass", "Heavy Aluminum Extrusion Clamps", "IP68 Multi-Busbar Junction Boxes", "Hailstorm & Impact Tested"]
-    },
-    {
-      id: "bento-main-hoarding-store",
-      title: "Satyarthi Solar Solution Main Highway Showroom & Store",
-      hindiTitle: "सत्यार्थी सोलर सॉल्यूशन मुख्य शोरूम - मोतीराम अड्डा देवरिया रोड",
-      category: "store",
-      categoryLabel: "Main Store • मुख्य शोरूम",
-      location: "Motiram Adda, Deoria Road, Gorakhpur (273202)",
-      oneLiner: "Motiram Adda, Deoria Rd • Main showroom, technical center & Loom Solar display hub",
-      image: "/images/brand/main-hoarding-banner.jpg",
-      badge: "Main Showroom • मोतीराम अड्डा",
-      badgeColor: "bg-[#0a1e3b] text-sky-300 font-bold border border-blue-700",
-      span: "col-span-1 md:col-span-2 row-span-1",
-      description: "Official technical center and showroom displaying high-efficiency solar modules, hybrid PCUs, and energy-efficient home appliances on Deoria Road highway.",
-      specs: ["UPNEDA Approved Vendor GKP2604066741", "Loom Solar & Fujiyama Display Hub", "Deoria Road Highway Access", "Free Technical Consultation"],
-      googleMapLink: businessData.googleMapLink
-    },
-    {
-      id: "bento-solar-electronics-brochure",
-      title: "Solar + 5-Star Home Appliances Official Mega Brochure",
-      hindiTitle: "सोलर लगायें बिजली बिल शून्य करें - 24+ ब्रांड्स ब्रोशर",
-      category: "store",
-      categoryLabel: "Official Brochure • ब्रोशर व ब्रांड्स",
-      location: "Gorakhpur & Purvanchal Distribution",
-      oneLiner: "Official Rate Sheet • Comprehensive catalogue of 24+ solar & appliance brands",
-      image: "/images/quotations/solar-electronics-brochure.jpg",
-      badge: "24+ Brands • ब्रोशर 2026",
-      badgeColor: "bg-blue-600 text-white font-bold",
-      span: "col-span-1 md:col-span-2 row-span-1",
-      description: "Complete mega brochure showcasing 12+ Solar Brands (Tata Power, Adani, Waaree, Loom Solar, Havells, Vikram, UTL) and 12+ Appliance Brands.",
-      specs: ["₹1,08,000 Govt Subsidy Guidance", "300 Units Free Power per Month", "Bank Loan at 6-7% Interest", "25 Yrs Performance Warranty"]
     }
   ], []);
 
@@ -443,7 +412,7 @@ export function BentoGallery() {
                 highlightWords={["Installation", "Gallery"]}
               />
               <span className="block text-base sm:text-lg font-bold text-slate-600 mt-1 font-hindi">
-                2500+ संतुष्ट परिवार • प्रत्यक्ष साइट्स व स्थापना फोटो
+                गोरखपुर व पूर्वांचल • प्रत्यक्ष साइट्स व स्थापना फोटो
               </span>
             </h2>
           </div>
@@ -454,41 +423,6 @@ export function BentoGallery() {
             </p>
           </div>
         </div>
-
-        {/* Executive Gallery Summary Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-6 p-5 sm:p-6 bg-slate-50 border border-slate-200 rounded-3xl"
-        >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-blue-900 font-bold text-xs uppercase tracking-wider">
-                <Camera className="w-4 h-4 text-blue-600" />
-                <span>Field Documentation & Engineering Portfolio • प्रत्यक्ष साइट्स</span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Every photograph in this gallery showcases a live, operational solar installation engineered by <strong>Satyarthi Solar Solution</strong> across Gorakhpur and Purvanchal. Built to MNRE/UPNEDA specifications under the personal supervision of <strong>Er. Satya Prakash Satyarthi</strong> (Vendor Code: <strong>GKP2604066741</strong>), all systems feature 150 km/h wind-tested hot-dip galvanized steel, net-metering synchronization with UPPCL, and tier-1 Mono PERC/TOPCon modules with a 25-year performance warranty.
-              </p>
-            </div>
-            <div className="grid grid-cols-3 gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 md:border-l border-slate-200 md:pl-6 text-center">
-              <div>
-                <div className="text-lg sm:text-xl font-black text-blue-900">2,500+</div>
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Sites Built</div>
-              </div>
-              <div>
-                <div className="text-lg sm:text-xl font-black text-emerald-600">100%</div>
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Real Photos</div>
-              </div>
-              <div>
-                <div className="text-lg sm:text-xl font-black text-blue-700">150 km/h</div>
-                <div className="text-[10px] text-slate-500 font-semibold uppercase">Storm-Proof</div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
 
         {/* Filter Navigation Tabs */}
         <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-2 scrollbar-none">
@@ -579,7 +513,7 @@ export function BentoGallery() {
           </div>
         </div>
 
-        {/* Bento Trust Metrics Ribbon (Updated to 2500+ Happy Clients) */}
+        {/* Bento Trust Metrics Ribbon */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -588,13 +522,13 @@ export function BentoGallery() {
           className="mt-6 sm:mt-8 bg-white border border-slate-300 rounded-3xl p-6 sm:p-8 shadow-xl grid grid-cols-2 lg:grid-cols-4 gap-6 text-center"
         >
           <motion.div whileHover={{ y: -2 }} className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-black text-blue-900">2500+ Clients</div>
-            <div className="text-xs text-slate-900 font-bold">Happy Clients • संतुष्ट परिवार</div>
+            <div className="text-2xl sm:text-3xl font-black text-blue-900">UPNEDA EPC</div>
+            <div className="text-xs text-slate-900 font-bold">Govt Empanelled • कोड: GKP2604066741</div>
             <p className="text-[11px] text-slate-700 font-medium">Residential & Commercial Plants</p>
           </motion.div>
           <motion.div whileHover={{ y: -2 }} className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-black text-blue-700">2,200+ kW</div>
-            <div className="text-xs text-slate-900 font-bold">Installed Capacity • क्षमता</div>
+            <div className="text-2xl sm:text-3xl font-black text-blue-700">25 Years</div>
+            <div className="text-xs text-slate-900 font-bold">Panel Warranty • वारंटी</div>
             <p className="text-[11px] text-slate-700 font-medium">Across Gorakhpur & Eastern UP</p>
           </motion.div>
           <motion.div whileHover={{ y: -2 }} className="space-y-1">

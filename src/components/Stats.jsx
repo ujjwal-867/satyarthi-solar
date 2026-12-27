@@ -11,20 +11,20 @@ import {
 function Stats() {
   const bilingualStats = [
     { 
-      value: "2,500+", 
-      suffix: "Clients", 
-      en: "Happy Clients", 
-      hi: "2,500+ संतुष्ट परिवार", 
-      desc: "Purvanchal & Gorakhpur",
+      value: "Purvanchal", 
+      suffix: "Service", 
+      en: "Regional EPC", 
+      hi: "गोरखपुर व पूर्वांचल सेवा", 
+      desc: "Gorakhpur & UP East",
       icon: Users,
       iconStyle: "bg-[#0a1e3b] text-sky-400"
     },
     { 
-      value: "2,200+", 
-      suffix: "kW", 
-      en: "Solar Capacity", 
-      hi: "सोलर क्षमता स्थापित", 
-      desc: "Rooftops Across UP",
+      value: "6–7%", 
+      suffix: "Bank Loan", 
+      en: "Easy Solar EMI", 
+      hi: "आसान बैंक लोन सुविधा", 
+      desc: "JanSamarth Portal",
       icon: Sun,
       iconStyle: "bg-blue-600 text-white"
     },

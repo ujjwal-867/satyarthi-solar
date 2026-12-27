@@ -33,7 +33,7 @@ function Testimonials() {
               className="inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 hover:border-blue-300 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition cursor-pointer"
             >
               <Star className="w-3.5 h-3.5 fill-blue-600 text-blue-600" />
-              <span>4.9 / 5 Google Rating • 2,500+ Clients Across UP ↗</span>
+              <span>Verified Customer Feedback • Purvanchal, UP ↗</span>
             </a>
 
             <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -42,7 +42,7 @@ function Testimonials() {
                 highlightWords={["Customers", "Uttar", "Pradesh"]}
               />
               <span className="block text-sm sm:text-base font-bold text-slate-600 mt-1 font-hindi">
-                2,500+ संतुष्ट परिवार • वास्तविक ग्राहक अनुभव
+                सत्यार्थी सोलर सॉल्यूशन • वास्तविक ग्राहक अनुभव
               </span>
             </h2>
           </div>
@@ -146,7 +146,7 @@ function Testimonials() {
                 className="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-blue-900/30 transition cursor-pointer"
               >
                 <MapPin className="w-4 h-4 text-white" />
-                <span>Verified Google Reviews (★ 4.9 • 2500+ Clients)</span>
+                <span>Read Google Reviews on Maps</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </motion.a>
 

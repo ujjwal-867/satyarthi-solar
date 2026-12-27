@@ -8,10 +8,7 @@ import {
   Zap 
 } from "lucide-react";
 import {
-  ExpressiveKineticText,
-  CollaborativeCursorsOverlay,
-  InteractiveZapBurstButton,
-  LiveActivityStreamBadge
+  ExpressiveKineticText
 } from "./MotionEffects";
 
 export default function Services() {
@@ -76,28 +73,6 @@ export default function Services() {
 
   return (
     <section id="services" className="pt-6 pb-6 sm:pt-8 sm:pb-8 bg-slate-50/60 text-slate-900 border-t border-slate-200/80 relative overflow-hidden">
-      {/* Real-Time Collaborative Engineering Cursors */}
-      <CollaborativeCursorsOverlay
-        cursors={[
-          {
-            name: "Er. Satyaprakash",
-            badge: "Turnkey EPC Design",
-            color: "bg-blue-600 text-white",
-            pathX: ["5%", "19%", "12%", "5%"],
-            pathY: ["18%", "45%", "72%", "18%"],
-            duration: 16
-          },
-          {
-            name: "Agro VFD Team",
-            badge: "15HP Chakki Live",
-            color: "bg-emerald-600 text-white",
-            pathX: ["85%", "72%", "80%", "85%"],
-            pathY: ["24%", "58%", "32%", "24%"],
-            duration: 19
-          }
-        ]}
-      />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header: Clean Asymmetric Editorial Layout */}
@@ -144,12 +119,9 @@ export default function Services() {
                       <Icon className="w-6 h-6" />
                     </motion.div>
 
-                    <div className="flex items-center gap-2">
-                      <InteractiveZapBurstButton initialCount={service.likes} label="Active" />
-                      <span className="text-xl font-black text-slate-400 group-hover:text-blue-600 transition-colors font-mono">
-                        {service.number}
-                      </span>
-                    </div>
+                    <span className="text-xl font-black text-slate-400 group-hover:text-blue-600 transition-colors font-mono">
+                      {service.number}
+                    </span>
                   </div>
 
                   <h3 className="text-lg font-black text-slate-900 group-hover:text-blue-900 transition-colors leading-snug">

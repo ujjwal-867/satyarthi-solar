@@ -10,23 +10,9 @@ function FloatingWhatsApp() {
   return (
     <>
       {/* =====================================================================
-          DESKTOP & TABLET (sm+): Left-Side Floating Vertical Stack
+          DESKTOP & TABLET (sm+): Single Clean Floating WhatsApp Button
       ===================================================================== */}
-      <aside aria-label="Quick contact links" className="hidden sm:flex fixed bottom-6 left-5 z-40 flex-col items-center gap-2.5">
-        {/* 1. Floating Direct Call Button */}
-        <a
-          href={`tel:${businessData.phone[0]}`}
-          className="group relative flex items-center justify-center w-12 h-12 bg-blue-600 hover:bg-blue-500 text-white rounded-full shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white cursor-pointer"
-          aria-label="Call 24x7 Helpline"
-          title={`Call 24×7: +91 ${businessData.phone[0]}`}
-        >
-          <Phone className="w-5 h-5 text-white" />
-          <span className="absolute left-14 bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow-md pointer-events-none">
-            Call: +91 {businessData.phone[0]}
-          </span>
-        </a>
-
-        {/* 2. Floating WhatsApp 24x7 Button */}
+      <aside aria-label="Quick contact links" className="hidden sm:flex fixed bottom-6 left-5 z-40">
         <a
           href={whatsappHref}
           target="_blank"
@@ -38,36 +24,6 @@ function FloatingWhatsApp() {
           <MessageCircle className="w-7 h-7 fill-white" />
           <span className="absolute left-15 bg-[#0a1e3b] text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow-md pointer-events-none">
             WhatsApp 24×7 Live
-          </span>
-        </a>
-
-        {/* 3. Floating Instagram Button */}
-        <a
-          href={businessData.instagramUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="group relative flex items-center justify-center w-11 h-11 bg-[#0a1e3b] hover:bg-[#0f284f] text-white rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-sky-400 cursor-pointer"
-          aria-label="Follow on Instagram"
-          title="Instagram Profile"
-        >
-          <InstagramIcon className="w-5 h-5 text-sky-300" />
-          <span className="absolute left-13 bg-slate-900 text-sky-300 text-[11px] font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow-md pointer-events-none">
-            Instagram: @satyarthi_solar_solution.gkp
-          </span>
-        </a>
-
-        {/* 4. Floating Facebook Button */}
-        <a
-          href={businessData.facebookUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="group relative flex items-center justify-center w-11 h-11 bg-blue-700 hover:bg-blue-600 text-white rounded-full shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white cursor-pointer"
-          aria-label="Connect on Facebook"
-          title="Facebook Page"
-        >
-          <FacebookIcon className="w-5 h-5 text-white" />
-          <span className="absolute left-13 bg-slate-900 text-sky-300 text-[11px] font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow-md pointer-events-none">
-            Facebook: Satyarthi Solar Solutions
           </span>
         </a>
       </aside>

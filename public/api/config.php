@@ -34,12 +34,12 @@ define('DB_PASS', getenv('DB_PASS') ?: '');
 define('DB_NAME', getenv('DB_NAME') ?: '');
 
 // 5. Admin Authentication & Cryptographic Hashing
-// Salt for SHA-256 fallback (Can also be overridden by env variable)
-define('ADMIN_SALT', getenv('ADMIN_SALT') ?: 'solar_satyarthi_secure_salt_2026');
+// Salt for SHA-256 fallback (must be configured via environment variable if used)
+define('ADMIN_SALT', getenv('ADMIN_SALT') ?: '');
 
-// Stored SHA-256 hash for default admin password (satyarthi2026 + salt)
-// Or standard bcrypt hash starting with $2y$
-define('ADMIN_PASSWORD_HASH', getenv('ADMIN_PASSWORD_HASH') ?: '39a5cfeed284dfba473ea3b101f398312f9d8b41755f2c7b1df7ec94d8dc3efc');
+// Stored password hash (bcrypt starting with $2y$ or salted SHA-256)
+// MUST be set via ADMIN_PASSWORD_HASH environment variable on the server
+define('ADMIN_PASSWORD_HASH', getenv('ADMIN_PASSWORD_HASH') ?: '');
 
 // Session Expiration Time (4 Hours)
 define('SESSION_LIFETIME_SECONDS', 14400);
@@ -99,13 +99,15 @@ function verify_admin_password($inputPassword) {
     if (empty($inputPassword)) return false;
 
     $storedHash = ADMIN_PASSWORD_HASH;
+    if (empty($storedHash)) return false;
 
     // 1. Check if bcrypt
     if (strpos($storedHash, '$2') === 0) {
         return password_verify($inputPassword, $storedHash);
     }
 
-    // 2. Salted SHA-256 with constant-time comparison
+    // 2. Salted SHA-256 with constant-time comparison (requires ADMIN_SALT)
+    if (empty(ADMIN_SALT)) return false;
     $computedHash = hash('sha256', $inputPassword . ADMIN_SALT);
     return hash_equals($storedHash, $computedHash);
 }

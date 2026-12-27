@@ -40,7 +40,9 @@ api/data/*.json
 *.docx
 *.pptx
 satyarthi_solar_internship_presentation.pptx
-satyarthi_solar_internship_report.docx
+satyarthi_solar_internship_report.*
+satyarthi_solar_viva_presentation_script.*
+satyarthi_solar_viva_defense_and_tech_stack_guide.*
 satyarthi_solar_offer_letter.*
 satyarthi_solar_internship_certificate.*
 

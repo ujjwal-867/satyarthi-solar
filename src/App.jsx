@@ -2,16 +2,19 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import BrandHeadlineTicker from "./components/BrandHeadlineTicker";
 import Hero from "./components/Hero";
-import Stats from "./components/Stats";
-import PortalNavigationHub from "./components/PortalNavigationHub";
+import CurtainSection from "./components/CurtainSection";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import LazySection from "./components/LazySection";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { LanguageProvider } from "./context/LanguageContext";
 
 // Lazy-loaded Below-the-Fold Sections (Dramatically accelerates initial phone page load)
+const Calculator = lazy(() => import("./components/Calculator"));
+const BentoGallery = lazy(() => import("./components/BentoGallery"));
+const HowItWorks = lazy(() => import("./components/HowItWorks"));
 const Services = lazy(() => import("./components/Services"));
 const Testimonials = lazy(() => import("./components/Testimonials"));
+const FAQ = lazy(() => import("./components/FAQ"));
 const Contact = lazy(() => import("./components/Contact"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -78,7 +81,7 @@ function AppContent() {
       "/on-grid": "PM Surya Ghar On-Grid Solar in Gorakhpur (Up to ₹1,08,000 Subsidy) | Satyarthi Solar",
       "/off-grid": "Off-Grid Solar & Aata Chakki Price List in Gorakhpur & UP | Satyarthi Solar",
       "/appliances": "Solar Smart Appliances & Electronics Showroom in Motiram Adda Gorakhpur | Satyarthi Solar",
-      "/gallery": "2500+ Real Solar Installation Sites in Gorakhpur & Purvanchal | Satyarthi Solar",
+      "/gallery": "Real Solar Installation Sites in Gorakhpur & Purvanchal | Satyarthi Solar",
       "/certificates": "UPNEDA Empanelled Solar Vendor Certificates (Code: GKP2604066741) | Satyarthi Solar"
     };
 
@@ -135,7 +138,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between pb-14 sm:pb-0">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between pb-14 sm:pb-0">
       {/* Persistent Global Navigation Panel across Every Window (Desktop + 1-Tap Mobile Strip) */}
       <Navbar 
         onOpenAdmin={() => setIsAdminOpen(true)} 
@@ -193,43 +196,84 @@ function AppContent() {
             {/* Website Master Headline Bar: Primary Dealer of All Leading Solar Brands */}
             <BrandHeadlineTicker />
 
-            {/* Main Content Sections - Strictly Highlighted Points & Contact */}
-            <main>
-              {/* Strictly Solar Hero with 6-Button Portal Dock & Real Site Slider */}
-              <Hero 
-                onNavigate={navigateTo} 
-                onOpenCalculator={() => setIsCalculatorOpen(true)}
-              />
+            {/* Main Content Sections - Section Stacking & Curtain Reveal */}
+            <main className="relative">
+              {/* Sticky Base Layer on Desktop/Tablet so Calculator Curtain Glides Over Hero */}
+              <div className="md:sticky md:top-16 z-0">
+                <Hero 
+                  onNavigate={navigateTo} 
+                  onOpenCalculator={() => setIsCalculatorOpen(true)}
+                />
+              </div>
 
-              {/* Concise Verified Statistics (2500+ Happy Clients) */}
-              <Stats />
+              {/* 1. Interactive Solar Subsidy & ROI Calculator Curtain */}
+              <CurtainSection zIndex={10} bgClass="bg-white">
+                <LazySection anchorId="calculator" minHeight="560px">
+                  <Suspense fallback={<div className="min-h-[500px]" />}>
+                    <Calculator
+                      onSelectQuote={(quoteData) => {
+                        setPrefilledQuote(quoteData);
+                        const el = document.querySelector("#contact");
+                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                      }}
+                    />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
 
-              {/* 6-Portal Compact Bento Action Cards (Single-Line on Desktop) */}
-              <PortalNavigationHub 
-                onNavigate={navigateTo} 
-                onOpenCalculator={() => setIsCalculatorOpen(true)}
-              />
+              {/* 2. Real Rooftop Projects Curtain */}
+              <CurtainSection zIndex={20} bgClass="bg-white">
+                <LazySection anchorId="gallery" minHeight="520px">
+                  <Suspense fallback={<div className="min-h-[480px]" />}>
+                    <BentoGallery />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
 
-              {/* Condensed Core Solar EPC Pillars (Residential, Commercial, Solar Aata Chakki) */}
-              <LazySection anchorId="services" minHeight="420px">
-                <Suspense fallback={<div className="min-h-[380px]" />}>
-                  <Services onNavigate={navigateTo} />
-                </Suspense>
-              </LazySection>
+              {/* 3. How Rooftop Solar Works Curtain */}
+              <CurtainSection zIndex={30} bgClass="bg-slate-50">
+                <LazySection anchorId="how-it-works" minHeight="340px">
+                  <Suspense fallback={<div className="min-h-[300px]" />}>
+                    <HowItWorks />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
 
-              {/* Google Reviews & Real Purvanchal Client Ratings */}
-              <LazySection anchorId="testimonials" minHeight="420px">
-                <Suspense fallback={<div className="min-h-[380px]" />}>
-                  <Testimonials />
-                </Suspense>
-              </LazySection>
+              {/* 4. Core Solar EPC Pillars Curtain */}
+              <CurtainSection zIndex={40} bgClass="bg-slate-50">
+                <LazySection anchorId="services" minHeight="420px">
+                  <Suspense fallback={<div className="min-h-[380px]" />}>
+                    <Services onNavigate={navigateTo} />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
 
-              {/* High-Converting Lead Generation & Free Site Survey Booking */}
-              <LazySection anchorId="contact" minHeight="550px">
-                <Suspense fallback={<div className="min-h-[500px]" />}>
-                  <Contact prefilledData={prefilledQuote} />
-                </Suspense>
-              </LazySection>
+              {/* 5. Customer Reviews Curtain */}
+              <CurtainSection zIndex={50} bgClass="bg-slate-50">
+                <LazySection anchorId="testimonials" minHeight="420px">
+                  <Suspense fallback={<div className="min-h-[380px]" />}>
+                    <Testimonials />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
+
+              {/* 6. Frequently Asked Questions Curtain */}
+              <CurtainSection zIndex={60} bgClass="bg-white">
+                <LazySection anchorId="faq" minHeight="420px">
+                  <Suspense fallback={<div className="min-h-[380px]" />}>
+                    <FAQ />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
+
+              {/* 7. Lead Generation & Free Site Survey Curtain */}
+              <CurtainSection zIndex={70} bgClass="bg-slate-50">
+                <LazySection anchorId="contact" minHeight="550px">
+                  <Suspense fallback={<div className="min-h-[500px]" />}>
+                    <Contact prefilledData={prefilledQuote} />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
             </main>
 
             {/* Comprehensive Clean Footer with Direct Portal Links & Socials */}

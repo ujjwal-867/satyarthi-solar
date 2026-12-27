@@ -62,7 +62,7 @@ function Certificates({ isStandalonePage = false }) {
           "LOOM SOLAR AUTHORIZED DEALER",
           "FUJIYAMA SOLAR PARTNER",
           "AMAZE AUTHORIZED CHANNEL",
-          "2500+ VERIFIED INSTALLATIONS"
+          "UPNEDA EMPANELLED VENDOR"
         ]}
       />
 

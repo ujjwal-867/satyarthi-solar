@@ -77,7 +77,7 @@ export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, on
             <div className="flex flex-wrap items-center justify-center gap-2">
               <div className="inline-flex items-center gap-2 bg-blue-500/20 text-sky-300 border border-blue-400/30 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                <span>Official Government Subsidy Portal 2026 • 2500+ Happy Clients</span>
+                <span>Official Government Subsidy Portal 2026 • UPNEDA Empanelled</span>
               </div>
               <LiveActivityStreamBadge dark />
             </div>
@@ -324,7 +324,7 @@ export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, on
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-sky-100">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0" />
-                <span>UPNEDA Verified Empanelled EPC • 2500+ Happy Clients Across UP.</span>
+                <span>UPNEDA Verified Empanelled EPC • Gorakhpur & Purvanchal, UP.</span>
               </div>
               <button
                 type="button"

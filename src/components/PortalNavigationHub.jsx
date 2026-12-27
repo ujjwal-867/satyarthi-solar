@@ -71,7 +71,7 @@ export default function PortalNavigationHub({ onNavigate, onOpenCalculator }) {
       id: "gallery",
       title: "Real Works & Sites",
       titleHi: "साइट फोटो गैलरी",
-      badge: "2,500+ Sites",
+      badge: "Site Photos",
       badgeColor: "bg-emerald-100 text-emerald-950 border-emerald-300",
       info: "Pergolas & High-Rise GI Structures in UP",
       icon: Camera,

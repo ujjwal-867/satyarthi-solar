@@ -12,12 +12,12 @@ import {
   Clock, 
   ShieldCheck,
   Building2,
-  PhoneCall
+  PhoneCall,
+  AlertCircle
 } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "./SocialIcons";
 import {
-  ExpressiveKineticText,
-  InteractiveZapBurstButton
+  ExpressiveKineticText
 } from "./MotionEffects";
 
 function Contact({ prefilledData }) {
@@ -35,6 +35,7 @@ function Contact({ prefilledData }) {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submittedLead, setSubmittedLead] = useState(null);
 
   // Sync when user applies an estimate from the Solar Calculator Modal or District Hub
@@ -132,6 +133,7 @@ function Contact({ prefilledData }) {
     }
 
     setIsSubmitting(true);
+    setSubmitError("");
 
     const newLead = {
       id: "LEAD-" + Date.now(),
@@ -156,58 +158,43 @@ function Contact({ prefilledData }) {
       console.error("Local storage error:", err);
     }
 
-    // 2. Dispatch Email Notification to satyarthisolarsolution@gmail.com (Works on Vercel & Static Hosting)
-    const emailPromise = fetch(`https://formsubmit.co/ajax/${businessData.email}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: JSON.stringify({
-        _subject: `New Solar Lead: ${newLead.name} (+91 ${newLead.phone}) - ${newLead.location}`,
-        _template: "table",
-        _captcha: "false",
-        Lead_ID: newLead.id,
-        Customer_Name: newLead.name,
-        Mobile_Number: `+91 ${newLead.phone}`,
-        Customer_Email: newLead.email || "Not provided",
-        District: newLead.location,
-        Interested_Service: newLead.service,
-        Monthly_Bill: newLead.bill ? `₹${newLead.bill}` : "Not provided",
-        Roof_Area: newLead.roofArea ? `${newLead.roofArea} sq ft` : "Not provided",
-        Customer_Message: newLead.message || "None",
-        Direct_WhatsApp_Link: `https://wa.me/91${newLead.phone}`,
-        Office_Helpline: `+91 ${businessData.officeNumber} / +91 ${businessData.phone[0]}`
-      })
-    }).catch(() => {});
-
-    // 3. Also POST to PHP API endpoint (for cPanel hosting database & server mail)
-    const phpPromise = fetch("/api/lead.php", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newLead)
-    }).catch(() => {});
-
-    await Promise.allSettled([emailPromise, phpPromise]);
-
-    // 4. Trigger confetti celebration
+    // 2. POST to PHP API endpoint and verify actual receipt before showing "sent"
+    let serverReceived = false;
+    let serverErrorMsg = "";
     try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 }
+      const res = await fetch("/api/lead.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newLead)
       });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        serverReceived = true;
+      } else {
+        serverErrorMsg = data.error || "Unable to confirm server receipt right now.";
+      }
     } catch {
-      // ignore
+      serverErrorMsg = "Could not reach the server. Please send your inquiry via WhatsApp or call us directly.";
     }
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
     setSubmittedLead(newLead);
+    setIsSubmitting(false);
 
-    // 5. Automatically launch WhatsApp with pre-filled lead details so information goes straight to WhatsApp & Email!
-    const waText = buildWhatsAppMessage(newLead);
-    window.open(`https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent(waText)}`, "_blank");
+    if (serverReceived) {
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      } catch {
+        // ignore
+      }
+      setIsSubmitted(true);
+    } else {
+      setIsSubmitted(false);
+      setSubmitError(serverErrorMsg);
+    }
   };
 
   const openWhatsAppLead = (targetNumber = businessData.whatsapp[0]) => {
@@ -263,9 +250,8 @@ function Contact({ prefilledData }) {
               <div className="relative z-10 flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900">Company Information</h3>
-                  <span className="text-xs text-blue-900 font-semibold">2500+ Happy Families in Purvanchal</span>
+                  <span className="text-xs text-blue-900 font-semibold">UPNEDA Empanelled Solar EPC in Purvanchal</span>
                 </div>
-                <InteractiveZapBurstButton initialCount={264} label="24×7" />
               </div>
 
               <div className="space-y-3.5 text-sm relative z-10">
@@ -432,23 +418,21 @@ function Contact({ prefilledData }) {
                   Thank You, {submittedLead?.name}!
                 </h3>
                 <p className="text-base font-bold text-blue-900 font-hindi">
-                  धन्यवाद! आपका कोटेशन अनुरोध ईमेल और व्हाट्सएप पर भेज दिया गया है।
+                  धन्यवाद! आपका कोटेशन अनुरोध सफलतापूर्वक प्राप्त हो गया है।
                 </p>
 
-                <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-100 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-700">
-                  <span>✅ Email Sent: {businessData.email}</span>
-                  <span>•</span>
-                  <span>✅ WhatsApp: +91 {businessData.whatsapp[0]}</span>
+                <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-800">
+                  <span>✅ Inquiry Received (Ref: {submittedLead?.id})</span>
                 </div>
 
-                {/* Instant WhatsApp & Email Dispatch Actions */}
+                {/* Optional Instant WhatsApp & Call Actions */}
                 <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 max-w-lg mx-auto text-left space-y-3">
                   <div className="flex items-center gap-2 text-blue-950 font-bold text-sm">
                     <MessageCircle className="w-4 h-4 text-blue-700" />
-                    <span>Direct WhatsApp & Email Confirmation</span>
+                    <span>Want a faster response? Connect directly</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Your details have been automatically forwarded. You can also tap below to message our Primary Helpline, Office Number ({businessData.officeNumber}), or send a direct copy via your Email app:
+                    Your inquiry is saved with our team. You can also message our Primary Helpline, Office Number ({businessData.officeNumber}), or send a copy via Email:
                   </p>
 
                   <div className="grid sm:grid-cols-2 gap-2.5">
@@ -535,6 +519,35 @@ function Contact({ prefilledData }) {
                     Enter your details to calculate subsidy and receive a custom engineering quotation.
                   </p>
                 </div>
+
+                {submitError && (
+                  <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-3 text-left">
+                    <div className="flex items-start gap-2.5 text-amber-950">
+                      <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                      <div className="text-xs sm:text-sm">
+                        <p className="font-bold">Form could not be sent to the server</p>
+                        <p className="text-amber-900 mt-0.5">{submitError}</p>
+                      </div>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openWhatsAppLead(businessData.whatsapp[0])}
+                        className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" />
+                        <span>Send via WhatsApp (+91 {businessData.whatsapp[0]})</span>
+                      </button>
+                      <a
+                        href={`tel:${businessData.phone[0]}`}
+                        className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <PhoneCall className="w-4 h-4 text-sky-400 shrink-0" />
+                        <span>Call +91 {businessData.phone[0]}</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   {/* Name */}

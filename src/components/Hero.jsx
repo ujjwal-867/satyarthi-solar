@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { businessData } from "../data/businessData";
 import { 
   ShieldCheck, 
@@ -10,55 +9,11 @@ import {
   MapPin, 
   UserCheck, 
   MessageCircle, 
-  Calculator,
-  ChevronDown,
-  Box,
-  Sun
+  Calculator
 } from "lucide-react";
-import {
-  ExpressiveKineticText,
-  InteractiveZapBurstButton
-} from "./MotionEffects";
+import { ExpressiveKineticText } from "./MotionEffects";
 
-// Real Gorakhpur Site Slides rotating in the Hero Section
-const HERO_SLIDES = [
-  {
-    image: "/images/brand/landing-hero-bg.jpg",
-    title: "High-Efficiency Solar Array",
-    location: "Gorakhpur & Purvanchal Hub",
-    hindi: "उच्च दक्षता सोलर प्लांट • 25 वर्ष वारंटी"
-  },
-  {
-    image: "/images/projects/team-saketpuri-pergola.jpg",
-    title: "Elevated Rooftop Pergola Plant",
-    location: "Saketpuri Colony, Rajendra Nagar",
-    hindi: "साकेतपुरी कॉलोनी • एलिवेटेड रूफटॉप सोलर"
-  },
-  {
-    image: "/images/projects/engineer-on-solar-roof.jpg",
-    title: "Er. Satyaprakash On-Site Engineering",
-    location: "Live Installation Site, Gorakhpur",
-    hindi: "इंजीनियर सत्यप्रकाश सत्यार्थी • ऑन-साइट निरीक्षण"
-  },
-  {
-    image: "/images/projects/elevated-solar-railvihar.jpg",
-    title: "Heavy-Duty High-Rise Rooftop Solar",
-    location: "Railvihar Ph-2, Shatabdipuram",
-    hindi: "रेलविहार फेज-2 • आंधी-रोधी जी.आई. स्ट्रक्चर"
-  },
-  {
-    image: "/images/projects/fertilizer-colony-completed-array.jpg",
-    title: "Grouted Pillar Elevated Solar Array",
-    location: "Fertilizer Colony, Gorakhpur",
-    hindi: "फर्टिलाइजर कॉलोनी • कंक्रीट पिलर रूफटॉप प्लांट"
-  },
-  {
-    image: "/images/projects/happy-client-jangl-ramgarh.jpg",
-    title: "Verified Satisfied Homeowner Plant",
-    location: "Jangl Ramgarh, Deoria Road (273202)",
-    hindi: "जंगल रामगढ़ देवरिया रोड • खुशहाल उपभोक्ता"
-  }
-];
+const HERO_IMAGE = "/images/projects/mono-perc-array-closeup.jpg";
 
 const KEY_HIGHLIGHTS = [
   {
@@ -100,15 +55,6 @@ const itemVariants = {
 };
 
 function Hero({ onOpenCalculator }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4800);
-    return () => clearInterval(timer);
-  }, []);
-
   const scrollTo = (id) => {
     const el = document.querySelector(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -119,30 +65,19 @@ function Hero({ onOpenCalculator }) {
       id="hero" 
       className="relative w-full overflow-hidden bg-[#0a1e3b] text-white pt-6 pb-6 lg:pt-8 lg:pb-8"
     >
-      {/* =========================================================================
-          HERO BACKGROUND: SMOOTH KEN-BURNS CROSSFADE + ROYAL SOLAR BLUE & SUN GOLD
-          AURORA & FLOATING SOLAR PHOTON PARTICLES
-      ========================================================================= */}
+      {/* Clean Real Rooftop Installation Background (No GPS Watermark) */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <AnimatePresence mode="sync">
-          <motion.img
-            key={currentSlide}
-            src={HERO_SLIDES[currentSlide].image}
-            alt={HERO_SLIDES[currentSlide].title}
-            fetchPriority={currentSlide === 0 ? "high" : "auto"}
-            loading={currentSlide === 0 ? "eager" : "lazy"}
-            decoding="async"
-            initial={{ opacity: 0, scale: 1.08 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
-            style={{ transform: "translate3d(0,0,0)", willChange: "transform, opacity", backfaceVisibility: "hidden" }}
-            className="gpu-layer absolute inset-0 w-full h-full object-cover object-center filter brightness-95 contrast-105"
-          />
-        </AnimatePresence>
+        <img
+          src={HERO_IMAGE}
+          alt="Rooftop Solar Panel Installation in Gorakhpur by Satyarthi Solar Solution"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center filter brightness-90 contrast-105"
+        />
 
         {/* Royal Navy Blue Directional Blend */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1e3b] via-[#0d284f]/90 sm:via-[#0d284f]/80 lg:via-[#0d284f]/65 to-[#0a1e3b]/30"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1e3b] via-[#0d284f]/90 sm:via-[#0d284f]/80 lg:via-[#0d284f]/65 to-[#0a1e3b]/35"></div>
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-50 via-slate-50/45 to-transparent pointer-events-none"></div>
       </div>
 
@@ -159,7 +94,7 @@ function Hero({ onOpenCalculator }) {
             animate="visible"
             className="lg:col-span-7 space-y-5"
           >
-            {/* Top Badges: Govt Empanelled + Local Gorakhpur & Motiram Adda Hub */}
+            {/* Top Badge: Govt Empanelled */}
             <motion.div 
               variants={itemVariants}
               className="flex flex-wrap items-center gap-2"
@@ -169,47 +104,26 @@ function Hero({ onOpenCalculator }) {
                 className="inline-flex items-center gap-1.5 bg-blue-600/30 backdrop-blur-md border border-blue-400/40 text-blue-100 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm"
               >
                 <ShieldCheck className="w-4 h-4 text-blue-300 shrink-0" />
-                <span>UPNEDA Approved Vendor</span>
+                <span>UPNEDA Empanelled</span>
                 <span className="bg-blue-600 text-white text-[10px] font-mono font-black px-2 py-0.5 rounded-full">
                   {businessData.vendorCode}
                 </span>
               </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.03, y: -2 }}
-                className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/20 text-slate-100 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm"
-              >
-                <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                <span>Motiram Adda, Gorakhpur Hub</span>
-              </motion.div>
-
-              <InteractiveZapBurstButton initialCount={2500} label="Happy Families" dark />
             </motion.div>
 
-            {/* Expressive Kinetic Headline with Targeted Local Keywords */}
-            <motion.div variants={itemVariants} className="space-y-2.5">
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.1rem] font-black tracking-tight leading-[1.15] text-white">
-                <span className="block text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-400 mb-1">
-                  #1 Solar EPC in Gorakhpur & Purvanchal
-                </span>
-                <span className="block">
-                  <ExpressiveKineticText
-                    text="Top Rated Rooftop Solar in"
-                    highlightWords={["Rooftop", "Solar"]}
-                    highlightClass="text-sky-300"
-                    className="!justify-start"
-                  />
-                </span>
-                <span className="block text-white">
-                  Satyarthi <span className="text-sky-400">Solar Solution</span>
-                </span>
+            {/* Clear Primary Headline */}
+            <motion.div variants={itemVariants} className="space-y-2">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] font-black tracking-tight leading-[1.15] text-white">
+                <ExpressiveKineticText
+                  text="Rooftop Solar in Gorakhpur"
+                  highlightWords={["Gorakhpur"]}
+                  highlightClass="text-sky-300"
+                  className="!justify-start"
+                />
               </h1>
               
               <p className="text-slate-100 text-sm sm:text-base leading-relaxed max-w-xl">
-                UPNEDA-empanelled rooftop solar installations across Gorakhpur & Purvanchal. Claim up to ₹1,08,000 PM Surya Ghar subsidy with 25-year panel warranty and 6% bank loan.
-              </p>
-              <p className="text-sky-200 font-hindi text-xs sm:text-sm font-semibold">
-                सत्यार्थी सोलर सॉल्यूशन • 2500+ खुशहाल परिवार
+                Up to ₹1,08,000 PM Surya Ghar subsidy, 25-year panel warranty, and 6–7% bank loan across Gorakhpur & Purvanchal.
               </p>
             </motion.div>
 
@@ -332,22 +246,8 @@ function Hero({ onOpenCalculator }) {
                   </p>
 
                   <p className="text-[11px] text-slate-300 leading-tight">
-                    2500+ Sites • Direct Engineering Supervision
+                    Direct Engineering Supervision • Purvanchal
                   </p>
-                </div>
-              </div>
-
-              {/* Live Solar Telemetry Strip inside Engineer Card */}
-              <div className="relative z-10 bg-[#071933]/90 rounded-2xl p-3 border border-blue-500/20 space-y-2">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="flex items-center gap-1.5 text-sky-300 font-bold">
-                    <Sun className="w-3.5 h-3.5 text-sky-400" />
-                    <span>Gorakhpur Solar Yield Performance</span>
-                  </span>
-                  <span className="font-mono font-black text-sky-300">98.4% Efficiency</span>
-                </div>
-                <div className="w-full h-1.5 bg-blue-950/80 rounded-full overflow-hidden">
-                  <div className="h-full w-[98%] bg-gradient-to-r from-blue-500 via-sky-400 to-emerald-400 rounded-full" />
                 </div>
               </div>
 
@@ -357,15 +257,15 @@ function Hero({ onOpenCalculator }) {
                   whileHover={{ y: -3 }}
                   className="bg-white/6 hover:bg-blue-500/10 transition p-2.5 rounded-2xl border border-white/10"
                 >
-                  <p className="text-[10px] text-slate-300 font-medium">Installed Capacity</p>
-                  <p className="text-base font-black text-sky-300">2,200+ kW</p>
+                  <p className="text-[10px] text-slate-300 font-medium">UPNEDA Vendor</p>
+                  <p className="text-sm font-black text-sky-300 font-mono">{businessData.vendorCode}</p>
                 </motion.div>
                 <motion.div
                   whileHover={{ y: -3 }}
                   className="bg-white/6 hover:bg-blue-500/10 transition p-2.5 rounded-2xl border border-white/10"
                 >
-                  <p className="text-[10px] text-slate-300 font-medium">Verified Families</p>
-                  <p className="text-base font-black text-sky-300">2500+ Clients</p>
+                  <p className="text-[10px] text-slate-300 font-medium">Panel Warranty</p>
+                  <p className="text-base font-black text-sky-300">25 Years</p>
                 </motion.div>
               </div>
 
@@ -395,32 +295,11 @@ function Hero({ onOpenCalculator }) {
                 </motion.a>
               </div>
 
-              {/* Active Real Site Location & Slide Dots Integrated Inside Card */}
+              {/* Verified Site Coverage */}
               <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                <motion.div 
-                  key={currentSlide}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35 }}
-                  className="inline-flex items-center gap-1.5 text-left min-w-0"
-                >
+                <div className="inline-flex items-center gap-1.5 text-left min-w-0">
                   <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span className="font-semibold text-slate-100 text-[11px] truncate">{HERO_SLIDES[currentSlide].location}</span>
-                </motion.div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {HERO_SLIDES.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentSlide(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        currentSlide === idx 
-                          ? "w-5 bg-sky-400" 
-                          : "w-1.5 bg-white/35 hover:bg-white/60"
-                      }`}
-                      aria-label={`Switch to slide ${idx + 1}`}
-                    />
-                  ))}
+                  <span className="font-semibold text-slate-100 text-[11px] truncate">Gorakhpur, Deoria, Kushinagar & Eastern UP</span>
                 </div>
               </div>
             </motion.div>

@@ -145,16 +145,7 @@ function AdminModal({ isOpen, onClose }) {
         setPinError(data.error || "Incorrect Security PIN. Please try again.");
       }
     } catch (err) {
-      // If deployed purely static or local preview without PHP server running,
-      // allow fallback authentication with notice
-      if (pin === "satyarthi2026") {
-        setIsAuthenticated(true);
-        setPinError("");
-        setPin("");
-        loadLocalLeads();
-      } else {
-        setPinError("Invalid credentials. Please verify your administrative PIN.");
-      }
+      setPinError("Unable to reach the authentication server. Please ensure the backend API is running.");
     } finally {
       setIsLoading(false);
     }

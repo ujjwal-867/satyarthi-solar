@@ -85,8 +85,8 @@ function Navbar({
 
   return (
     <header className="sticky top-0 z-50 w-full max-w-full overflow-x-clip bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
-      {/* Top Govt & Contact Strip with Direct Social Links */}
-      <div className="bg-[#0a1e3b] text-slate-100 text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b border-[#132c52]">
+      {/* Top Govt & Contact Strip (Hidden on mobile to keep top header compact) */}
+      <div className="hidden sm:block bg-[#0a1e3b] text-slate-100 text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b border-[#132c52]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 sm:gap-4">
           
           {/* Left: Govt Approvals, Vendor Code & Showroom Address */}
@@ -177,7 +177,7 @@ function Navbar({
 
       {/* Main Navbar Row */}
       <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6">
-        <div className="flex justify-between items-center h-15 sm:h-17 gap-2">
+        <div className="flex justify-between items-center h-13 sm:h-16 gap-2">
           
           {/* Logo & Branding - Guaranteed Single Line on Mobile & Desktop */}
           <button
@@ -291,44 +291,6 @@ function Navbar({
             </button>
           </div>
 
-        </div>
-      </div>
-
-      {/* =========================================================================
-          MOBILE & TABLET 1-TAP NAVIGATION PANEL (VISIBLE IN EVERY WINDOW!)
-          Allows mobile customers to switch between all windows in 1 thumb tap
-      ========================================================================= */}
-      <div className="xl:hidden bg-slate-900/95 border-t border-slate-800 px-2 py-1.5 overflow-x-auto scrollbar-none">
-        <div className="max-w-7xl mx-auto flex items-center justify-between sm:justify-center gap-1.5 min-w-max">
-          {mobileQuickPortals.map((item) => {
-            const Icon = item.icon;
-            const active = isRouteActive(item.route);
-            return (
-              <button
-                key={item.route}
-                type="button"
-                onClick={() => handleNavClick({ route: item.route })}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap ${
-                  active
-                    ? "bg-blue-600 text-white shadow-sm font-bold"
-                    : "bg-slate-800/90 text-slate-200 hover:bg-slate-700 border border-slate-700/80"
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? "text-white" : "text-sky-400"}`} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-
-          {/* Calculator Quick Pill on Mobile Strip */}
-          <button
-            type="button"
-            onClick={onOpenCalculator}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600/20 text-sky-300 border border-blue-400/30 hover:bg-blue-600/30 transition cursor-pointer whitespace-nowrap"
-          >
-            <Calculator className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-            <span>Calculator</span>
-          </button>
         </div>
       </div>
 

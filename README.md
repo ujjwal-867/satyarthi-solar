@@ -36,7 +36,7 @@ Official web portal and lead generation platform for **Satyarthi Solar Solution*
    - Quick highlights: Loom Solar Dealer, Fujiyama & Amaze Partner, UPPCL Net Metering, 25-Year Panel Warranty.
    - 3kW PM Surya Ghar cost breakdown card showing up to **₹1,08,000 Govt Subsidy**.
 3. **Credentials & Statistics Bar**:
-   - 5+ Years Experience, 2,200+ Installations, ₹4.5+ Cr Customer Savings, 45+ 5-Star Reviews.
+   - 5+ Years Experience, UPNEDA Empanelled Vendor (`GKP2604066741`), 25-Year Panel Warranty.
 4. **PM Surya Ghar Subsidy Guide (UP 2026)**:
    - Detailed breakdown for 1kW, 2kW, 3kW, 5kW, and 10kW systems with Central vs UP State subsidy splits.
    - 5-step roadmap showing how Er. Satyaprakash gets the subsidy credited via DBT.
@@ -87,7 +87,7 @@ Official web portal and lead generation platform for **Satyarthi Solar Solution*
 16. **Lead Generation & Contact**:
     - Instant form saving leads to local storage, sending POST to PHP endpoint, triggering confetti, and auto-dispatching formatted WhatsApp message.
 17. **Administrative CRM Dashboard (`Admin Portal`)**:
-    - Accessible via PIN (`satyarthi2026`).
+    - Protected by server-side cryptographic authentication (`ADMIN_PASSWORD_HASH`).
     - Tracks leads, changes status (New, Contacted, Site Visit, Converted, Rejected), 1-click calls/WhatsApp, and exports leads to Excel/CSV.
 18. **Floating WhatsApp Widget & Mobile Action Bar**:
     - Floating action button on desktop and sticky quick-call/WhatsApp bar on mobile.
@@ -214,7 +214,6 @@ npm run package:cpanel
 
 ## 🔐 Admin Access
 
-Click **Admin Login** in the footer or top navigation and enter:
-- **Default PIN:** `satyarthi2026`
+Click **Admin Login** in the footer or top navigation and enter your server-configured administrative password:
+- **Configuration:** Set `ADMIN_PASSWORD_HASH` (bcrypt recommended) in your server environment / `.env` file
 - **Session Duration:** 4 Hours (Auto-revoked on logout)
-- **Password Hash Customization:** Update `ADMIN_PASSWORD_HASH` in `.env` or `api/config.php`

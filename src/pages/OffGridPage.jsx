@@ -144,7 +144,7 @@ export default function OffGridPage({ onNavigateHome, onNavigate, onOpenAdmin, o
             "15 HP SOLAR AATA CHAKKI VFD",
             "C10 TALL TUBULAR & LIFEPO4 LITHIUM",
             "UTL • LUMINOUS • EXIDE • FUJIYAMA",
-            "2500+ HAPPY FAMILIES IN UP"
+            "UPNEDA EMPANELLED EPC"
           ]}
         />
 

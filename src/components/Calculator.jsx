@@ -19,7 +19,8 @@ import {
   Landmark,
   PiggyBank,
   Percent,
-  CreditCard
+  CreditCard,
+  AlertTriangle
 } from "lucide-react";
 
 function Calculator({ onSelectQuote }) {
@@ -72,10 +73,10 @@ function Calculator({ onSelectQuote }) {
     const monthlySaving = Math.round(Math.min(bill, generationMonthlyUnits * tariffPerUnit));
     const annualSaving = monthlySaving * 12;
 
-    // Payback period in years
-    const paybackYears = (netCost / (annualSaving || 1)).toFixed(1);
+    // Payback period in years (no artificial floor)
+    const paybackYears = annualSaving > 0 ? (netCost / annualSaving).toFixed(1) : "N/A";
 
-    // 25 Years lifetime savings
+    // 25 Years lifetime savings (no artificial fallback)
     const lifetimeSavings = (annualSaving * 25) - netCost;
 
     // Carbon offset: ~1.2 tons CO2 per kW per year
@@ -84,15 +85,22 @@ function Calculator({ onSelectQuote }) {
     // Panel count (using 550W high efficiency Mono PERC panels)
     const panelCount = Math.ceil((recommendedKw * 1000) / 550);
 
+    const isRoofTooSmallFor1Kw = roofArea < 85;
+    const isRoofConstrained = !isRoofTooSmallFor1Kw && idealKw > maxKwByRoof;
+
     return {
+      idealKw,
+      maxKwByRoof,
+      isRoofTooSmallFor1Kw,
+      isRoofConstrained,
       recommendedKw,
       grossCost,
       subsidy,
       netCost,
       monthlySaving,
       annualSaving,
-      paybackYears: paybackYears < 0.5 ? "0.8" : paybackYears,
-      lifetimeSavings: lifetimeSavings > 0 ? lifetimeSavings : annualSaving * 20,
+      paybackYears,
+      lifetimeSavings,
       co2Reduction,
       panelCount,
       generationMonthlyUnits
@@ -109,14 +117,16 @@ function Calculator({ onSelectQuote }) {
     const minDownPayment = Math.round(calculation.grossCost * 0.1);
 
     // In PM Surya Ghar bank financing, the bank finances the project and the government subsidy (e.g. ₹1,08,000)
-    // is credited via DBT to directly curtail the loan principal, leaving an ultra-affordable net financed amount:
-    const effectiveLoanPrincipal = Math.max(10000, calculation.grossCost - calculation.subsidy - minDownPayment);
+    // is credited via DBT to directly curtail the loan principal:
+    const effectiveLoanPrincipal = Math.max(0, calculation.grossCost - calculation.subsidy - minDownPayment);
 
     // Standard Equated Monthly Installment (EMI) Formula
-    const emi = Math.round(
-      (effectiveLoanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
-      (Math.pow(1 + monthlyRate, totalMonths) - 1)
-    );
+    const emi = effectiveLoanPrincipal > 0
+      ? Math.round(
+          (effectiveLoanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+          (Math.pow(1 + monthlyRate, totalMonths) - 1)
+        )
+      : 0;
 
     const isCheaperThanBill = emi < bill;
     const monthlyNetSaving = Math.round(bill - emi);
@@ -307,19 +317,36 @@ function Calculator({ onSelectQuote }) {
               </div>
               <input
                 type="range"
-                min="100"
+                min="50"
                 max="2500"
-                step="50"
+                step="25"
                 value={roofArea}
                 onChange={(e) => setRoofArea(Number(e.target.value))}
                 className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-700"
               />
               <div className="flex justify-between text-[11px] text-slate-700 font-medium mt-1">
-                <span>100 sq ft</span>
+                <span>50 sq ft</span>
                 <span>500 sq ft</span>
                 <span>1500 sq ft</span>
                 <span>2500+ sq ft</span>
               </div>
+
+              {(calculation.isRoofTooSmallFor1Kw || calculation.isRoofConstrained) && (
+                <div className="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-xl flex items-start gap-2 text-xs text-amber-950">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    {calculation.isRoofTooSmallFor1Kw ? (
+                      <p>
+                        <strong>Roof area too small:</strong> At least ~85 sq ft of shadow-free roof is required for a 1 kW system. Your roof ({roofArea} sq ft) is below the minimum requirement.
+                      </p>
+                    ) : (
+                      <p>
+                        <strong>Roof space limit:</strong> Your bill suggests {calculation.idealKw} kW, but {roofArea} sq ft can only fit ~{calculation.maxKwByRoof} kW. An elevated pergola structure or site survey is recommended.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Input 4: Location */}
@@ -370,18 +397,21 @@ function Calculator({ onSelectQuote }) {
             {/* Top Recommended System Pill */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-200">
               <div>
-                <p className="text-xs uppercase font-bold text-blue-900 tracking-wider flex items-center gap-1.5">
+                <p className="text-xs uppercase font-bold text-blue-900 tracking-wider flex items-center gap-1.5 flex-wrap">
                   <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Recommended Solution • अनुशंसित सोलर प्लांट</span>
+                  <span>Estimated System Size • अनुमानित सोलर क्षमता</span>
+                  <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] px-2 py-0.5 rounded-full font-extrabold">
+                    Estimate Only
+                  </span>
                 </p>
                 <h3 className="text-3xl font-black text-slate-900 mt-1">
-                  {calculation.recommendedKw} kW <span className="text-blue-600">Solar System</span>
+                  ~{calculation.recommendedKw} kW <span className="text-blue-600">Solar System</span>
                 </h3>
                 <p className="text-sm font-semibold text-slate-700 font-hindi mt-0.5">
-                  {calculation.recommendedKw} किलोवाट सोलर रूफटॉप प्लांट
+                  अनुमानित {calculation.recommendedKw} किलोवाट सोलर रूफटॉप प्लांट
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
-                  Requires ~{calculation.panelCount} high-efficiency 550W Loom Solar / Tata panels (~{calculation.recommendedKw * 85} sq ft roof)
+                  Estimated ~{calculation.panelCount} high-efficiency 550W panels (~{calculation.recommendedKw * 85} sq ft roof)
                 </p>
               </div>
               <div className="p-3.5 bg-blue-50 text-blue-600 rounded-2xl border border-blue-100 shadow-xs">
@@ -592,26 +622,26 @@ function Calculator({ onSelectQuote }) {
                   <div className="bg-white p-4 rounded-2xl border border-slate-300 shadow-xs">
                     <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
                       <Coins className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Monthly Savings • मासिक बचत</span>
+                      <span>Est. Monthly Savings • अनुमानित बचत</span>
                     </span>
                     <p className="text-2xl font-black text-blue-900 mt-1 font-mono tabular-nums">
-                      ₹{calculation.monthlySaving.toLocaleString()}
+                      ~₹{calculation.monthlySaving.toLocaleString()}
                     </p>
                     <p className="text-[11px] text-slate-700 font-medium mt-0.5">
-                      ₹{calculation.annualSaving.toLocaleString()} / year saved • प्रति वर्ष बचत
+                      ~₹{calculation.annualSaving.toLocaleString()} / year est. • प्रति वर्ष
                     </p>
                   </div>
 
                   <div className="bg-white p-4 rounded-2xl border border-slate-300 shadow-xs">
                     <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-blue-700" />
-                      <span>Payback Period • लागत वापसी</span>
+                      <span>Est. Payback Period • अनुमानित वापसी</span>
                     </span>
                     <p className="text-2xl font-black text-blue-700 mt-1 font-mono tabular-nums">
-                      {calculation.paybackYears} Years • वर्ष
+                      {calculation.paybackYears === "N/A" ? "N/A" : `~${calculation.paybackYears} Years`}
                     </p>
                     <p className="text-[11px] text-slate-700 font-medium mt-0.5">
-                      Free power for next 21+ yrs • आगे मुफ्त बिजली
+                      Based on current tariff estimate
                     </p>
                   </div>
                 </div>
@@ -643,14 +673,14 @@ function Calculator({ onSelectQuote }) {
                   <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
                     <div>
                       <span className="text-slate-900 font-bold text-sm block">
-                        Net Effective Investment • आपकी शुद्ध लागत:
+                        Est. Net Investment • अनुमानित शुद्ध लागत:
                       </span>
                       <span className="text-[10px] text-blue-800 font-semibold block">
-                        Subsidy directly credited in bank via DBT • सीधे बैंक खाते में सब्सिडी
+                        Estimate only; subsidy credited via DBT • सीधे बैंक खाते में सब्सिडी
                       </span>
                     </div>
                     <span className="text-3xl font-black text-blue-950 font-mono tabular-nums">
-                      ₹{calculation.netCost.toLocaleString()}*
+                      ~₹{calculation.netCost.toLocaleString()}*
                     </span>
                   </div>
                 </div>

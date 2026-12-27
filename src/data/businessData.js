@@ -66,11 +66,9 @@ export const businessData = {
   // Business Performance Metrics
   stats: [
     { label: "Years Experience", value: "5+", suffix: "Years", desc: "Delivering reliable solar engineering in Purvanchal" },
-    { label: "Happy Clients", value: "2500+", suffix: "Clients", desc: "Satisfied homes, schools, commercial complexes & chakki plants" },
-    { label: "Electricity Cost Saved", value: "₹4.5+", suffix: "Crore", desc: "Saved by our residential & commercial clients" },
-    { label: "Customer Rating", value: "4.9/5", suffix: "(2500+ Clients)", desc: "100% satisfaction & verified customer trust" },
-    { label: "Bank Loan Facility", value: "6-7%", suffix: "Interest", desc: "₹1,800/mo easy EMI on 3kW rooftop plant" },
-    { label: "Clean Green Energy", value: "35+", suffix: "Lakh Units", desc: "Clean units generated reducing carbon footprint" },
+    { label: "UPNEDA Empanelled", value: "GKP2604066741", suffix: "Verified", desc: "Authorized for PM Surya Ghar subsidy & UPPCL net metering" },
+    { label: "Bank Loan Facility", value: "6-7%", suffix: "Interest", desc: "Easy EMI options via JanSamarth / nationalized banks" },
+    { label: "Panel Warranty", value: "25", suffix: "Years", desc: "Linear performance warranty on Tier-1 solar modules" },
   ],
 
   // Authorised Brands Portfolio & Primary Dealerships (Headlines of Website)
