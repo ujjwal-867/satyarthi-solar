@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { ShieldCheck, Banknote, ArrowRight, Zap, MapPin, Phone } from "lucide-react";
+import { ShieldCheck, Banknote, ArrowRight, Zap, Phone } from "lucide-react";
 import { businessData } from "../data/businessData";
-import PortalNavigationHub from "../components/PortalNavigationHub";
+import CurtainSection from "../components/CurtainSection";
 import Footer from "../components/Footer";
 import {
   ExpressiveKineticText,
@@ -49,9 +49,10 @@ export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, on
 
   return (
     <div className="flex-1 bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between">
-      <div>
-        {/* Hero Section with Expressive Kinetic Typography & Real-Time Collaborative Cursors */}
-        <section className="pt-6 pb-6 sm:pt-8 sm:pb-8 bg-gradient-to-b from-blue-950 via-[#0a1e3b] to-slate-950 text-white relative overflow-hidden text-center">
+      <main className="relative">
+        {/* Hero Section (Sticky Base Layer for Curtain Reveal) */}
+        <div className="md:sticky md:top-16 z-0">
+          <section className="pt-6 pb-6 sm:pt-8 sm:pb-8 bg-gradient-to-b from-blue-950 via-[#0a1e3b] to-slate-950 text-white relative overflow-hidden text-center">
           <CollaborativeCursorsOverlay
             cursors={[
               {
@@ -127,7 +128,9 @@ export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, on
             </motion.div>
           </div>
         </section>
+        </div>
 
+        <CurtainSection zIndex={10} bgClass="bg-slate-50">
         {/* Expressive Kinetic Marquee Ribbon */}
         <KineticMarqueeStrip
           items={[
@@ -371,9 +374,12 @@ export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, on
             </div>
           </motion.div>
         </section>
-      </div>
+        </CurtainSection>
+      </main>
 
-      <Footer onOpenAdmin={onOpenAdmin} onNavigate={onNavigate || onNavigateHome} />
+      <CurtainSection zIndex={20} bgClass="bg-[#0a1e3b]" sticky={false}>
+        <Footer onOpenAdmin={onOpenAdmin} onNavigate={onNavigate || onNavigateHome} />
+      </CurtainSection>
     </div>
   );
 }

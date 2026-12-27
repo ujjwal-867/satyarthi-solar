@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { BatteryCharging, MessageCircle, Phone, Wheat, MapPin } from "lucide-react";
+import { BatteryCharging, MessageCircle, Phone, Wheat } from "lucide-react";
 import { businessData } from "../data/businessData";
-import PortalNavigationHub from "../components/PortalNavigationHub";
+import CurtainSection from "../components/CurtainSection";
 import Footer from "../components/Footer";
 import {
   ExpressiveKineticText,
@@ -86,8 +86,9 @@ export default function OffGridPage({ onNavigateHome, onNavigate, onOpenAdmin, o
 
   return (
     <div className="flex-1 bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between">
-      <div>
-        {/* Hero Section with Expressive Kinetic Typography & Real-Time Collaborative Cursors */}
+      <main className="relative">
+        {/* Hero Section (Sticky Base Layer for Curtain Reveal) */}
+        <div className="md:sticky md:top-16 z-0">
         <section className="pt-6 pb-6 sm:pt-8 sm:pb-8 bg-gradient-to-b from-slate-950 via-blue-950 to-slate-900 text-white relative overflow-hidden text-center">
           <CollaborativeCursorsOverlay
             cursors={[
@@ -136,7 +137,9 @@ export default function OffGridPage({ onNavigateHome, onNavigate, onOpenAdmin, o
             </p>
           </div>
         </section>
+        </div>
 
+        <CurtainSection zIndex={10} bgClass="bg-slate-50">
         {/* Expressive Kinetic Marquee Ribbon */}
         <KineticMarqueeStrip
           items={[
@@ -311,9 +314,12 @@ export default function OffGridPage({ onNavigateHome, onNavigate, onOpenAdmin, o
             </div>
           </motion.div>
         </section>
-      </div>
+        </CurtainSection>
+      </main>
 
-      <Footer onOpenAdmin={onOpenAdmin} onNavigate={onNavigate || onNavigateHome} />
+      <CurtainSection zIndex={20} bgClass="bg-[#0a1e3b]" sticky={false}>
+        <Footer onOpenAdmin={onOpenAdmin} onNavigate={onNavigate || onNavigateHome} />
+      </CurtainSection>
     </div>
   );
 }
