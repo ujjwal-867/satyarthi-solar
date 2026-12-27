@@ -204,8 +204,8 @@ function AppContent() {
                 />
               </div>
 
-              {/* 1. PM Surya Ghar Yojana Headlines + Solar & Scheme Images */}
-              <CurtainSection zIndex={10} bgClass="bg-white">
+              {/* 1. PM Surya Ghar Yojana Headlines + Solar & Scheme Images (Sticky Curtain) */}
+              <CurtainSection zIndex={10} bgClass="bg-white" sticky>
                 <LazySection anchorId="pm-surya-ghar" minHeight="380px">
                   <Suspense fallback={<div className="min-h-[340px]" />}>
                     <PMSuryaGharSection />

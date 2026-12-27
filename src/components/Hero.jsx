@@ -52,6 +52,24 @@ function Hero({ onOpenCalculator }) {
               सत्यार्थी सोलर सॉल्यूशन • मोतीराम अड्डा, गोरखपुर
             </p>
           </div>
+
+          {/* Compact Engineer Profile Pill */}
+          <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2 shadow-lg">
+            <img
+              src={businessData.engineerImage}
+              alt="Er. Satyaprakash Satyarthi - Chief Solar EPC Engineer"
+              loading="eager"
+              className="w-11 h-11 rounded-xl object-cover object-top border border-sky-400 shrink-0"
+            />
+            <div className="text-left">
+              <p className="text-xs sm:text-sm font-extrabold text-white leading-tight">
+                Er. Satyaprakash Satyarthi
+              </p>
+              <p className="text-[11px] text-sky-200 font-medium leading-tight">
+                Chief Solar EPC Engineer • UPNEDA Verified
+              </p>
+            </div>
+          </div>
         </motion.div>
 
         <motion.div
