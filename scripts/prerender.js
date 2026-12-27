@@ -26,27 +26,22 @@ const routes = [
           <p style="margin-top:12px;"><strong>24×7 Helpline:</strong> +91 8112991941 | <strong>Office:</strong> +91 8112991441 | <a href="/on-grid">On-Grid Rates</a> • <a href="/off-grid">Off-Grid &amp; Aata Chakki</a> • <a href="/appliances">Electronics Showroom</a> • <a href="/gallery">Real Projects</a> • <a href="/certificates">Certificates</a></p>
         </header>
         <section style="margin-bottom:24px;">
-          <h2>PM Surya Ghar Subsidy &amp; System Estimates</h2>
+          <h2>PM Surya Ghar: Muft Bijli Yojana Highlights</h2>
+          <ul>
+            <li><strong>Up to ₹1,08,000 Direct Subsidy:</strong> ₹78,000 Central + ₹30,000 UP State DBT subsidy</li>
+            <li><strong>300 Units Free Electricity / Month:</strong> Significant reduction in monthly power bills</li>
+            <li><strong>6–7% Bank Loan via JanSamarth:</strong> Easy monthly EMI facility</li>
+            <li><strong>UP Special Scheme till 31 March 2027:</strong> Valid for residential rooftop systems</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Official Solar Rate List &amp; Estimates</h2>
           <ul>
             <li><strong>1 kW On-Grid:</strong> ₹85,000 gross | ₹45,000 subsidy | ₹40,000 est. net cost</li>
             <li><strong>2 kW On-Grid:</strong> ₹1,40,000 gross | ₹90,000 subsidy | ₹50,000 est. net cost</li>
             <li><strong>3 kW On-Grid:</strong> ₹1,90,000 gross | ₹1,08,000 max subsidy | ₹82,000 est. net cost</li>
             <li><strong>5 kW / 10 kW Commercial:</strong> ₹3,00,000 / ₹6,00,000 with 40% accelerated tax depreciation</li>
           </ul>
-        </section>
-        <section style="margin-bottom:24px;">
-          <h2>How Rooftop Solar Works</h2>
-          <ol>
-            <li><strong>Free Roof Survey:</strong> On-site inspection of shadow-free roof area and meter load in Gorakhpur &amp; Purvanchal.</li>
-            <li><strong>Design &amp; PM Surya Ghar Portal:</strong> Custom layout, national portal registration, and 6–7% bank loan assistance.</li>
-            <li><strong>Installation &amp; UPPCL Net Metering:</strong> Hot-dip galvanized structure, Tier-1 modules, and bidirectional net meter.</li>
-            <li><strong>Subsidy DBT &amp; 25-Year Support:</strong> Government subsidy credited directly to your bank account via DBT.</li>
-          </ol>
-        </section>
-        <section>
-          <h2>Frequently Asked Questions</h2>
-          <p><strong>How much subsidy is available under PM Surya Ghar in UP?</strong> Up to ₹1,08,000 (₹78,000 Central + ₹30,000 UP State) for residential 3 kW+ rooftop installations.</p>
-          <p><strong>Where is Satyarthi Solar Solution located?</strong> Motiram Adda Chauraha, Deoria Road, Gorakhpur, UP 273202.</p>
         </section>
       </main>`
   },

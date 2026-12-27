@@ -9,12 +9,10 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { LanguageProvider } from "./context/LanguageContext";
 
 // Lazy-loaded Below-the-Fold Sections (Dramatically accelerates initial phone page load)
+const PMSuryaGharSection = lazy(() => import("./components/PMSuryaGharSection"));
+const Quotations = lazy(() => import("./components/Quotations"));
 const Calculator = lazy(() => import("./components/Calculator"));
 const BentoGallery = lazy(() => import("./components/BentoGallery"));
-const HowItWorks = lazy(() => import("./components/HowItWorks"));
-const Services = lazy(() => import("./components/Services"));
-const Testimonials = lazy(() => import("./components/Testimonials"));
-const FAQ = lazy(() => import("./components/FAQ"));
 const Contact = lazy(() => import("./components/Contact"));
 const Footer = lazy(() => import("./components/Footer"));
 
@@ -206,8 +204,26 @@ function AppContent() {
                 />
               </div>
 
-              {/* 1. Interactive Solar Subsidy & ROI Calculator Curtain */}
+              {/* 1. PM Surya Ghar Yojana Headlines + Solar & Scheme Images */}
               <CurtainSection zIndex={10} bgClass="bg-white">
+                <LazySection anchorId="pm-surya-ghar" minHeight="380px">
+                  <Suspense fallback={<div className="min-h-[340px]" />}>
+                    <PMSuryaGharSection />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
+
+              {/* 2. Official Solar Rate List */}
+              <CurtainSection zIndex={20} bgClass="bg-slate-50">
+                <LazySection anchorId="quotations" minHeight="440px">
+                  <Suspense fallback={<div className="min-h-[400px]" />}>
+                    <Quotations />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
+
+              {/* 3. Calculate Solar Capacity & Govt Subsidy */}
+              <CurtainSection zIndex={30} bgClass="bg-white">
                 <LazySection anchorId="calculator" minHeight="560px">
                   <Suspense fallback={<div className="min-h-[500px]" />}>
                     <Calculator
@@ -221,8 +237,8 @@ function AppContent() {
                 </LazySection>
               </CurtainSection>
 
-              {/* 2. Real Rooftop Projects Curtain */}
-              <CurtainSection zIndex={20} bgClass="bg-white">
+              {/* 4. Real Rooftop Projects Curtain */}
+              <CurtainSection zIndex={40} bgClass="bg-white">
                 <LazySection anchorId="gallery" minHeight="520px">
                   <Suspense fallback={<div className="min-h-[480px]" />}>
                     <BentoGallery />
@@ -230,44 +246,8 @@ function AppContent() {
                 </LazySection>
               </CurtainSection>
 
-              {/* 3. How Rooftop Solar Works Curtain */}
-              <CurtainSection zIndex={30} bgClass="bg-slate-50">
-                <LazySection anchorId="how-it-works" minHeight="340px">
-                  <Suspense fallback={<div className="min-h-[300px]" />}>
-                    <HowItWorks />
-                  </Suspense>
-                </LazySection>
-              </CurtainSection>
-
-              {/* 4. Core Solar EPC Pillars Curtain */}
-              <CurtainSection zIndex={40} bgClass="bg-slate-50">
-                <LazySection anchorId="services" minHeight="420px">
-                  <Suspense fallback={<div className="min-h-[380px]" />}>
-                    <Services onNavigate={navigateTo} />
-                  </Suspense>
-                </LazySection>
-              </CurtainSection>
-
-              {/* 5. Customer Reviews Curtain */}
+              {/* 5. Lead Generation & Free Site Survey Curtain */}
               <CurtainSection zIndex={50} bgClass="bg-slate-50">
-                <LazySection anchorId="testimonials" minHeight="420px">
-                  <Suspense fallback={<div className="min-h-[380px]" />}>
-                    <Testimonials />
-                  </Suspense>
-                </LazySection>
-              </CurtainSection>
-
-              {/* 6. Frequently Asked Questions Curtain */}
-              <CurtainSection zIndex={60} bgClass="bg-white">
-                <LazySection anchorId="faq" minHeight="420px">
-                  <Suspense fallback={<div className="min-h-[380px]" />}>
-                    <FAQ />
-                  </Suspense>
-                </LazySection>
-              </CurtainSection>
-
-              {/* 7. Lead Generation & Free Site Survey Curtain */}
-              <CurtainSection zIndex={70} bgClass="bg-slate-50">
                 <LazySection anchorId="contact" minHeight="550px">
                   <Suspense fallback={<div className="min-h-[500px]" />}>
                     <Contact prefilledData={prefilledQuote} />

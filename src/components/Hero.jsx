@@ -1,58 +1,8 @@
 import { motion } from "framer-motion";
 import { businessData } from "../data/businessData";
-import { 
-  ShieldCheck, 
-  ArrowRight, 
-  Phone, 
-  CheckCircle2, 
-  FileText, 
-  MapPin, 
-  UserCheck, 
-  MessageCircle, 
-  Calculator
-} from "lucide-react";
-import { ExpressiveKineticText } from "./MotionEffects";
+import { ArrowRight, Phone, FileText, Calculator } from "lucide-react";
 
 const HERO_IMAGE = "/images/projects/mono-perc-array-closeup.jpg";
-
-const KEY_HIGHLIGHTS = [
-  {
-    title: "₹1,08,000 Direct Subsidy",
-    subtitle: "सीधी सरकारी सब्सिडी (DBT)"
-  },
-  {
-    title: "300 Units Free Power",
-    subtitle: "हर महीने 300 यूनिट मुफ्त बिजली"
-  },
-  {
-    title: "Tier-1 Brands Dealer",
-    subtitle: "टाटा, अदानी, वारी व लूम अधिकृत"
-  },
-  {
-    title: "25-Year Warranty",
-    subtitle: "25 साल वारंटी व नेट मीटरिंग"
-  }
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
-  }
-};
 
 function Hero({ onOpenCalculator }) {
   const scrollTo = (id) => {
@@ -61,9 +11,9 @@ function Hero({ onOpenCalculator }) {
   };
 
   return (
-    <section 
-      id="hero" 
-      className="relative w-full overflow-hidden bg-[#0a1e3b] text-white pt-6 pb-6 lg:pt-8 lg:pb-8"
+    <section
+      id="hero"
+      className="relative w-full overflow-hidden bg-[#0a1e3b] text-white py-12 sm:py-16 lg:py-20"
     >
       {/* Clean Real Rooftop Installation Background (No GPS Watermark) */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -73,241 +23,87 @@ function Hero({ onOpenCalculator }) {
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center filter brightness-90 contrast-105"
+          className="absolute inset-0 w-full h-full object-cover object-center filter brightness-75 contrast-105"
         />
-
-        {/* Royal Navy Blue Directional Blend */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1e3b] via-[#0d284f]/90 sm:via-[#0d284f]/80 lg:via-[#0d284f]/65 to-[#0a1e3b]/35"></div>
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-50 via-slate-50/45 to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a1e3b]/80 via-[#0a1e3b]/70 to-[#0a1e3b]/90" />
       </div>
 
-      {/* =========================================================================
-          MAIN HERO CONTAINER (3D BENTO HOVER & EXPRESSIVE KINETIC TYPOGRAPHY)
-      ========================================================================= */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-14 lg:px-16 xl:px-12 my-auto">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          {/* LEFT COLUMN: KINETIC HEADLINE, 3D BENTO HIGHLIGHTS & SHIMMER CTAS */}
-          <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-7 space-y-5"
-          >
-            {/* Top Badge: Govt Empanelled */}
-            <motion.div 
-              variants={itemVariants}
-              className="flex flex-wrap items-center gap-2"
-            >
-              <motion.div
-                whileHover={{ scale: 1.03, y: -2 }}
-                className="inline-flex items-center gap-1.5 bg-blue-600/30 backdrop-blur-md border border-blue-400/40 text-blue-100 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm"
-              >
-                <ShieldCheck className="w-4 h-4 text-blue-300 shrink-0" />
-                <span>UPNEDA Empanelled</span>
-                <span className="bg-blue-600 text-white text-[10px] font-mono font-black px-2 py-0.5 rounded-full">
-                  {businessData.vendorCode}
-                </span>
-              </motion.div>
-            </motion.div>
-
-            {/* Clear Primary Headline */}
-            <motion.div variants={itemVariants} className="space-y-2">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.1rem] font-black tracking-tight leading-[1.15] text-white">
-                <ExpressiveKineticText
-                  text="Rooftop Solar in Gorakhpur"
-                  highlightWords={["Gorakhpur"]}
-                  highlightClass="text-sky-300"
-                  className="!justify-start"
-                />
-              </h1>
-              
-              <p className="text-slate-100 text-sm sm:text-base leading-relaxed max-w-xl">
-                Up to ₹1,08,000 PM Surya Ghar subsidy, 25-year panel warranty, and 6–7% bank loan across Gorakhpur & Purvanchal.
-              </p>
-            </motion.div>
-
-            {/* 4 Crisp Key Highlights with 3D Bento Hover */}
-            <motion.div variants={itemVariants} className="grid grid-cols-2 gap-2.5 pt-1" style={{ perspective: "1000px" }}>
-              {KEY_HIGHLIGHTS.map((pt, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{
-                    y: -2,
-                    backgroundColor: "rgba(255, 255, 255, 0.12)"
-                  }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="group relative bg-white/8 backdrop-blur-md border border-white/15 hover:border-sky-400/60 rounded-2xl p-3 space-y-0.5 transition overflow-hidden shadow-md"
-                >
-                  <div className="flex items-center gap-1.5 relative z-10">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span className="text-xs font-bold text-white leading-tight truncate">
-                      {pt.title}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-sky-200/90 font-hindi pl-5 leading-tight truncate relative z-10">
-                    {pt.subtitle}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
-
-            {/* Primary Action Buttons */}
-            <motion.div 
-              variants={itemVariants}
-              className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2"
-            >
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => scrollTo("#contact")}
-                className="group relative inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg shadow-blue-950/40 transition cursor-pointer text-sm border border-blue-400/40"
-              >
-                <FileText className="w-4 h-4 text-white shrink-0" />
-                <span>Book Free Survey • मुफ्त सर्वे</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
-              </motion.button>
-
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  if (onOpenCalculator) onOpenCalculator();
-                }}
-                className="group relative inline-flex items-center justify-center gap-2 bg-[#0a1e3b] hover:bg-[#0f284f] text-white font-bold px-5 py-3 rounded-2xl shadow-lg transition cursor-pointer text-sm border border-sky-400/40"
-              >
-                <Calculator className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>Solar Calculator</span>
-              </motion.button>
-
-              <motion.a
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                href={`tel:${businessData.phone[0]}`}
-                className="inline-flex items-center justify-center gap-1.5 bg-white/12 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-4 py-3 rounded-2xl border border-white/20 transition text-sm cursor-pointer"
-              >
-                <Phone className="w-4 h-4 text-sky-300 shrink-0" />
-                <span>+91 {businessData.phone[0]}</span>
-              </motion.a>
-            </motion.div>
-
-            {/* Showroom Location with Direct Google Maps Link */}
-            <motion.div variants={itemVariants} className="pt-1">
-              <a
-                href={businessData.googleMapLink}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-xs text-slate-200 bg-white/10 hover:bg-white/15 border border-white/15 px-3.5 py-1.5 rounded-full transition cursor-pointer shadow-xs"
-              >
-                <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                <span><strong>Showroom:</strong> Motiram Adda, Deoria Road, Gorakhpur (273202)</span>
-                <span className="text-sky-300 font-bold ml-1">Google Maps ↗</span>
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* RIGHT COLUMN: ENGINEER PROFILE CARD & LIVE SOLAR TELEMETRY */}
-          <div className="lg:col-span-5 space-y-4">
-            <motion.div 
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -2 }}
-              className="group relative bg-[#0d284f]/95 sm:bg-[#0d284f]/85 sm:backdrop-blur-md border border-blue-400/30 hover:border-sky-400/60 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4 text-white overflow-hidden transition-colors"
-            >
-              <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-sky-400/80 shadow-md shrink-0"
-                >
-                  <img
-                    src={businessData.engineerImage}
-                    alt="Er. Satyaprakash Satyarthi - Lead Solar Engineer Gorakhpur"
-                    loading="eager"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="absolute bottom-0 inset-x-0 bg-blue-600 text-white text-[8px] text-center font-bold py-0.5 uppercase tracking-wider">
-                    VERIFIED
-                  </div>
-                </motion.div>
-
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="inline-flex items-center gap-1 bg-blue-500/20 text-blue-200 border border-blue-400/30 px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-bold max-w-full">
-                    <UserCheck className="w-3 h-3 text-sky-300 shrink-0" />
-                    <span className="truncate">Chief Solar EPC Engineer</span>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-black text-white leading-tight">
-                    Er. Satyaprakash Satyarthi
-                  </h3>
-
-                  <p className="text-xs text-sky-300 font-bold">
-                    UPNEDA Empanelled (Code: {businessData.vendorCode})
-                  </p>
-
-                  <p className="text-[11px] text-slate-300 leading-tight">
-                    Direct Engineering Supervision • Purvanchal
-                  </p>
-                </div>
-              </div>
-
-              {/* Direct Metrics with Hover Lift */}
-              <div className="relative z-10 grid grid-cols-2 gap-2.5 text-center text-xs">
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className="bg-white/6 hover:bg-blue-500/10 transition p-2.5 rounded-2xl border border-white/10"
-                >
-                  <p className="text-[10px] text-slate-300 font-medium">UPNEDA Vendor</p>
-                  <p className="text-sm font-black text-sky-300 font-mono">{businessData.vendorCode}</p>
-                </motion.div>
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className="bg-white/6 hover:bg-blue-500/10 transition p-2.5 rounded-2xl border border-white/10"
-                >
-                  <p className="text-[10px] text-slate-300 font-medium">Panel Warranty</p>
-                  <p className="text-base font-black text-sky-300">25 Years</p>
-                </motion.div>
-              </div>
-
-              <div className="relative z-10 flex gap-2">
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  href={`https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent(
-                    "Hello Er. Satyaprakash, I want a solar quotation for my home in Gorakhpur/UP."
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition"
-                >
-                  <MessageCircle className="w-4 h-4 fill-white text-white" />
-                  <span>WhatsApp • सीधे बात करें</span>
-                </motion.a>
-
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href={`tel:${businessData.phone[0]}`}
-                  className="bg-white/15 hover:bg-white/25 text-white font-bold p-2.5 rounded-xl text-xs flex items-center justify-center transition border border-white/15"
-                  title="Call Engineer Directly (24x7)"
-                >
-                  <Phone className="w-4 h-4 text-sky-300" />
-                </motion.a>
-              </div>
-
-              {/* Verified Site Coverage */}
-              <div className="relative z-10 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1.5 text-left min-w-0">
-                  <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                  <span className="font-semibold text-slate-100 text-[11px] truncate">Gorakhpur, Deoria, Kushinagar & Eastern UP</span>
-                </div>
-              </div>
-            </motion.div>
+      {/* Clear Centered Hero: Only Logo, Name, Headline & Primary Actions */}
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-col items-center gap-3"
+        >
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white p-1.5 shadow-2xl border-2 border-sky-400">
+            <img
+              src={businessData.logoImage}
+              alt="Satyarthi Solar Solution Logo"
+              className="w-full h-full object-contain rounded-xl"
+            />
           </div>
 
-        </div>
-      </div>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black tracking-wide text-white">
+              SATYARTHI <span className="text-sky-400">SOLAR SOLUTION</span>
+            </h2>
+            <p className="text-xs sm:text-sm font-bold text-sky-200 font-hindi mt-0.5">
+              सत्यार्थी सोलर सॉल्यूशन • मोतीराम अड्डा, गोरखपुर
+            </p>
+          </div>
+        </motion.div>
 
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
+          className="space-y-2"
+        >
+          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+            Rooftop Solar in <span className="text-sky-300">Gorakhpur</span>
+          </h1>
+          <p className="text-sm sm:text-base text-slate-200 max-w-xl mx-auto">
+            UPNEDA Empanelled Vendor ({businessData.vendorCode}) • PM Surya Ghar Subsidy &amp; Turnkey Solar EPC
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.14 }}
+          className="flex flex-wrap items-center justify-center gap-3 pt-1"
+        >
+          <button
+            type="button"
+            onClick={() => scrollTo("#contact")}
+            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg transition cursor-pointer text-sm border border-blue-400/40"
+          >
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>Book Free Survey</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenCalculator) onOpenCalculator();
+            }}
+            className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-bold px-5 py-3 rounded-2xl border border-white/25 transition cursor-pointer text-sm"
+          >
+            <Calculator className="w-4 h-4 text-sky-300 shrink-0" />
+            <span>Solar Calculator</span>
+          </button>
+
+          <a
+            href={`tel:${businessData.phone[0]}`}
+            className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-4 py-3 rounded-2xl border border-white/25 transition text-sm"
+          >
+            <Phone className="w-4 h-4 text-sky-300 shrink-0" />
+            <span>+91 {businessData.phone[0]}</span>
+          </a>
+        </motion.div>
+      </div>
     </section>
   );
 }
