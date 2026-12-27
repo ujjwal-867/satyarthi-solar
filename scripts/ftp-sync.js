@@ -7,6 +7,55 @@ function log(msg) {
   console.log(msg);
 }
 
+const SKIP_IF_SAME_SIZE_EXTS = new Set([".webp", ".jpg", ".jpeg", ".png", ".ico", ".pdf"]);
+
+async function syncDirFast(client, localDir, relPath = "") {
+  let remoteList = [];
+  try {
+    remoteList = await client.list();
+  } catch {
+    remoteList = [];
+  }
+  const remoteMap = new Map(remoteList.map((item) => [item.name, item]));
+
+  const entries = fs.readdirSync(localDir, { withFileTypes: true });
+  let uploaded = 0;
+  let skipped = 0;
+
+  for (const entry of entries) {
+    const localPath = path.join(localDir, entry.name);
+    const entryRel = relPath ? `${relPath}/${entry.name}` : entry.name;
+
+    if (entry.isDirectory()) {
+      await client.ensureDir(entry.name);
+      const res = await syncDirFast(client, localPath, entryRel);
+      uploaded += res.uploaded;
+      skipped += res.skipped;
+      await client.cdup();
+    } else if (entry.isFile()) {
+      const ext = path.extname(entry.name).toLowerCase();
+      const localSize = fs.statSync(localPath).size;
+      const remoteEntry = remoteMap.get(entry.name);
+
+      // Skip unchanged heavy media/binary assets when remote byte size matches
+      if (
+        remoteEntry &&
+        remoteEntry.isFile &&
+        SKIP_IF_SAME_SIZE_EXTS.has(ext) &&
+        remoteEntry.size === localSize
+      ) {
+        skipped++;
+        continue;
+      }
+
+      await client.uploadFrom(localPath, entry.name);
+      uploaded++;
+    }
+  }
+
+  return { uploaded, skipped };
+}
+
 async function deploy() {
   const server = process.env.FTP_SERVER;
   const user = process.env.FTP_USERNAME;
@@ -32,12 +81,10 @@ async function deploy() {
 
   // FTP over TLS by default, so the password and files are not sent in plain text.
   const allowPlaintext = process.env.FTP_ALLOW_PLAINTEXT === "true";
-  const servername = process.env.FTP_TLS_SERVERNAME?.trim(); // hostname on the server's certificate
-  let failedTargets = 0;
+  const servername = process.env.FTP_TLS_SERVERNAME?.trim();
 
   try {
     const cleanHost = server.replace(/^ftp:\/\//, "").trim();
-    let connected = false;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         log(`Connecting to Hostinger FTP (${allowPlaintext ? "UNENCRYPTED" : "TLS"}) [Attempt ${attempt}/3]...`);
@@ -49,7 +96,6 @@ async function deploy() {
           secure: !allowPlaintext,
           ...(servername ? { secureOptions: { servername } } : {})
         });
-        connected = true;
         log("✅ Connected successfully to Hostinger FTP!");
         break;
       } catch (connErr) {
@@ -76,43 +122,43 @@ async function deploy() {
       log(`Cannot navigate up: ${e.message}`);
     }
 
-    // Hostinger Document Root:
-    // satyarthisolarsolution.in is served directly from /domains/satyarthisolarsolution.in/public_html
+    // Primary Hostinger docroot first; only fall back to public_html if primary fails
     const targets = [
       "domains/satyarthisolarsolution.in/public_html",
       "public_html"
     ];
 
     const distPath = path.resolve("dist");
+    let deployed = false;
 
     for (const target of targets) {
-      log(`\n------------------------------------------------------`);
-      log(`🚀 Syncing dist/ to target: '${target}'...`);
+      log(`\n🚀 Syncing dist/ to '${target}'...`);
       try {
         await client.cd(rootPath);
         await client.cd(target);
         const currentWorkingDir = await client.pwd();
         log(`📂 Confirmed working directory: '${currentWorkingDir}'`);
 
-        await client.uploadFromDir(distPath);
-        log(`✅ Successfully uploaded dist/ into '${currentWorkingDir}'!`);
+        const { uploaded, skipped } = await syncDirFast(client, distPath);
+        log(`✅ Uploaded ${uploaded} file(s), skipped ${skipped} unchanged media file(s).`);
 
         const verifyList = await client.list();
         const indexFile = verifyList.find((f) => f.name === "index.html");
         if (indexFile) {
           log(`📄 Verified index.html: size=${indexFile.size} bytes, date=${indexFile.rawModifiedAt || indexFile.date}`);
         }
+        deployed = true;
+        break;
       } catch (err) {
-        failedTargets++;
-        log(`⚠️ Error uploading to '${target}': ${err.message}`);
+        log(`⚠️ Target '${target}' failed: ${err.message}`);
       }
     }
 
-    if (failedTargets > 0) {
-      log(`\n❌ Deployment failed for ${failedTargets} target(s).`);
+    if (!deployed) {
+      log("\n❌ Deployment failed for all targets.");
       process.exitCode = 1;
     } else {
-      log("\n🎉 Deployment completed across all targets!");
+      log("\n🎉 Fast deployment completed!");
     }
   } catch (err) {
     log(`❌ FTP Deployment Critical Error: ${err.message}`);
