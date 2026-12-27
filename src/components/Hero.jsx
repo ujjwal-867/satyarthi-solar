@@ -12,7 +12,7 @@ function Hero({ onOpenCalculator }) {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-[#0a1e3b] text-white pt-20 pb-10 sm:pt-28 sm:pb-14"
+      className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-[#0a1e3b] text-white pt-20 pb-10 sm:pt-24 sm:pb-12"
     >
       {/* Clean Real Rooftop Installation Background (No GPS Watermark) */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">

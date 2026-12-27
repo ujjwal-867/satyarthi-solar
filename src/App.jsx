@@ -191,8 +191,8 @@ function AppContent() {
           <div className="flex-1 flex flex-col justify-between">
             {/* Main Content Sections - Section Stacking & Curtain Reveal */}
             <main className="relative">
-              {/* Sticky Base Layer on Desktop/Tablet so Calculator Curtain Glides Over Hero */}
-              <div className="md:sticky md:top-16 z-0">
+              {/* Sticky Base Layer at top-0 so Hero fills from the very top behind transparent Navbar */}
+              <div className="md:sticky md:top-0 z-0">
                 <Hero 
                   onNavigate={navigateTo} 
                   onOpenCalculator={() => setIsCalculatorOpen(true)}

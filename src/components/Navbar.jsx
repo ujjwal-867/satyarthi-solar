@@ -98,109 +98,13 @@ function Navbar({
     <header
       className={`fixed top-0 inset-x-0 z-50 w-full max-w-full overflow-x-clip transition-all duration-300 ${
         useLightNavbar
-          ? "bg-white/80 backdrop-blur-md border-b border-slate-200/70 shadow-xs"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+          : "bg-gradient-to-b from-[#0a1e3b]/85 via-[#0a1e3b]/45 to-transparent border-b border-transparent"
       }`}
     >
-      {/* Top Govt & Contact Strip (Hidden on mobile to keep top header compact) */}
-      <div
-        className={`hidden sm:block text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b transition-colors duration-300 ${
-          useLightNavbar
-            ? "bg-[#0a1e3b]/90 text-slate-100 border-[#132c52]"
-            : "bg-black/20 backdrop-blur-xs text-slate-100 border-white/10"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 sm:gap-4">
-          
-          {/* Left: Govt Approvals, Vendor Code & Showroom Address */}
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center sm:justify-start">
-            <span className="inline-flex items-center gap-1 bg-blue-600 text-white font-bold px-2 py-0.5 rounded text-[10px] sm:text-[11px] shadow-xs">
-              <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white" />
-              UPNEDA APPROVED
-            </span>
-            <span className="text-blue-900">|</span>
-            <span className="text-slate-200 font-medium text-[10px] sm:text-[11px]">
-              Code: <strong className="text-sky-300 font-mono">{businessData.vendorCode}</strong>
-            </span>
-            <span className="hidden sm:inline text-blue-900">|</span>
-            <a 
-              href={businessData.googleMapLink} 
-              target="_blank" 
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-slate-200 hover:text-sky-300 transition text-[10px] sm:text-[11px]"
-              title="Showroom Location & Google Maps"
-            >
-              <MapPin className="w-3 h-3 text-sky-400 shrink-0" />
-              <span className="hidden lg:inline">{businessData.address}</span>
-              <span className="lg:hidden">Motiram Adda, Gorakhpur</span>
-            </a>
-          </div>
-
-          {/* Right: Social Media, Helplines & Admin */}
-          <div className="flex items-center gap-2.5 text-xs flex-wrap justify-center">
-
-            {/* Direct Instagram & Facebook Icons */}
-            <div className="flex items-center gap-2 pr-2 sm:border-r border-blue-800/50">
-              <a 
-                href={businessData.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-blue-200 hover:text-white transition flex items-center gap-1"
-                title="Follow on Instagram"
-              >
-                <InstagramIcon className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline text-[10px]">Instagram</span>
-              </a>
-              <span className="text-blue-700">|</span>
-              <a 
-                href={businessData.facebookUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-blue-200 hover:text-white transition flex items-center gap-1"
-                title="Connect on Facebook"
-              >
-                <FacebookIcon className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline text-[10px]">Facebook</span>
-              </a>
-            </div>
-
-            <a 
-              href={`tel:${businessData.phone[0]}`}
-              className="inline-flex items-center gap-1 hover:text-sky-300 transition font-bold text-[11px] sm:text-xs"
-              title="24x7 Helpline"
-            >
-              <Phone className="w-3 h-3 text-sky-400" />
-              <span>+91 {businessData.phone[0]}</span>
-            </a>
-
-            <span className="text-slate-600 hidden sm:inline">|</span>
-
-            <a 
-              href={`tel:${businessData.officeNumber}`}
-              className="hidden sm:inline-flex items-center gap-1 text-sky-300 hover:text-white transition font-bold text-[11px] sm:text-xs"
-              title="Official Office Number"
-            >
-              <Phone className="w-3 h-3 text-sky-400" />
-              <span>Office: +91 {businessData.officeNumber}</span>
-            </a>
-
-            {/* Admin CRM Shortcut */}
-            <button
-              onClick={onOpenAdmin}
-              title="Admin CRM Login"
-              className="inline-flex items-center gap-1 text-sky-200 hover:text-white transition text-[11px] ml-0.5 cursor-pointer"
-            >
-              <Lock className="w-3 h-3" />
-              <span className="hidden lg:inline">Admin</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Main Navbar Row */}
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-6">
-        <div className="flex justify-between items-center h-13 sm:h-16 gap-2">
+      {/* Main Single-Row Responsive Navbar */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8">
+        <div className="flex justify-between items-center h-14 sm:h-16 gap-2">
           
           {/* Logo & Branding - Guaranteed Single Line on Mobile & Desktop */}
           <button
