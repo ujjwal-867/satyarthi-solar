@@ -83,14 +83,27 @@ function AdminModal({ isOpen, onClose }) {
     loadLocalLeads();
   };
 
-  const loadLocalLeads = () => {
+  // Only leads that exist nowhere except this browser (e.g. manual entries) are kept here.
+  // Server leads are never cached, so customer data does not stay behind after logout.
+  const readLocalLeads = () => {
     try {
       const stored = JSON.parse(localStorage.getItem("satyarthi_leads") || "[]");
-      setLeads(stored);
+      return Array.isArray(stored) ? stored : [];
+    } catch (e) {
+      console.error(e);
+      return [];
+    }
+  };
+
+  const writeLocalLeads = (list) => {
+    try {
+      localStorage.setItem("satyarthi_leads", JSON.stringify(list));
     } catch (e) {
       console.error(e);
     }
   };
+
+  const loadLocalLeads = () => setLeads(readLocalLeads());
 
   const fetchServerLeads = async (token) => {
     try {
@@ -100,16 +113,11 @@ function AdminModal({ isOpen, onClose }) {
       if (res.ok) {
         const data = await res.json();
         if (data.success && Array.isArray(data.leads)) {
-          // Merge server leads with local leads
-          const localStored = JSON.parse(localStorage.getItem("satyarthi_leads") || "[]");
-          const map = new Map();
-          data.leads.forEach(l => map.set(l.id, l));
-          localStored.forEach(l => {
-            if (!map.has(l.id)) map.set(l.id, l);
-          });
-          const merged = Array.from(map.values());
-          setLeads(merged);
-          localStorage.setItem("satyarthi_leads", JSON.stringify(merged));
+          // Show server leads plus local-only ones, and drop older cached server copies
+          const serverIds = new Set(data.leads.map((l) => l.id));
+          const localOnly = readLocalLeads().filter((l) => !serverIds.has(l.id));
+          writeLocalLeads(localOnly);
+          setLeads([...data.leads, ...localOnly]);
           return;
         }
       }
@@ -166,13 +174,14 @@ function AdminModal({ isOpen, onClose }) {
     setIsAuthenticated(false);
     setAuthToken("");
     setPin("");
+    setLeads([]);
   };
 
   const handleStatusChange = async (id, newStatus) => {
     // 1. Update local state & localStorage immediately
     const updated = leads.map((l) => (l.id === id ? { ...l, status: newStatus } : l));
     setLeads(updated);
-    localStorage.setItem("satyarthi_leads", JSON.stringify(updated));
+    writeLocalLeads(readLocalLeads().map((l) => (l.id === id ? { ...l, status: newStatus } : l)));
 
     // 2. Sync with backend API if authenticated
     if (authToken) {
@@ -195,7 +204,7 @@ function AdminModal({ isOpen, onClose }) {
     if (window.confirm("Are you sure you want to delete this customer inquiry?")) {
       const updated = leads.filter((l) => l.id !== id);
       setLeads(updated);
-      localStorage.setItem("satyarthi_leads", JSON.stringify(updated));
+      writeLocalLeads(readLocalLeads().filter((l) => l.id !== id));
 
       if (authToken) {
         try {
@@ -223,7 +232,7 @@ function AdminModal({ isOpen, onClose }) {
 
     const updated = [lead, ...leads];
     setLeads(updated);
-    localStorage.setItem("satyarthi_leads", JSON.stringify(updated));
+    writeLocalLeads([lead, ...readLocalLeads()]);
     setShowAddLead(false);
     setNewLeadForm({
       name: "",
@@ -238,28 +247,40 @@ function AdminModal({ isOpen, onClose }) {
   // Export leads as CSV file (opens directly in Microsoft Excel)
   const handleExportCSV = () => {
     const headers = ["ID", "Name", "Phone", "Email", "Location", "Service", "Monthly Bill (INR)", "Roof Area (sq ft)", "Status", "Date", "Message"];
-    const rows = leads.map((l) => [
-      l.id,
-      `"${l.name || ""}"`,
-      `"${l.phone || ""}"`,
-      `"${l.email || ""}"`,
-      `"${l.location || ""}"`,
-      `"${l.service || ""}"`,
-      l.bill || "",
-      l.roofArea || "",
-      l.status || "New",
-      new Date(l.createdAt).toLocaleDateString(),
-      `"${(l.message || "").replace(/"/g, '""')}"`
-    ]);
+    // Lead fields come from a public form: quote every cell and stop
+    // spreadsheet apps from running a value as a formula
+    const cell = (value) => {
+      let text = String(value ?? "");
+      if (/^\s*[=+\-@]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
 
-    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
+    const rows = leads.map((l) =>
+      [
+        l.id,
+        l.name,
+        l.phone,
+        l.email,
+        l.location,
+        l.service,
+        l.bill,
+        l.roofArea,
+        l.status || "New",
+        new Date(l.createdAt).toLocaleDateString(),
+        l.message
+      ].map(cell).join(",")
+    );
+
+    // A Blob keeps "#" intact (a data: URI cuts the file there); the BOM lets Excel show Hindi
+    const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `satyarthi_solar_leads_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.href = url;
+    link.download = `satyarthi_solar_leads_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   if (!isOpen) return null;

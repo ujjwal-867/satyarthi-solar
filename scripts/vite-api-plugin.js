@@ -4,11 +4,12 @@
 // and CRM status management locally without requiring a local PHP installation!
 // ==============================================================================
 
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
 export function localApiPlugin() {
-  const dataDir = path.resolve("public/api/data");
+  const dataDir = path.resolve(".dev-data"); // outside public/, so never built or deployed
   const leadsFile = path.join(dataDir, "leads.json");
   const sessionsFile = path.join(dataDir, "sessions.json");
 
@@ -79,7 +80,7 @@ export function localApiPlugin() {
             }
 
             if (password === devPassword) {
-              const token = "dev_token_" + Date.now() + "_" + Math.random().toString(36).substring(2);
+              const token = crypto.randomBytes(32).toString("hex");
               const expiresAt = Math.floor(Date.now() / 1000) + 14400; // 4 hours
 
               const sessions = readJson(sessionsFile, []);
@@ -194,7 +195,7 @@ export function localApiPlugin() {
           const authHeader = req.headers["authorization"] || "";
           const token = authHeader.replace(/^Bearer\s+/i, "");
 
-          if (!token) {
+          if (!token || !readJson(sessionsFile, []).some((s) => s.token === token)) {
             res.statusCode = 401;
             return res.end(JSON.stringify({ error: "Unauthorized. Admin token required." }));
           }

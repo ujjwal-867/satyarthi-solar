@@ -16,14 +16,32 @@ $clientIp = get_client_ip();
 $dataDir = get_secure_data_dir();
 $rateLimitFile = $dataDir . '/ratelimit.json';
 
+// Reads a text value from the request: rejects arrays/objects, drops control
+// characters and truncates by characters (not bytes) so Hindi text survives.
+function lead_text($data, $key, $max, $default = '', $multiline = false) {
+    $value = $data[$key] ?? $default;
+    if (!is_string($value) && !is_int($value) && !is_float($value)) $value = $default;
+    $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', (string) $value);
+    if (!$multiline) $value = str_replace(["\r", "\n", "\t"], ' ', $value);
+    $value = trim($value);
+    return function_exists('mb_substr') ? mb_substr($value, 0, $max, 'UTF-8') : substr($value, 0, $max);
+}
+
+function lead_clean($value) {
+    return htmlspecialchars(strip_tags($value), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+$rawInput = file_get_contents('php://input', false, null, 0, 20001);
+if (strlen($rawInput) > 20000) {
+    ss_fail(413, 'Request is too large.');
+}
+
 // ==============================================================================
 // 1. IP Rate Limiting (Defense against form flooding / DoS)
 // ==============================================================================
+ss_lock();
 $now = time();
-$rateRecords = [];
-if (file_exists($rateLimitFile)) {
-    $rateRecords = json_decode(file_get_contents($rateLimitFile), true) ?: [];
-}
+$rateRecords = ss_read_store($rateLimitFile);
 
 // Clean old records
 $activeRateRecords = [];
@@ -49,10 +67,9 @@ if (count($clientSubmissions) >= MAX_LEAD_SUBMISSIONS_PER_IP) {
 // ==============================================================================
 // 2. Parse & Honeypot Spam Bot Inspection
 // ==============================================================================
-$rawInput = file_get_contents('php://input');
 $data = json_decode($rawInput, true);
 
-if (!$data) {
+if (!is_array($data) || !$data) {
     http_response_code(400);
     echo json_encode(['error' => 'Invalid JSON request payload.']);
     exit();
@@ -68,9 +85,9 @@ if (!empty($data['website']) || !empty($data['_bot_trap']) || !empty($data['fax'
 // ==============================================================================
 // 3. Strict Input Sanitization & Validation
 // ==============================================================================
-$rawName = trim($data['name'] ?? '');
-$rawPhone = trim($data['phone'] ?? '');
-$rawEmail = trim($data['email'] ?? '');
+$rawName = lead_text($data, 'name', 100);
+$rawPhone = lead_text($data, 'phone', 20);
+$rawEmail = lead_text($data, 'email', 100);
 
 if (empty($rawName) || empty($rawPhone)) {
     http_response_code(400);
@@ -79,7 +96,7 @@ if (empty($rawName) || empty($rawPhone)) {
 }
 
 // Sanitize name: remove tags, limit length
-$cleanName = htmlspecialchars(strip_tags(substr($rawName, 0, 100)), ENT_QUOTES, 'UTF-8');
+$cleanName = lead_clean($rawName);
 
 // Validate & clean phone number: strip non-digits
 $digitsOnly = preg_replace('/\D/', '', $rawPhone);
@@ -98,23 +115,21 @@ $cleanPhone = $digitsOnly;
 // Validate email if provided
 $cleanEmail = '';
 if (!empty($rawEmail)) {
-    $emailCandidate = substr($rawEmail, 0, 100);
-    if (filter_var($emailCandidate, FILTER_VALIDATE_EMAIL)) {
-        // Prevent CRLF injection in email headers
-        $cleanEmail = str_replace(["\r", "\n"], '', $emailCandidate);
+    if (filter_var($rawEmail, FILTER_VALIDATE_EMAIL)) {
+        $cleanEmail = $rawEmail; // control characters (CR/LF) already removed
     }
 }
 
 // Sanitize other optional fields
-$cleanLocation = htmlspecialchars(strip_tags(substr($data['location'] ?? 'Gorakhpur', 0, 100)), ENT_QUOTES, 'UTF-8');
-$cleanService  = htmlspecialchars(strip_tags(substr($data['service'] ?? 'Residential Rooftop Solar', 0, 120)), ENT_QUOTES, 'UTF-8');
-$cleanBill     = htmlspecialchars(strip_tags(substr($data['bill'] ?? '', 0, 40)), ENT_QUOTES, 'UTF-8');
-$cleanRoofArea = htmlspecialchars(strip_tags(substr($data['roofArea'] ?? '', 0, 40)), ENT_QUOTES, 'UTF-8');
-$cleanMessage  = htmlspecialchars(strip_tags(substr($data['message'] ?? '', 0, 1000)), ENT_QUOTES, 'UTF-8');
+$cleanLocation = lead_clean(lead_text($data, 'location', 100, 'Gorakhpur'));
+$cleanService  = lead_clean(lead_text($data, 'service', 120, 'Residential Rooftop Solar'));
+$cleanBill     = lead_clean(lead_text($data, 'bill', 40));
+$cleanRoofArea = lead_clean(lead_text($data, 'roofArea', 40));
+$cleanMessage  = lead_clean(lead_text($data, 'message', 1000, '', true));
 
 // Build sanitized Lead record
 $lead = [
-    'id'        => 'LEAD-' . time() . '-' . rand(100, 999),
+    'id'        => 'LEAD-' . time() . '-' . bin2hex(random_bytes(3)),
     'name'      => $cleanName,
     'phone'     => $cleanPhone,
     'email'     => $cleanEmail,
@@ -131,18 +146,16 @@ $lead = [
 // Record IP for rate limiting
 $clientSubmissions[] = $now;
 $activeRateRecords[$clientIp] = $clientSubmissions;
-file_put_contents($rateLimitFile, json_encode($activeRateRecords, JSON_PRETTY_PRINT), LOCK_EX);
+ss_write_store($rateLimitFile, $activeRateRecords);
 
 // ==============================================================================
 // 4. File-Based Storage with File Locking (Atomic Save)
 // ==============================================================================
 $dataFile = $dataDir . '/leads.json';
-$leads = [];
-if (file_exists($dataFile)) {
-    $leads = json_decode(file_get_contents($dataFile), true) ?: [];
-}
+$leads = ss_read_store($dataFile);
 array_unshift($leads, $lead);
-file_put_contents($dataFile, json_encode($leads, JSON_PRETTY_PRINT), LOCK_EX);
+ss_write_store($dataFile, $leads);
+ss_unlock(); // do not hold the lock during database or mail calls
 
 // ==============================================================================
 // 5. Optional MySQL Insertion with Prepared Statements (Zero SQL Injection)
@@ -150,7 +163,7 @@ file_put_contents($dataFile, json_encode($leads, JSON_PRETTY_PRINT), LOCK_EX);
 if (!empty(DB_USER) && !empty(DB_NAME)) {
     try {
         $pdo = new PDO('mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4', DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT,
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false
         ]);
@@ -166,7 +179,7 @@ if (!empty(DB_USER) && !empty(DB_NAME)) {
             $lead['roofArea'],
             $lead['message']
         ]);
-    } catch (Exception $e) {
+    } catch (Throwable $e) {
         // Silently continue since JSON storage is already preserved
         if (APP_DEBUG) {
             error_log("Database insertion note: " . $e->getMessage());
@@ -196,9 +209,9 @@ if (defined('NOTIFICATION_EMAIL') && !empty(NOTIFICATION_EMAIL)) {
     $safeFromHost = preg_replace('/[^a-zA-Z0-9.-]/', '', $_SERVER['SERVER_NAME'] ?? 'satyarthisolarsolution.in');
     $headers = "From: noreply@" . $safeFromHost . "\r\n"
              . "Reply-To: " . ($lead['email'] ?: NOTIFICATION_EMAIL) . "\r\n"
-             . "X-Mailer: PHP/" . phpversion();
+             . "Content-Type: text/plain; charset=UTF-8";
 
-    @mail($to, $subject, $body, $headers);
+    @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers);
 }
 
 // Response

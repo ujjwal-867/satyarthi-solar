@@ -1,6 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
-import BrandHeadlineTicker from "./components/BrandHeadlineTicker";
 import Hero from "./components/Hero";
 import CurtainSection from "./components/CurtainSection";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
@@ -188,11 +187,8 @@ function AppContent() {
             onOpenCalculator={() => setIsCalculatorOpen(true)}
           />
         ) : (
-          /* Main Spacious Homepage: Only Highlighted Points, 6 Navigation Portals, 3D AR/VR & Contact */
+          /* Main Spacious Homepage */
           <div className="flex-1 flex flex-col justify-between">
-            {/* Website Master Headline Bar: Primary Dealer of All Leading Solar Brands */}
-            <BrandHeadlineTicker />
-
             {/* Main Content Sections - Section Stacking & Curtain Reveal */}
             <main className="relative">
               {/* Sticky Base Layer on Desktop/Tablet so Calculator Curtain Glides Over Hero */}

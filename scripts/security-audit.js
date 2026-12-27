@@ -99,7 +99,7 @@ const leadsPhp = fs.readFileSync(path.resolve("public/api/leads.php"), "utf8");
 
 assert(configPhp.includes("verify_admin_password"), "config.php contains secure password verification function");
 assert(configPhp.includes("hash_equals"), "config.php uses constant-time hash_equals to prevent timing attacks");
-assert(configPhp.includes("getenv('ADMIN_PASSWORD_HASH')") && !configPhp.includes("39a5cfeed284dfba473ea3b101f398312f9d8b41755f2c7b1df7ec94d8dc3efc"), "config.php reads ADMIN_PASSWORD_HASH from env without hardcoded default");
+assert(configPhp.includes("ss_setting('ADMIN_PASSWORD_HASH', '')"), "config.php loads ADMIN_PASSWORD_HASH from env/private file with an empty default");
 assert(configPhp.includes("SESSION_LIFETIME_SECONDS"), "config.php enforces session expiration timeout");
 assert(configPhp.includes("MAX_LOGIN_ATTEMPTS"), "config.php defines max login attempts for brute force protection");
 

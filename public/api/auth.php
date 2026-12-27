@@ -12,43 +12,33 @@ $dataDir = get_secure_data_dir();
 $attemptsFile = $dataDir . '/login_attempts.json';
 $sessionsFile = $dataDir . '/sessions.json';
 
-// Helper: Read JSON safely
-function read_json_file($path) {
-    if (!file_exists($path)) return [];
-    $content = file_get_contents($path);
-    return json_decode($content, true) ?: [];
-}
-
-// Helper: Write JSON safely with file locking
-function write_json_file($path, $data) {
-    file_put_contents($path, json_encode($data, JSON_PRETTY_PRINT), LOCK_EX);
-}
-
 // Helper: Clean up expired sessions and old attempt records
 function cleanup_expired_records($sessionsFile, $attemptsFile) {
     $now = time();
 
     // Clean sessions
     if (file_exists($sessionsFile)) {
-        $sessions = read_json_file($sessionsFile);
+        $sessions = ss_read_store($sessionsFile);
         $activeSessions = array_filter($sessions, function($s) use ($now) {
             return isset($s['expiresAt']) && $s['expiresAt'] > $now;
         });
-        write_json_file($sessionsFile, array_values($activeSessions));
+        ss_write_store($sessionsFile, array_values($activeSessions));
     }
 
     // Clean login attempts older than lockout window
     if (file_exists($attemptsFile)) {
-        $attempts = read_json_file($attemptsFile);
+        $attempts = ss_read_store($attemptsFile);
         $activeAttempts = array_filter($attempts, function($a) use ($now) {
             return isset($a['lastAttempt']) && ($now - $a['lastAttempt']) < LOCKOUT_WINDOW_SECONDS;
         });
-        write_json_file($attemptsFile, $activeAttempts);
+        ss_write_store($attemptsFile, $activeAttempts);
     }
 }
 
 // Run opportunistic cleanup
+ss_lock();
 cleanup_expired_records($sessionsFile, $attemptsFile);
+ss_unlock();
 
 // Helper: Extract Bearer Token
 function get_bearer_token() {
@@ -80,69 +70,63 @@ if ($action === 'login') {
         exit();
     }
 
-    // A. Check Brute-Force Rate Limiting for this IP
-    $attempts = read_json_file($attemptsFile);
-    $ipRecord = $attempts[$clientIp] ?? null;
+    // A. Parse Credentials
+    $inputData = json_decode(file_get_contents('php://input'), true);
+    $password = is_array($inputData) ? ($inputData['password'] ?? '') : '';
 
-    if ($ipRecord && $ipRecord['count'] >= MAX_LOGIN_ATTEMPTS) {
-        $timePassed = time() - $ipRecord['lastAttempt'];
-        if ($timePassed < LOCKOUT_WINDOW_SECONDS) {
-            $remainingMins = ceil((LOCKOUT_WINDOW_SECONDS - $timePassed) / 60);
-            http_response_code(429);
-            echo json_encode([
-                'error' => "Too many failed attempts. Access locked for security. Please try again in {$remainingMins} minute(s)."
-            ]);
-            exit();
-        } else {
-            // Lockout window expired, reset attempts
-            unset($attempts[$clientIp]);
-            write_json_file($attemptsFile, $attempts);
-        }
-    }
-
-    // B. Parse Credentials
-    $rawInput = file_get_contents('php://input');
-    $inputData = json_decode($rawInput, true);
-    $password = $inputData['password'] ?? '';
-
-    if (empty($password)) {
+    if (!is_string($password) || $password === '' || strlen($password) > 200) {
         http_response_code(400);
         echo json_encode(['error' => 'Password / Security PIN is required.']);
         exit();
     }
 
+    if (ADMIN_PASSWORD_HASH === '') {
+        ss_fail(503, 'Admin login is not configured on this server.');
+    }
+
+    // B. Brute-force limit. The attempt is counted BEFORE the password is checked,
+    // so parallel requests cannot all slip past the limit.
+    ss_lock();
+    $attempts = ss_read_store($attemptsFile);
+    $ipRecord = $attempts[$clientIp] ?? ['count' => 0, 'lastAttempt' => 0];
+
+    if ($ipRecord['count'] >= MAX_LOGIN_ATTEMPTS) {
+        $remainingMins = max(1, ceil((LOCKOUT_WINDOW_SECONDS - (time() - $ipRecord['lastAttempt'])) / 60));
+        http_response_code(429);
+        echo json_encode([
+            'error' => "Too many failed attempts. Access locked for security. Please try again in {$remainingMins} minute(s)."
+        ]);
+        exit();
+    }
+
+    $currentCount = $ipRecord['count'] + 1;
+    $attempts[$clientIp] = ['count' => $currentCount, 'lastAttempt' => time()];
+    ss_write_store($attemptsFile, $attempts);
+    ss_unlock();
+
     // C. Verify Password
     if (!verify_admin_password($password)) {
-        // Record failed attempt
-        $attempts = read_json_file($attemptsFile);
-        $currentCount = isset($attempts[$clientIp]) ? $attempts[$clientIp]['count'] + 1 : 1;
-        $attempts[$clientIp] = [
-            'count'       => $currentCount,
-            'lastAttempt' => time()
-        ];
-        write_json_file($attemptsFile, $attempts);
+        usleep(400000); // 400ms penalty
 
-        // Security penalty delay (prevents high-frequency automated brute force)
-        usleep(400000); // 400ms
-
-        $remainingAttempts = max(0, MAX_LOGIN_ATTEMPTS - $currentCount);
         http_response_code(401);
         echo json_encode([
             'error' => 'Invalid administrative credentials.',
-            'remainingAttempts' => $remainingAttempts
+            'remainingAttempts' => max(0, MAX_LOGIN_ATTEMPTS - $currentCount)
         ]);
         exit();
     }
 
     // D. Password Success: Clear attempts & Issue Cryptographic Token
+    ss_lock();
+    $attempts = ss_read_store($attemptsFile);
     unset($attempts[$clientIp]);
-    write_json_file($attemptsFile, $attempts);
+    ss_write_store($attemptsFile, $attempts);
 
     $token = bin2hex(random_bytes(32)); // 64 hex characters
     $tokenHash = hash('sha256', $token);
     $expiresAt = time() + SESSION_LIFETIME_SECONDS;
 
-    $sessions = read_json_file($sessionsFile);
+    $sessions = ss_read_store($sessionsFile);
     $sessions[] = [
         'tokenHash' => $tokenHash,
         'clientIp'  => $clientIp,
@@ -150,7 +134,7 @@ if ($action === 'login') {
         'createdAt' => time(),
         'expiresAt' => $expiresAt
     ];
-    write_json_file($sessionsFile, $sessions);
+    ss_write_store($sessionsFile, $sessions);
 
     echo json_encode([
         'success'   => true,
@@ -173,7 +157,7 @@ if ($action === 'verify') {
     }
 
     $tokenHash = hash('sha256', $token);
-    $sessions = read_json_file($sessionsFile);
+    $sessions = ss_read_store($sessionsFile);
     $found = false;
 
     foreach ($sessions as $session) {
@@ -201,11 +185,12 @@ if ($action === 'logout') {
     $token = get_bearer_token();
     if ($token) {
         $tokenHash = hash('sha256', $token);
-        $sessions = read_json_file($sessionsFile);
+        ss_lock();
+        $sessions = ss_read_store($sessionsFile);
         $remaining = array_filter($sessions, function($s) use ($tokenHash) {
             return !hash_equals($s['tokenHash'], $tokenHash);
         });
-        write_json_file($sessionsFile, array_values($remaining));
+        ss_write_store($sessionsFile, array_values($remaining));
     }
 
     echo json_encode(['success' => true, 'message' => 'Session terminated.']);

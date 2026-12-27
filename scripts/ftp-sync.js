@@ -2,20 +2,12 @@ import * as ftp from "basic-ftp";
 import path from "path";
 import fs from "fs";
 
-const REPORT_FILE = path.resolve("deploy-report.txt");
-
+// Logs go to the console only. Never write host, user or server listings to a file in the repo.
 function log(msg) {
   console.log(msg);
-  try {
-    fs.appendFileSync(REPORT_FILE, `${msg}\n`, "utf8");
-  } catch (e) {
-    // Ignore
-  }
 }
 
 async function deploy() {
-  fs.writeFileSync(REPORT_FILE, `=== Hostinger FTP Deploy Report - ${new Date().toISOString()} ===\n`, "utf8");
-
   const server = process.env.FTP_SERVER;
   const user = process.env.FTP_USERNAME;
   const password = process.env.FTP_PASSWORD;
@@ -25,33 +17,37 @@ async function deploy() {
     process.exit(1);
   }
 
-  // 1. Production Lead Protection:
-  const distLeadsJson = path.resolve("dist", "api", "data", "leads.json");
-  if (fs.existsSync(distLeadsJson)) {
-    log("🛡️ Removing dist/api/data/leads.json from build output to protect live customer leads.");
-    try {
-      fs.unlinkSync(distLeadsJson);
-    } catch (e) {
-      log(`Could not remove dist leads.json: ${e.message}`);
+  // 1. Production Lead Protection: never upload data files over the live ones
+  const distDataDir = path.resolve("dist", "api", "data");
+  if (fs.existsSync(distDataDir)) {
+    for (const f of fs.readdirSync(distDataDir)) {
+      if (f !== "index.php" && f !== ".htaccess") {
+        fs.rmSync(path.join(distDataDir, f), { recursive: true, force: true });
+      }
     }
   }
 
   const client = new ftp.Client();
-  client.ftp.verbose = true;
   client.ftp.timeout = 60000;
+
+  // FTP over TLS by default, so the password and files are not sent in plain text.
+  const allowPlaintext = process.env.FTP_ALLOW_PLAINTEXT === "true";
+  const servername = process.env.FTP_TLS_SERVERNAME?.trim(); // hostname on the server's certificate
+  let failedTargets = 0;
 
   try {
     const cleanHost = server.replace(/^ftp:\/\//, "").trim();
     let connected = false;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        log(`Connecting to Hostinger FTP host: ${cleanHost} (user: ${user.trim()}) [Attempt ${attempt}/3]...`);
+        log(`Connecting to Hostinger FTP (${allowPlaintext ? "UNENCRYPTED" : "TLS"}) [Attempt ${attempt}/3]...`);
         await client.access({
           host: cleanHost,
           user: user.trim(),
           password: password.trim(),
           port: 21,
-          secure: false
+          secure: !allowPlaintext,
+          ...(servername ? { secureOptions: { servername } } : {})
         });
         connected = true;
         log("✅ Connected successfully to Hostinger FTP!");
@@ -67,29 +63,18 @@ async function deploy() {
       }
     }
 
-    const initialPwd = await client.pwd();
-    log(`📍 Initial FTP working directory: '${initialPwd}'`);
-
-    // Test navigating up to parent directory
-    let rootPath = initialPwd;
+    // Find the directory that contains domains/
+    let rootPath = await client.pwd();
     try {
-      log("Testing if client can navigate up via cd('..')...");
       await client.cd("..");
       const parentPwd = await client.pwd();
-      log(`Parent directory pwd: '${parentPwd}'`);
       const parentList = await client.list();
-      log(`Parent directory files: ${JSON.stringify(parentList.map((f) => f.name))}`);
       if (parentList.some((f) => f.name === "domains")) {
         rootPath = parentPwd;
       }
     } catch (e) {
       log(`Cannot navigate up: ${e.message}`);
     }
-
-    // Return to rootPath
-    await client.cd(rootPath);
-    const currentList = await client.list();
-    log(`📂 Current directory files: ${JSON.stringify(currentList.map((f) => f.name))}`);
 
     // Hostinger Document Root:
     // satyarthisolarsolution.in is served directly from /domains/satyarthisolarsolution.in/public_html
@@ -118,14 +103,20 @@ async function deploy() {
           log(`📄 Verified index.html: size=${indexFile.size} bytes, date=${indexFile.rawModifiedAt || indexFile.date}`);
         }
       } catch (err) {
+        failedTargets++;
         log(`⚠️ Error uploading to '${target}': ${err.message}`);
       }
     }
 
-    log("\n🎉 Deployment completed across all targets!");
+    if (failedTargets > 0) {
+      log(`\n❌ Deployment failed for ${failedTargets} target(s).`);
+      process.exitCode = 1;
+    } else {
+      log("\n🎉 Deployment completed across all targets!");
+    }
   } catch (err) {
     log(`❌ FTP Deployment Critical Error: ${err.message}`);
-    process.exit(1);
+    process.exitCode = 1;
   } finally {
     client.close();
   }

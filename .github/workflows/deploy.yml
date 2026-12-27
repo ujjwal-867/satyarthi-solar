@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-and-deploy:
@@ -18,12 +18,12 @@ jobs:
       - name: 🚚 Checkout Repository
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
-      - name: ⚡ Set up Node.js 20
+      - name: ⚡ Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: "npm"
 
       - name: 📦 Install Dependencies
@@ -37,14 +37,6 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: node scripts/ftp-sync.js | tee -a $GITHUB_STEP_SUMMARY
-
-      - name: 📝 Commit Deploy Report
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
-          git add deploy-report.txt || true
-          git commit -m "Auto: Update Hostinger deploy report [skip ci]" || true
-          git push origin main || true
+          FTP_TLS_SERVERNAME: ${{ secrets.FTP_TLS_SERVERNAME }}
+          FTP_ALLOW_PLAINTEXT: ${{ vars.FTP_ALLOW_PLAINTEXT }}
+        run: node scripts/ftp-sync.js

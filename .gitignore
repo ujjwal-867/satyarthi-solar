@@ -46,4 +46,9 @@ satyarthi_solar_viva_defense_and_tech_stack_guide.*
 satyarthi_solar_offer_letter.*
 satyarthi_solar_internship_certificate.*
 
+# Server details must never be committed
+deploy-report.txt
+.dev-data/
+satyarthi-private.php
+
 

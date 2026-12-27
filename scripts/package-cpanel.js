@@ -13,18 +13,12 @@ if (!fs.existsSync(distDir)) {
   process.exit(1);
 }
 
-// 1. Sanitize dist/api/data: Never ship local test leads or active test sessions into production
+// 1. Never ship lead or session data: extracting it on the server would overwrite the live files
 const distDataDir = path.join(distDir, "api/data");
 if (fs.existsSync(distDataDir)) {
-  // Reset leads.json to clean empty array
-  fs.writeFileSync(path.join(distDataDir, "leads.json"), "[]\n", "utf8");
-
-  // Remove test sessions, login attempts, and rate limit files
-  const runtimeFiles = ["sessions.json", "login_attempts.json", "ratelimit.json"];
-  for (const f of runtimeFiles) {
-    const fullPath = path.join(distDataDir, f);
-    if (fs.existsSync(fullPath)) {
-      fs.unlinkSync(fullPath);
+  for (const f of fs.readdirSync(distDataDir)) {
+    if (f !== "index.php" && f !== ".htaccess") {
+      fs.rmSync(path.join(distDataDir, f), { recursive: true, force: true });
     }
   }
 }
@@ -37,7 +31,7 @@ if (fs.existsSync(zipName)) {
 // 3. Build zip bundle with strict exclusions
 try {
   execSync(
-    `cd dist && zip -r ../${zipName} ./* .htaccess -x "*.DS_Store" -x "*.log" -x "*.git*" -x "*login_attempts.json" -x "*sessions.json" -x "*ratelimit.json"`,
+    `cd dist && zip -r ../${zipName} ./* .htaccess -x "*.DS_Store" -x "*.log" -x "*.git*" -x "*leads.json" -x "*login_attempts.json" -x "*sessions.json" -x "*ratelimit.json"`,
     { stdio: "inherit" }
   );
   const stats = fs.statSync(zipName);

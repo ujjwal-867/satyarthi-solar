@@ -149,16 +149,7 @@ function Contact({ prefilledData }) {
       createdAt: new Date().toISOString()
     };
 
-    // 1. Save to LocalStorage for in-browser CRM / Admin Portal
-    try {
-      const existing = JSON.parse(localStorage.getItem("satyarthi_leads") || "[]");
-      existing.unshift(newLead);
-      localStorage.setItem("satyarthi_leads", JSON.stringify(existing));
-    } catch (err) {
-      console.error("Local storage error:", err);
-    }
-
-    // 2. POST to PHP API endpoint and verify actual receipt before showing "sent"
+    // POST to PHP API endpoint and verify actual receipt before showing "sent"
     let serverReceived = false;
     let serverErrorMsg = "";
     try {

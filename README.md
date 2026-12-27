@@ -116,7 +116,7 @@ Whenever code or content is pushed to the `main` branch, **GitHub Actions** auto
 2. **Build:** Runs `npm run build` with Vite compiler (generates hashed asset bundles, minified HTML/CSS, and structured JSON-LD).
 3. **Lead Data Protection:** Automatically protects `api/data/leads.json` from ever being overwritten by deployment artifacts.
 4. **FTP Synchronization:** Executes `scripts/ftp-sync.js` via `basic-ftp`, syncing the `dist/` bundle directly to Hostinger's live webroot (`domains/satyarthisolarsolution.in/public_html` and `public_html`).
-5. **Audit Report:** Generates and commits `deploy-report.txt` with verified file sizes and timestamps.
+5. **Transport:** Uploads over FTP with TLS. Set the `FTP_TLS_SERVERNAME` secret if the certificate does not match `FTP_SERVER`.
 
 > **Deployment Time:** ~30 to 45 seconds from `git push` to live reflection.
 
@@ -215,5 +215,5 @@ npm run package:cpanel
 ## 🔐 Admin Access
 
 Click **Admin Login** in the footer or top navigation and enter your server-configured administrative password:
-- **Configuration:** Set `ADMIN_PASSWORD_HASH` (bcrypt recommended) in your server environment / `.env` file
+- **Configuration:** Set `ADMIN_PASSWORD_HASH` (bcrypt) as a server environment variable, or in `satyarthi-private.php` one level above `public_html` (format in `.env.example`). PHP does not read `.env` files.
 - **Session Duration:** 4 Hours (Auto-revoked on logout)
