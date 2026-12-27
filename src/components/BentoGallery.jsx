@@ -46,7 +46,7 @@ const GALLERY_ITEMS = [
   }
 ];
 
-function BentoGallery() {
+export function BentoGallery() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const currentItem = lightboxIndex !== null ? GALLERY_ITEMS[lightboxIndex] : null;
