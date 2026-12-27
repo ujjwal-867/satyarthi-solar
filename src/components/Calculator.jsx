@@ -125,8 +125,11 @@ function Calculator({ onSelectQuote }) {
   };
 
   return (
-    <section id="calculator" className="py-5 sm:py-6 bg-white text-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="calculator"
+      className="min-h-[calc(100svh-4rem)] flex flex-col justify-center py-6 sm:py-8 bg-white text-slate-900"
+    >
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-5">
         {/* Compact Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
@@ -409,6 +412,22 @@ function Calculator({ onSelectQuote }) {
                 *Estimate only based on MNRE/UPNEDA rates; final cost confirmed after site survey.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Quick Sizing Reference Strip */}
+        <div className="grid sm:grid-cols-3 gap-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+            <span className="text-xs font-extrabold text-slate-900">1 kW Starter</span>
+            <p className="text-[11px] text-slate-600 mt-0.5">~85 sq ft roof • ₹1,200/mo bill • ₹45,000 subsidy</p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+            <span className="text-xs font-extrabold text-slate-900">2 kW Home</span>
+            <p className="text-[11px] text-slate-600 mt-0.5">~170 sq ft roof • ₹2,500/mo bill • ₹90,000 subsidy</p>
+          </div>
+          <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-3 text-center">
+            <span className="text-xs font-extrabold text-blue-950">3 kW+ Max Subsidy</span>
+            <p className="text-[11px] text-blue-900 mt-0.5">~255 sq ft roof • ₹4,500/mo bill • ₹1,08,000 subsidy</p>
           </div>
         </div>
       </div>

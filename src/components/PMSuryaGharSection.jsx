@@ -1,4 +1,4 @@
-import { Sun, Zap, Landmark, CalendarClock, Building2, ArrowRight } from "lucide-react";
+import { Sun, Zap, Landmark, CalendarClock, Building2, ArrowRight, ClipboardCheck, FileCheck2, Banknote } from "lucide-react";
 
 const HEADLINES = [
   {
@@ -28,19 +28,40 @@ const HEADLINES = [
   }
 ];
 
+const ELIGIBILITY_STEPS = [
+  {
+    icon: ClipboardCheck,
+    title: "1. Active Meter & Roof",
+    desc: "Residential electricity connection + shadow-free roof (~85 sq ft/kW)"
+  },
+  {
+    icon: FileCheck2,
+    title: "2. UPNEDA Installation",
+    desc: "Turnkey installation & UPPCL net metering via Vendor Code GKP2604066741"
+  },
+  {
+    icon: Banknote,
+    title: "3. Direct Bank Subsidy",
+    desc: "Central & UP State subsidy credited directly to your bank via DBT"
+  }
+];
+
 export default function PMSuryaGharSection() {
   return (
-    <section id="pm-surya-ghar" className="py-8 sm:py-10 bg-white text-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-200">
+    <section
+      id="pm-surya-ghar"
+      className="min-h-[calc(100svh-4rem)] flex flex-col justify-center py-6 sm:py-8 bg-white text-slate-900"
+    >
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-slate-200">
           <div>
-            <span className="inline-block bg-amber-50 text-amber-900 border border-amber-300 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+            <span className="inline-block bg-amber-50 text-amber-900 border border-amber-300 rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider">
               PM Surya Ghar: Muft Bijli Yojana
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1.5">
               PM Surya Ghar Yojana Highlights
             </h2>
-            <p className="text-xs sm:text-sm font-bold text-blue-900 font-hindi mt-0.5">
+            <p className="text-xs sm:text-sm font-bold text-blue-900 font-hindi">
               प्रधानमंत्री सूर्य घर मुफ्त बिजली योजना • मुख्य बिंदु
             </p>
           </div>
@@ -53,24 +74,24 @@ export default function PMSuryaGharSection() {
           </a>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 mt-6 items-center">
+        <div className="grid lg:grid-cols-12 gap-5 items-center">
           {/* Left: Headline Points */}
-          <div className="lg:col-span-6 space-y-3">
+          <div className="lg:col-span-6 space-y-2.5">
             {HEADLINES.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={idx}
-                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200"
+                  className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#0a1e3b] text-sky-300 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-xl bg-[#0a1e3b] text-sky-300 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                    <h3 className="text-sm font-extrabold text-slate-900 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-700 font-hindi mt-0.5">
+                    <p className="text-[11px] text-slate-700 font-hindi mt-0.5">
                       {item.hi}
                     </p>
                   </div>
@@ -80,8 +101,8 @@ export default function PMSuryaGharSection() {
           </div>
 
           {/* Right: Clean Solar Panel Installation Photos */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-3">
-            <div className="col-span-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 aspect-4/3 sm:aspect-auto sm:h-full">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-3 h-72 sm:h-80 lg:h-96">
+            <div className="col-span-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 h-full">
               <img
                 src="/images/projects/mono-perc-array-closeup.webp"
                 alt="High-Efficiency Mono PERC Rooftop Solar Panels"
@@ -89,8 +110,8 @@ export default function PMSuryaGharSection() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="col-span-1 flex flex-col gap-3">
-              <div className="flex-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+            <div className="col-span-1 flex flex-col gap-3 h-full">
+              <div className="flex-1 min-h-0 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
                 <img
                   src="/images/projects/elevated-pergola-rajendranagar.webp"
                   alt="Elevated Rooftop Solar Structure in Gorakhpur"
@@ -98,7 +119,7 @@ export default function PMSuryaGharSection() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="flex-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+              <div className="flex-1 min-h-0 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
                 <img
                   src="/images/projects/fertilizer-colony-completed-array.webp"
                   alt="Completed Solar Panel Array"
@@ -108,6 +129,27 @@ export default function PMSuryaGharSection() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Eligibility & DBT Summary Strip */}
+        <div className="grid sm:grid-cols-3 gap-3">
+          {ELIGIBILITY_STEPS.map((s, idx) => {
+            const Icon = s.icon;
+            return (
+              <div
+                key={idx}
+                className="bg-blue-50/60 border border-blue-100 rounded-2xl p-3.5 flex items-start gap-3"
+              >
+                <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-extrabold text-slate-900">{s.title}</h4>
+                  <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{s.desc}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
