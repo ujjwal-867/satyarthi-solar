@@ -1,8 +1,7 @@
-import { motion } from "framer-motion";
 import { businessData } from "../data/businessData";
 import { ArrowRight, Phone, FileText, Calculator, ShieldCheck } from "lucide-react";
 
-const HERO_IMAGE = "/images/projects/mono-perc-array-closeup.jpg";
+const HERO_IMAGE = "/images/projects/mono-perc-array-closeup.webp";
 
 function Hero({ onOpenCalculator }) {
   const scrollTo = (id) => {
@@ -32,17 +31,15 @@ function Hero({ onOpenCalculator }) {
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Logo, Name, Headline & CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-7 text-left space-y-5"
-          >
+          <div className="lg:col-span-7 text-left space-y-5">
             <div className="flex items-center gap-3.5">
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-white p-1.5 shadow-xl border-2 border-sky-400 shrink-0">
                 <img
                   src={businessData.logoImage}
                   alt="Satyarthi Solar Solution Logo"
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-full object-contain rounded-xl"
                 />
               </div>
@@ -81,7 +78,7 @@ function Hero({ onOpenCalculator }) {
                 onClick={() => {
                   if (onOpenCalculator) onOpenCalculator();
                 }}
-                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-bold px-5 py-3 rounded-2xl border border-white/25 transition cursor-pointer text-sm"
+                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-2xl border border-white/25 transition cursor-pointer text-sm"
               >
                 <Calculator className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>Solar Calculator</span>
@@ -89,27 +86,24 @@ function Hero({ onOpenCalculator }) {
 
               <a
                 href={`tel:${businessData.phone[0]}`}
-                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-4 py-3 rounded-2xl border border-white/25 transition text-sm"
+                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 rounded-2xl border border-white/25 transition text-sm"
               >
                 <Phone className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>+91 {businessData.phone[0]}</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Larger Engineer Portrait Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-          >
-            <div className="w-64 sm:w-72 md:w-80 bg-[#0d284f]/90 backdrop-blur-md border border-sky-400/35 rounded-3xl p-3 shadow-2xl">
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-64 sm:w-72 md:w-80 bg-[#0d284f]/95 border border-sky-400/35 rounded-3xl p-3 shadow-2xl">
               <div className="relative h-64 sm:h-72 md:h-80 w-full rounded-2xl overflow-hidden border border-sky-400/50 bg-slate-900">
                 <img
                   src={businessData.engineerImage}
                   alt="Er. Satyaprakash Satyarthi - Chief Solar EPC Engineer"
+                  fetchPriority="high"
                   loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -123,7 +117,7 @@ function Hero({ onOpenCalculator }) {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

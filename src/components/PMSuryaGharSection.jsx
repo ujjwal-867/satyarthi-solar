@@ -78,7 +78,7 @@ export default function PMSuryaGharSection() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-3">
             <div className="col-span-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 aspect-4/3 sm:aspect-auto sm:h-full">
               <img
-                src="/images/projects/mono-perc-array-closeup.jpg"
+                src="/images/projects/mono-perc-array-closeup.webp"
                 alt="High-Efficiency Mono PERC Rooftop Solar Panels"
                 loading="lazy"
                 className="w-full h-full object-cover"
@@ -87,7 +87,7 @@ export default function PMSuryaGharSection() {
             <div className="col-span-1 flex flex-col gap-3">
               <div className="flex-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
                 <img
-                  src="/images/projects/elevated-pergola-rajendranagar.jpg"
+                  src="/images/projects/elevated-pergola-rajendranagar.webp"
                   alt="Elevated Rooftop Solar Structure in Gorakhpur"
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -95,7 +95,7 @@ export default function PMSuryaGharSection() {
               </div>
               <div className="flex-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
                 <img
-                  src="/images/projects/fertilizer-colony-completed-array.jpg"
+                  src="/images/projects/fertilizer-colony-completed-array.webp"
                   alt="Completed Solar Panel Array"
                   loading="lazy"
                   className="w-full h-full object-cover"

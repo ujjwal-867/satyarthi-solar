@@ -11,10 +11,10 @@ export const businessData = {
   shortDesc: "UPNEDA एवं MNRE स्वीकृत विक्रेता (Vendor Code: GKP2604066741), GST Registered (09JCNPS2666N1ZE) & Primary Authorized Dealer for TATA Power Solar, Adani Solar, Waaree Solar, Loom Solar, UTL Solar, Luminous, Exide, Pahal Solar, Vikram Solar, Servotech, Prime Solar, Amaze & All Top Brands. Complete rooftop solar, net metering & PM Surya Ghar subsidy processing.",
   
   // Official Logo, Engineer & Banner Images
-  logoImage: "/images/brand/official-logo.jpg",
-  engineerImage: "/images/brand/engineer-satyaprakash.jpg",
-  hoardingBanner: "/images/brand/main-hoarding-banner.jpg",
-  visitingCardImage: "/images/brand/visiting-card-brochure.jpg",
+  logoImage: "/images/brand/official-logo.webp",
+  engineerImage: "/images/brand/engineer-satyaprakash.webp",
+  hoardingBanner: "/images/brand/main-hoarding-banner.webp",
+  visitingCardImage: "/images/brand/visiting-card-brochure.webp",
 
   // Government & Industry Certifications
   vendorCode: "GKP2604066741",
@@ -145,7 +145,7 @@ export const businessData = {
       date: "06-04-2026",
       officer: "Inderjit Singh (Director, UPNEDA)",
       description: "Approved vendor for UP PM Surya Ghar Rooftop Solar with verified ₹2.5L Bank Guarantee.",
-      image: "/images/certificates/upneda-empanelment-letter.jpg",
+      image: "/images/certificates/upneda-empanelment-letter.webp",
       pdf: "/images/certificates/upneda-empanelment-letter.pdf",
       badge: "Govt of Uttar Pradesh Approved",
       type: "Government Approval"
@@ -158,7 +158,7 @@ export const businessData = {
       date: "2025–2026",
       officer: "Presented to Er. Satya Prakash Satyarthi",
       description: "State Renewable Energy Leadership Honor for excellence in PM Surya Ghar solar execution.",
-      image: "/images/certificates/saur-samman-award.jpg",
+      image: "/images/certificates/saur-samman-award.webp",
       pdf: "/images/certificates/saur-samman-award.pdf",
       badge: "UPNEDA Saur Samman Award",
       type: "Government Approval"
@@ -171,7 +171,7 @@ export const businessData = {
       date: "13-05-2025",
       officer: "Ashutosh Kumar Goswami (Assistant Commissioner, Gorakhpur Sector-12)",
       description: "Registered Commercial Tax entity in Gorakhpur under UP Commercial Tax Department.",
-      image: "/images/certificates/gst-certificate.jpg?v=3",
+      image: "/images/certificates/gst-certificate.webp?v=3",
       pdf: "/images/certificates/gst-certificate.pdf?v=3",
       badge: "Govt of India GST Verified",
       type: "Tax & Legal Registration"
@@ -184,7 +184,7 @@ export const businessData = {
       date: "15-12-2023 (Est. 17-03-2022)",
       officer: "District Industries Centre, Gorakhpur (Uttar Pradesh)",
       description: "Govt. of India certified solar power generation and equipment trading enterprise.",
-      image: "/images/certificates/udyam-registration-certificate.jpg",
+      image: "/images/certificates/udyam-registration-certificate.webp",
       pdf: "/images/certificates/udyam-registration-certificate.pdf",
       badge: "Govt of India MSME Verified",
       type: "Tax & Legal Registration"
@@ -197,7 +197,7 @@ export const businessData = {
       validTill: "31st March, 2027",
       officer: "Rajesh Tripathi (VP - Channel Sales)",
       description: "Authorized Gorakhpur & UP East regional distributor for PCUs, inverters, and panels.",
-      image: "/images/certificates/fujiyama-dealer-certificate.jpg",
+      image: "/images/certificates/fujiyama-dealer-certificate.webp",
       pdf: null,
       badge: "Fujiyama Brand Authorized",
       type: "Dealer Authorization"
@@ -210,7 +210,7 @@ export const businessData = {
       validTill: "30th June, 2028",
       region: "Gorakhpur (Uttar Pradesh)",
       description: "Authorized regional dealership for monocrystalline panels, lithium storage, and inverters.",
-      image: "/images/certificates/loom-dealer-certificate.jpg",
+      image: "/images/certificates/loom-dealer-certificate.webp",
       pdf: "/images/certificates/loom-dealer-certificate.pdf",
       badge: "Loom Solar Authorized",
       type: "Dealer Authorization"
@@ -223,7 +223,7 @@ export const businessData = {
       validTill: "December 2026",
       officer: "Rajesh Kalra & Amit Shukla (Sr. Vice President)",
       description: "Authorized Gorakhpur channel partner for solar inverters, batteries, and power backup.",
-      image: "/images/certificates/amaze-certificate.jpg?v=3",
+      image: "/images/certificates/amaze-certificate.webp?v=3",
       pdf: "/images/certificates/amaze-certificate.pdf?v=3",
       badge: "Amaze Authorized Dealer",
       type: "Dealer Authorization"
@@ -236,7 +236,7 @@ export const businessData = {
       id: "chart-1",
       title: "PM Surya Ghar Muft Bijli Yojana Official Subsidy & Loan Chart",
       subtitle: "सोलर रूफटॉप लगवाएं, आकर्षक अनुदान एवं बिजली बिल में राहत पाएं",
-      image: "/images/quotations/pm-surya-ghar-chart.jpg",
+      image: "/images/quotations/pm-surya-ghar-chart.webp",
       highlights: [
         "₹1,08,000 तक कुल सरकारी सब्सिडी (केंद्र + उप्र सरकार)",
         "3 KW का प्लांट मात्र ₹1,800/- की आसान ईएमआई (EMI) पर",
@@ -249,7 +249,7 @@ export const businessData = {
       id: "chart-2",
       title: "On-Grid Solar System Rates & Bank Loan Benefits",
       subtitle: "आत्मनिर्भर भारत की ओर — अब हर घर सोलर, हर घर बिजली",
-      image: "/images/quotations/on-grid-pricing-chart.jpg",
+      image: "/images/quotations/on-grid-pricing-chart.webp",
       highlights: [
         "1 KW On-Grid: ₹40,000 नेट लागत (₹85,000 से शुरू)",
         "2 KW On-Grid: ₹50,000 नेट लागत (₹1,40,000 से शुरू)",
@@ -262,7 +262,7 @@ export const businessData = {
       id: "chart-3",
       title: "Special Offer Pricing & UPNEDA Rate Card",
       subtitle: "आज का स्पेशल ऑफर — आज ही बुक करें फ्री साइट विजिट",
-      image: "/images/quotations/special-offer-rates.jpg",
+      image: "/images/quotations/special-offer-rates.webp",
       highlights: [
         "1 KW On-Grid: ₹85,000 से शुरू",
         "2 KW On-Grid: ₹1,40,000 से शुरू",
@@ -275,7 +275,7 @@ export const businessData = {
       id: "chart-4",
       title: "Complete Solar & Electronics Range",
       subtitle: "सोलर लगाएं बिजली बिल घटाएं — घर के सभी इलेक्ट्रॉनिक उत्पाद उपलब्ध",
-      image: "/images/quotations/solar-electronics-brochure.jpg",
+      image: "/images/quotations/solar-electronics-brochure.webp",
       highlights: [
         "On-Grid & Hybrid Solar Systems",
         "Inverter, Lithium Battery & High Quality Panels",
@@ -380,7 +380,7 @@ export const businessData = {
       originalPrice: 380000,
       unit: "Complete Setup",
       description: "Heavy-duty Solar VFD drive system capable of running 10 HP to 20 HP commercial flour mills without diesel or costly commercial power lines. Massive daily operational savings for rural entrepreneurs.",
-      image: "/images/products/catalog-page-2.jpg",
+      image: "/images/products/catalog-page-2.webp",
       badge: "High ROI for Millers",
       specs: ["10HP - 20HP VFD Drive", "Direct Solar Operation", "Replaces Diesel Engine", "Heavy Duty Solar Mounting"]
     },
@@ -392,7 +392,7 @@ export const businessData = {
       originalPrice: 50000,
       unit: "Complete System",
       description: "High-efficiency evacuated tube solar water heater with insulated stainless steel storage tank. Provides 24/7 boiling water with 0 electricity consumption.",
-      image: "/images/products/catalog-page-1.jpg",
+      image: "/images/products/catalog-page-1.webp",
       badge: "Zero Electric Bill",
       specs: ["100L to 500L Capacity", "Stainless Steel Tank", "Works on Cloudy Days", "5 Years Warranty"]
     },
@@ -404,7 +404,7 @@ export const businessData = {
       originalPrice: 18000,
       unit: "Starting from 1kW",
       description: "Certified Grid-Tied Inverter with Dual MPPT, WiFi mobile monitoring, UPPCL net-metering compatibility, and built-in anti-islanding protection.",
-      image: "/images/products/catalog-page-1.jpg",
+      image: "/images/products/catalog-page-1.webp",
       badge: "UPPCL Approved",
       specs: ["Dual MPPT Efficiency >98%", "Smart WiFi App Monitoring", "Net Metering Ready", "5-10 Yrs Warranty"]
     },
@@ -416,7 +416,7 @@ export const businessData = {
       originalPrice: 17500,
       unit: "Per Unit",
       description: "Pure Sine Wave Solar Power Conditioning Unit featuring advanced rMPPT technology from UTL & Fujiyama. Seamlessly blends solar, battery, and grid power.",
-      image: "/images/products/catalog-page-1.jpg",
+      image: "/images/products/catalog-page-1.webp",
       badge: "Best Seller",
       specs: ["rMPPT Technology", "Pure Sine Wave Output", "High Surge Capability", "Priority Mode Selector"]
     },
@@ -428,7 +428,7 @@ export const businessData = {
       originalPrice: 10000,
       unit: "Combo Kit",
       description: "High efficiency solar panel & inverter kit. Best quality setup for homes and shops seeking instant backup and bill reduction.",
-      image: "/images/products/catalog-page-2.jpg",
+      image: "/images/products/catalog-page-2.webp",
       badge: "35% Off Discount",
       specs: ["Mono PERC Cell Tech", "Smart Charge Controller", "Plug & Play Setup", "Weather Resistant"]
     },
@@ -440,7 +440,7 @@ export const businessData = {
       originalPrice: 7000,
       unit: "Roll / Bundle",
       description: "High-conductivity, weather-resistant insulated grounding wire for solar array DC side and AC distribution board grounding.",
-      image: "/images/products/catalog-page-1.jpg",
+      image: "/images/products/catalog-page-1.webp",
       badge: "ISI Standard",
       specs: ["Pure Electrolytic Copper/GI", "UV Resistant Insulation", "Low Resistance", "Fire Retardant"]
     },
@@ -452,7 +452,7 @@ export const businessData = {
       originalPrice: 10000,
       unit: "Per Panel / Leg",
       description: "Hot-dip galvanized iron rooftop mounting structure engineered to withstand 150 km/h wind speeds. Rust-free 25-year structural design.",
-      image: "/images/products/catalog-page-2.jpg",
+      image: "/images/products/catalog-page-2.webp",
       badge: "75% Clearance Off",
       specs: ["Hot Dip Galvanized", "Wind Rated 150 km/h", "Adjustable Tilt Angle", "Corrosion Free 25 Yrs"]
     },
@@ -464,7 +464,7 @@ export const businessData = {
       originalPrice: 2200,
       unit: "Per Box",
       description: "Complete electrical safety box with Class II Surge Protection Devices (SPD), DC MCBs, and fuses to protect against lightning and electrical surges.",
-      image: "/images/products/catalog-page-1.jpg",
+      image: "/images/products/catalog-page-1.webp",
       badge: "Essential Safety",
       specs: ["IP65 Waterproof Enclosure", "Dual SPD Surge Arresters", "Quality DC/AC MCB", "Glass Window Inspection"]
     },
@@ -476,7 +476,7 @@ export const businessData = {
       originalPrice: 2000,
       unit: "Kit with Compound",
       description: "Copper bonded chemical electrode with Bentonite/Carbon conductive backfill compound for maintaining low soil earth resistance below 1 Ohm.",
-      image: "/images/products/catalog-page-1.jpg",
+      image: "/images/products/catalog-page-1.webp",
       badge: "Low Resistance",
       specs: ["Copper Bonded Rod", "Moisture Retaining Compound", "Maintenance Free", "Govt Guideline Compliant"]
     },
@@ -488,7 +488,7 @@ export const businessData = {
       originalPrice: 5500,
       unit: "Starting From",
       description: "Genuine solar hybrid UPS systems from India's trusted brands with multi-stage battery charging and deep discharge protection.",
-      image: "/images/products/catalog-page-2.jpg",
+      image: "/images/products/catalog-page-2.webp",
       badge: "Authorized Dealer",
       specs: ["Amaze / Luminous / UTL / Exide", "Fast Charging Tech", "Overload & Short Circuit Cut", "Long Battery Life"]
     }

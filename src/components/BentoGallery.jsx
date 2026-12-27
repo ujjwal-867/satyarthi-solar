@@ -6,42 +6,42 @@ const GALLERY_ITEMS = [
     id: "saketpuri",
     title: "Elevated Rooftop Pergola",
     location: "Saketpuri Colony, Rajendra Nagar",
-    image: "/images/projects/team-saketpuri-pergola.jpg",
+    image: "/images/projects/team-saketpuri-pergola.webp",
     badge: "On-Grid Pergola"
   },
   {
     id: "railvihar",
     title: "High-Rise Rooftop Solar",
     location: "Railvihar Ph-2, Gorakhpur",
-    image: "/images/projects/elevated-solar-railvihar.jpg",
+    image: "/images/projects/elevated-solar-railvihar.webp",
     badge: "GI Structure"
   },
   {
     id: "fertilizer",
     title: "Grouted Pillar Solar Array",
     location: "Fertilizer Colony, Gorakhpur",
-    image: "/images/projects/fertilizer-colony-completed-array.jpg",
+    image: "/images/projects/fertilizer-colony-completed-array.webp",
     badge: "Storm-Proof"
   },
   {
     id: "rajendranagar",
     title: "Dual-Tier Elevated Structure",
     location: "Rajendra Nagar, Gorakhpur",
-    image: "/images/projects/elevated-pergola-rajendranagar.jpg",
+    image: "/images/projects/elevated-pergola-rajendranagar.webp",
     badge: "Heavy GI"
   },
   {
     id: "purdilpur",
     title: "Residential Rooftop Plant",
     location: "Purdilpur, Gorakhpur",
-    image: "/images/projects/purdilpur-pillar-array.jpg",
+    image: "/images/projects/purdilpur-pillar-array.webp",
     badge: "Net Metered"
   },
   {
     id: "monoperc",
     title: "Mono PERC Solar Array",
     location: "Gorakhpur & Purvanchal",
-    image: "/images/projects/mono-perc-array-closeup.jpg",
+    image: "/images/projects/mono-perc-array-closeup.webp",
     badge: "Tier-1 Panels"
   }
 ];
