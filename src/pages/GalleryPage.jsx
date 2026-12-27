@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 export default function GalleryPage({ onNavigateHome, onNavigate, onOpenAdmin }) {
   return (
     <div className="flex-1 bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between">
-      <main className="relative">
+      <main className="relative pt-16 sm:pt-24">
         <CurtainSection zIndex={10} bgClass="bg-white">
           <BentoGallery />
         </CurtainSection>

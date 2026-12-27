@@ -68,8 +68,8 @@ export default function ElectronicsPage({ onNavigateHome, onNavigate, onOpenAdmi
     <div className="flex-1 bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between">
       <main className="relative">
         {/* Hero Section of Electronics Page (Sticky Base Layer for Curtain Reveal) */}
-        <div className="md:sticky md:top-16 z-0">
-        <section className="pt-6 pb-6 sm:pt-8 sm:pb-8 bg-gradient-to-b from-[#0a1e3b] via-blue-950 to-slate-950 text-white relative overflow-hidden">
+        <div className="md:sticky md:top-0 z-0">
+        <section className="pt-20 pb-6 sm:pt-28 sm:pb-8 bg-gradient-to-b from-[#0a1e3b] via-blue-950 to-slate-950 text-white relative overflow-hidden">
           <CollaborativeCursorsOverlay
             cursors={[
               {

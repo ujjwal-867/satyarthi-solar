@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { businessData } from "../data/businessData";
 import { 
@@ -26,6 +26,17 @@ function Navbar({
   currentRoute = "/" 
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isLightPageTop = currentRoute === "/gallery" || currentRoute === "/certificates";
+  const useLightNavbar = isScrolled || isLightPageTop || mobileMenuOpen;
 
   // Simultaneous English + Hindi Navigation Links across all windows (Compact to fit 1280px screens cleanly)
   const navLinks = [
@@ -84,9 +95,21 @@ function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full max-w-full overflow-x-clip bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 w-full max-w-full overflow-x-clip transition-all duration-300 ${
+        useLightNavbar
+          ? "bg-white/80 backdrop-blur-md border-b border-slate-200/70 shadow-xs"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
       {/* Top Govt & Contact Strip (Hidden on mobile to keep top header compact) */}
-      <div className="hidden sm:block bg-[#0a1e3b] text-slate-100 text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b border-[#132c52]">
+      <div
+        className={`hidden sm:block text-xs py-1.5 px-3 sm:px-6 lg:px-8 border-b transition-colors duration-300 ${
+          useLightNavbar
+            ? "bg-[#0a1e3b]/90 text-slate-100 border-[#132c52]"
+            : "bg-black/20 backdrop-blur-xs text-slate-100 border-white/10"
+        }`}
+      >
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1 sm:gap-4">
           
           {/* Left: Govt Approvals, Vendor Code & Showroom Address */}
@@ -200,19 +223,27 @@ function Navbar({
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-[12.5px] min-[375px]:text-[14px] sm:text-[15px] lg:text-base font-black tracking-tight text-slate-900 font-sans whitespace-nowrap leading-tight group-hover:text-blue-700 transition-colors">
+              <span
+                className={`text-[12.5px] min-[375px]:text-[14px] sm:text-[15px] lg:text-base font-black tracking-tight font-sans whitespace-nowrap leading-tight transition-colors ${
+                  useLightNavbar ? "text-slate-900 group-hover:text-blue-700" : "text-white group-hover:text-sky-300"
+                }`}
+              >
                 SATYARTHI SOLAR SOLUTION
               </span>
-              <p className="text-[9px] sm:text-[9.5px] font-bold tracking-wider text-blue-800 uppercase flex items-center gap-1 whitespace-nowrap">
+              <p
+                className={`text-[9px] sm:text-[9.5px] font-bold tracking-wider uppercase flex items-center gap-1 whitespace-nowrap ${
+                  useLightNavbar ? "text-blue-800" : "text-sky-200"
+                }`}
+              >
                 <span>सत्यार्थी सोलर सॉल्यूशन</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-blue-700">{businessData.vendorCode}</span>
+                <span className={useLightNavbar ? "text-slate-300" : "text-white/40"}>•</span>
+                <span className={useLightNavbar ? "text-blue-700" : "text-sky-300"}>{businessData.vendorCode}</span>
               </p>
             </div>
           </button>
 
           {/* Streamlined Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-1 text-sm font-semibold text-slate-700 min-w-0">
+          <nav className="hidden xl:flex items-center gap-1 text-sm font-semibold min-w-0">
             {navLinks.map((link, idx) => {
               const active = isRouteActive(link.route);
               return (
@@ -222,17 +253,21 @@ function Navbar({
                   whileTap={{ scale: 0.97 }}
                   onClick={() => handleNavClick(link)}
                   className={`relative px-3 py-2 rounded-xl transition cursor-pointer flex items-center leading-tight group overflow-hidden whitespace-nowrap ${
-                    active
-                      ? "bg-blue-50 text-blue-700 font-bold border border-blue-200/80 shadow-2xs"
-                      : "hover:text-blue-700 hover:bg-slate-50 font-semibold"
+                    useLightNavbar
+                      ? active
+                        ? "bg-blue-50 text-blue-700 font-bold border border-blue-200/80 shadow-2xs"
+                        : "text-slate-800 hover:text-blue-700 hover:bg-slate-50 font-semibold"
+                      : active
+                      ? "bg-white/15 text-white font-bold border border-white/25 backdrop-blur-sm"
+                      : "text-white/90 hover:text-white hover:bg-white/10 font-semibold"
                   }`}
                 >
-                  <span className={`text-xs 2xl:text-sm transition ${
-                    active ? "text-blue-700" : "text-slate-800 group-hover:text-blue-700"
-                  }`}>
+                  <span className="text-xs 2xl:text-sm transition">
                     {link.en}
                   </span>
-                  <span className={`absolute bottom-0 inset-x-2 h-0.5 bg-blue-600 transition-transform duration-300 origin-center rounded-full ${
+                  <span className={`absolute bottom-0 inset-x-2 h-0.5 transition-transform duration-300 origin-center rounded-full ${
+                    useLightNavbar ? "bg-blue-600" : "bg-sky-300"
+                  } ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`} />
                 </motion.button>
@@ -284,7 +319,11 @@ function Navbar({
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition border border-slate-200/80"
+              className={`p-1.5 sm:p-2 rounded-xl transition border ${
+                useLightNavbar
+                  ? "text-slate-700 hover:bg-slate-100 border-slate-200/80"
+                  : "text-white hover:bg-white/15 border-white/25"
+              }`}
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
