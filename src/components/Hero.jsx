@@ -54,11 +54,11 @@ function Hero({ onOpenCalculator }) {
             </div>
 
             <div className="space-y-2.5">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight leading-[1.12] text-white">
-                Rooftop Solar in <span className="text-sky-300">Gorakhpur</span>
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.1rem] font-black tracking-tight leading-[1.12] text-white">
+                Solar Panel Installation in <span className="text-sky-300">Gorakhpur</span>
               </h1>
               <p className="text-sm sm:text-base text-slate-200 max-w-xl">
-                UPNEDA Empanelled Vendor ({businessData.vendorCode}) • PM Surya Ghar Subsidy &amp; Turnkey Solar EPC
+                Residential &amp; Commercial Solar EPC • UPNEDA Empanelled ({businessData.vendorCode}) • PM Surya Ghar Subsidy &amp; Industrial Solar Plants
               </p>
             </div>
 

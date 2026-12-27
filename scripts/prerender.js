@@ -14,22 +14,23 @@ const baseHtml = fs.readFileSync(baseHtmlPath, "utf8");
 const routes = [
   {
     route: "/",
-    title: "Rooftop Solar in Gorakhpur | Satyarthi Solar Solution (UPNEDA Empanelled)",
+    title: "Solar Panel Installation in Gorakhpur | Commercial & Rooftop Solar | Satyarthi Solar Solution",
     description:
-      "Satyarthi Solar Solution (UPNEDA Vendor Code: GKP2604066741). Rooftop Solar in Gorakhpur, Motiram Adda, Deoria Road & Purvanchal. Up to ₹1,08,000 PM Surya Ghar subsidy with 6–7% bank loan.",
+      "Solar Panel Installation in Gorakhpur by Satyarthi Solar Solution (UPNEDA Code: GKP2604066741). Residential & Commercial Solar EPC for homes, schools, hospitals, petrol pumps, showrooms, factories & solar aata chakki.",
     bodyHtml: `
       <main style="font-family:system-ui,-apple-system,sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#0f172a;line-height:1.6;">
         <header style="border-bottom:1px solid #e2e8f0;padding-bottom:16px;margin-bottom:24px;">
           <p style="font-size:12px;font-weight:700;color:#1d4ed8;text-transform:uppercase;margin:0;">UPNEDA Empanelled Vendor • Code: GKP2604066741 • GST: 09JCNPS2666N1ZE</p>
-          <h1 style="font-size:32px;font-weight:900;margin:8px 0;">Rooftop Solar in Gorakhpur</h1>
-          <p style="font-size:16px;color:#334155;margin:0;">Satyarthi Solar Solution — Motiram Adda, Deoria Road, Gorakhpur, Uttar Pradesh (273202). Claim up to ₹1,08,000 PM Surya Ghar subsidy with 25-year panel warranty and 6–7% bank loan.</p>
-          <p style="margin-top:12px;"><strong>24×7 Helpline:</strong> +91 8112991941 | <strong>Office:</strong> +91 8112991441 | <a href="/on-grid">On-Grid Rates</a> • <a href="/off-grid">Off-Grid &amp; Aata Chakki</a> • <a href="/appliances">Electronics Showroom</a> • <a href="/gallery">Real Projects</a> • <a href="/certificates">Certificates</a></p>
+          <h1 style="font-size:32px;font-weight:900;margin:8px 0;">Solar Panel Installation in Gorakhpur</h1>
+          <p style="font-size:16px;color:#334155;margin:0;">Satyarthi Solar Solution — Residential &amp; Commercial Solar EPC in Gorakhpur, Motiram Adda, Deoria Road &amp; Purvanchal (273202). Claim up to ₹1,08,000 PM Surya Ghar subsidy, 25-year panel warranty, and 6–7% bank loan.</p>
+          <p style="margin-top:12px;"><strong>24×7 Helpline:</strong> +91 8112991941 | <strong>Office:</strong> +91 8112991441 | <a href="/on-grid">On-Grid Solar</a> • <a href="/off-grid">Off-Grid &amp; Aata Chakki</a> • <a href="/appliances">Electronics Showroom</a> • <a href="/gallery">Real Projects</a> • <a href="/certificates">Certificates</a></p>
         </header>
         <section style="margin-bottom:24px;">
-          <h2>PM Surya Ghar: Muft Bijli Yojana Highlights</h2>
+          <h2>PM Surya Ghar &amp; Commercial Solar Solutions</h2>
           <ul>
             <li><strong>Up to ₹1,08,000 Direct Subsidy:</strong> ₹78,000 Central + ₹30,000 UP State DBT subsidy</li>
             <li><strong>300 Units Free Electricity / Month:</strong> Significant reduction in monthly power bills</li>
+            <li><strong>Commercial &amp; Industrial Solar (5 kW – 100 kW+):</strong> Turnkey plants for schools, hospitals, petrol pumps, showrooms, cold storages, factories, and diesel-free solar aata chakkis with 40% accelerated tax depreciation</li>
             <li><strong>6–7% Bank Loan via JanSamarth:</strong> Easy monthly EMI facility</li>
             <li><strong>UP Special Scheme till 31 March 2027:</strong> Valid for residential rooftop systems</li>
           </ul>

@@ -1,4 +1,4 @@
-import { Sun, Zap, Landmark, CalendarClock, ArrowRight } from "lucide-react";
+import { Sun, Zap, Landmark, CalendarClock, Building2, ArrowRight } from "lucide-react";
 
 const HEADLINES = [
   {
@@ -10,6 +10,11 @@ const HEADLINES = [
     icon: Zap,
     title: "300 Units Free Electricity / Month",
     hi: "पीएम सूर्य घर: मुफ्त बिजली योजना के तहत बिजली बिल में भारी बचत"
+  },
+  {
+    icon: Building2,
+    title: "Commercial & Industrial Solar (5 kW – 100 kW+)",
+    hi: "स्कूल, अस्पताल, पेट्रोल पंप, शोरूम, फैक्ट्री व सोलर आटा चक्की हेतु 40% टैक्स छूट"
   },
   {
     icon: Landmark,
