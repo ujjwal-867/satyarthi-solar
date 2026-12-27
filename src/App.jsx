@@ -9,6 +9,7 @@ import { LanguageProvider } from "./context/LanguageContext";
 
 // Lazy-loaded Below-the-Fold Sections (Dramatically accelerates initial phone page load)
 const PMSuryaGharSection = lazy(() => import("./components/PMSuryaGharSection"));
+const OnGridPricingSection = lazy(() => import("./components/OnGridPricingSection"));
 const Calculator = lazy(() => import("./components/Calculator"));
 const BentoGallery = lazy(() => import("./components/BentoGallery"));
 const Contact = lazy(() => import("./components/Contact"));
@@ -208,8 +209,17 @@ function AppContent() {
                 </LazySection>
               </CurtainSection>
 
-              {/* 2. Calculate Solar Capacity & Govt Subsidy */}
-              <CurtainSection zIndex={20} bgClass="bg-white">
+              {/* 2. Compact On-Grid Solar Price List Curtain */}
+              <CurtainSection zIndex={20} bgClass="bg-slate-50">
+                <LazySection anchorId="on-grid-pricing" minHeight="420px">
+                  <Suspense fallback={<div className="min-h-[380px]" />}>
+                    <OnGridPricingSection />
+                  </Suspense>
+                </LazySection>
+              </CurtainSection>
+
+              {/* 3. Calculate Solar Capacity & Govt Subsidy */}
+              <CurtainSection zIndex={30} bgClass="bg-white">
                 <LazySection anchorId="calculator" minHeight="560px">
                   <Suspense fallback={<div className="min-h-[500px]" />}>
                     <Calculator
@@ -223,8 +233,8 @@ function AppContent() {
                 </LazySection>
               </CurtainSection>
 
-              {/* 3. Real Rooftop Projects Curtain (Compact 1-Page Grid) */}
-              <CurtainSection zIndex={30} bgClass="bg-white">
+              {/* 4. Real Rooftop Projects Curtain (Compact 1-Page Grid) */}
+              <CurtainSection zIndex={40} bgClass="bg-white">
                 <LazySection anchorId="gallery" minHeight="480px">
                   <Suspense fallback={<div className="min-h-[440px]" />}>
                     <BentoGallery />
@@ -232,8 +242,8 @@ function AppContent() {
                 </LazySection>
               </CurtainSection>
 
-              {/* 4. Lead Generation & Free Site Survey Curtain */}
-              <CurtainSection zIndex={40} bgClass="bg-slate-50">
+              {/* 5. Lead Generation & Free Site Survey Curtain */}
+              <CurtainSection zIndex={50} bgClass="bg-slate-50">
                 <LazySection anchorId="contact" minHeight="550px">
                   <Suspense fallback={<div className="min-h-[500px]" />}>
                     <Contact prefilledData={prefilledQuote} />
