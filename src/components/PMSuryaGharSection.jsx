@@ -74,12 +74,12 @@ export default function PMSuryaGharSection() {
             })}
           </div>
 
-          {/* Right: Modi-Yogi Official PM Surya Ghar Poster + Clean Solar Panel Photos */}
+          {/* Right: Clean Solar Panel Installation Photos */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-3">
-            <div className="col-span-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+            <div className="col-span-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 aspect-4/3 sm:aspect-auto sm:h-full">
               <img
-                src="/images/quotations/pm-surya-ghar-chart.jpg"
-                alt="PM Surya Ghar Muft Bijli Yojana Subsidy Chart"
+                src="/images/projects/mono-perc-array-closeup.jpg"
+                alt="High-Efficiency Mono PERC Rooftop Solar Panels"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
@@ -88,7 +88,7 @@ export default function PMSuryaGharSection() {
               <div className="flex-1 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
                 <img
                   src="/images/projects/elevated-pergola-rajendranagar.jpg"
-                  alt="Rooftop Solar Panel Structure in Gorakhpur"
+                  alt="Elevated Rooftop Solar Structure in Gorakhpur"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />

@@ -1,274 +1,138 @@
-import { useState } from "react";
 import { businessData } from "../data/businessData";
-import { 
-  FileText, 
-  Download, 
-  Eye, 
-  X, 
-  CheckCircle2, 
-  ArrowRight, 
-  MessageCircle, 
-  Coins, 
-  ShieldCheck, 
-  Calendar 
-} from "lucide-react";
-import { useLanguage } from "../context/LanguageContext";
+import { Coins, MessageCircle, Calendar, CheckCircle2 } from "lucide-react";
 
 function Quotations() {
-  const { lang, t } = useLanguage();
-  const [selectedFlyer, setSelectedFlyer] = useState(null);
+  const { subsidyData } = businessData;
 
-  const handleWhatsAppQuote = (flyerTitle) => {
-    const text = lang === "hi"
-      ? `नमस्ते इंजी. सत्यप्रकाश जी, मैंने "${flyerTitle}" का कोटेशन चार्ट देखा। कृपया मुझे विस्तृत एस्टीमेट भेजें व साइट विजिट तय करें।`
-      : `Hello Er. Satyaprakash, I saw the official quotation chart for "${flyerTitle}". Please send me the detailed itemized estimate and book a site visit.`;
+  const handleWhatsAppQuote = (tier) => {
+    const text = `Hello Er. Satyaprakash, I saw the ${tier.capacity} On-Grid quotation (Gross ₹${tier.approxSystemCost.toLocaleString()}, Net ₹${tier.netPayable.toLocaleString()}). Please share a customized estimate for my property.`;
     window.open(`https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
-    <section id="quotations" className="pt-6 pb-6 sm:pt-8 sm:pb-8 bg-gradient-to-b from-white via-slate-50 to-white border-t border-slate-200/80">
+    <section id="quotations" className="pt-8 pb-8 sm:pt-10 sm:pb-10 bg-slate-50 border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header (Simultaneous English + Hindi) */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider">
-            <Coins className="w-3.5 h-3.5 text-blue-600" />
-            <span>Official Rate Cards & Quotations • आधिकारिक सोलर कोटेशन एवं रेट चार्ट्स</span>
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-900 border border-blue-200 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider">
+              <Coins className="w-3.5 h-3.5 text-blue-600" />
+              <span>Official On-Grid Rate List • आधिकारिक सोलर दर सूची</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              Latest Solar <span className="text-blue-700">Rate List &amp; Quotes</span>
+            </h2>
+            <p className="text-xs sm:text-sm font-bold text-slate-600 font-hindi">
+              पीएम सूर्य घर योजना के अंतर्गत सब्सिडी के बाद शुद्ध देय राशि (1 kW से 10 kW)
+            </p>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Official Solar <span className="text-blue-600">Rate Cards</span>
-            <span className="block text-lg sm:text-xl font-bold text-blue-900 mt-2 font-hindi">
-              सत्यार्थी सोलर सॉल्यूशन • आधिकारिक कोटेशन एवं रेट चार्ट
-            </span>
-          </h2>
-
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Transparent pricing as per UPNEDA and MNRE guidelines with PM Surya Ghar subsidy matrices and bank loan EMI offers.
-          </p>
-          <p className="text-blue-900 font-semibold text-xs sm:text-sm bg-blue-50/80 p-2.5 rounded-xl border border-blue-200">
-            🇮🇳 केंद्र व राज्य सरकार की सब्सिडी के बाद नेट देय राशि की स्पष्ट जानकारी। 6% से 7% ब्याज दर पर आसान बैंक ऋण।
-          </p>
-        </div>
-
-        {/* Quotation Highlights Alert (Simultaneous English + Hindi) */}
-        <div className="mt-6 sm:mt-8 max-w-4xl mx-auto bg-gradient-to-r from-blue-950 via-[#0a1e3b] to-slate-900 text-white p-5 rounded-3xl shadow-xl flex flex-col sm:flex-row justify-between items-center gap-4 text-xs border border-blue-900/50">
-          <div className="flex items-center gap-3.5">
-            <div className="p-3 bg-blue-600 text-white rounded-2xl font-black shrink-0">
-              <Calendar className="w-5 h-5 text-white" />
-            </div>
-            <div className="space-y-0.5">
-              <strong className="text-white text-sm block">
-                Special Government Subsidy Notification • सरकारी सब्सिडी सूचना 2026:
-              </strong>
-              <p className="text-slate-200 mt-0.5">
-                PM Surya Ghar subsidy valid till <strong>31st March 2027</strong>. 3 kW system at only <strong>₹1,800/month</strong> bank EMI.
-              </p>
-              <p className="text-sky-200 font-medium text-[11px]">
-                3 किलोवाट सोलर प्लांट मात्र ₹1,800 प्रति माह बैंक ईएमआई पर स्थापित कराएं!
-              </p>
-            </div>
+          <div className="inline-flex items-center gap-2 bg-[#0a1e3b] text-white px-4 py-2 rounded-xl text-xs font-bold shrink-0">
+            <Calendar className="w-4 h-4 text-sky-300" />
+            <span>Subsidy Valid till 31 March 2027</span>
           </div>
-          <a
-            href={`https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent(
-              "Hello Er. Satyaprakash, please send me the official Satyarthi Solar Solution quotation sheet for my home."
-            )}`}
-            target="_blank"
-            rel="noreferrer"
-            className="bg-blue-600 hover:bg-blue-500 text-white font-black px-5 py-2.5 rounded-xl transition shrink-0 whitespace-nowrap shadow-md text-xs"
-          >
-            Request Rate PDF • पीडीएफ मंगवाएं
-          </a>
         </div>
 
-        {/* Quotation Cards 3D Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mt-6 sm:mt-8" style={{ perspective: "1100px" }}>
-          {businessData.quotationFlyers.map((flyer) => (
+        {/* Manual On-Grid Quotation Cards (Synced with On-Grid Page Rates) */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+          {subsidyData.tiers.map((tier, idx) => (
             <div
-              key={flyer.id}
-              className="relative bg-white rounded-3xl border-2 border-slate-200 overflow-hidden shadow-md desktop-gallery-card-hover flex flex-col justify-between group"
+              key={idx}
+              className={`rounded-3xl p-5 flex flex-col justify-between transition border ${
+                tier.bestValue
+                  ? "bg-gradient-to-b from-[#0a1e3b] via-blue-950 to-slate-950 text-white border-blue-500 shadow-xl ring-2 ring-blue-500"
+                  : "bg-white text-slate-900 border-slate-200 shadow-xs hover:border-blue-400"
+              }`}
             >
-              <div>
-                {/* Image Frame */}
-                <div className="relative aspect-4/3 bg-slate-900 overflow-hidden flex items-center justify-center p-2">
-                  <img
-                    src={flyer.image}
-                    alt={flyer.title}
-                    loading="lazy"
-                    className="w-full h-full object-contain rounded-xl desktop-image-zoom"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-3 backdrop-blur-xs">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedFlyer(flyer)}
-                      className="bg-white text-slate-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-lg cursor-pointer hover:bg-blue-600 hover:text-white transition"
-                    >
-                      <Eye className="w-4 h-4" />
-                      <span>Zoom Full Chart</span>
-                    </button>
-                    <a
-                      href={flyer.image}
-                      download={`satyarthi-solar-${flyer.id}.jpg`}
-                      className="bg-[#0a1e3b] hover:bg-blue-900 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-lg transition"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Save Image</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 space-y-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
-                    Official Rate Card
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
+                    tier.bestValue
+                      ? "bg-blue-600 text-white"
+                      : tier.popular
+                      ? "bg-blue-50 text-blue-800 border border-blue-200"
+                      : tier.specialOffer
+                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                      : "bg-slate-100 text-slate-700"
+                  }`}>
+                    {tier.bestValue
+                      ? "Best Value"
+                      : tier.popular
+                      ? "Popular"
+                      : tier.specialOffer
+                      ? "Special Rate"
+                      : tier.commercialGrade
+                      ? "Commercial"
+                      : "Starter"}
                   </span>
-                  <h3 className="text-xl font-black text-slate-900 leading-snug">
-                    {flyer.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-blue-900">
-                    {flyer.subtitle}
-                  </p>
+                  <span className={`text-[11px] font-bold font-mono ${tier.bestValue ? "text-sky-300" : "text-blue-700"}`}>
+                    EMI {tier.emi}
+                  </span>
+                </div>
 
-                  <div className="pt-2 space-y-2 border-t border-slate-100">
-                    {flyer.highlights.map((h, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-slate-600">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{h}</span>
-                      </div>
-                    ))}
+                <div>
+                  <h3 className={`text-lg font-black ${tier.bestValue ? "text-white" : "text-slate-900"}`}>
+                    {tier.capacity}
+                  </h3>
+                  <p className={`text-xs font-bold font-hindi ${tier.bestValue ? "text-sky-300" : "text-blue-800"}`}>
+                    {tier.capacityHi}
+                  </p>
+                </div>
+
+                <div className={`space-y-1.5 pt-2 border-t text-xs ${tier.bestValue ? "border-white/15" : "border-slate-100"}`}>
+                  <div className="flex justify-between">
+                    <span className={tier.bestValue ? "text-slate-300" : "text-slate-600"}>Gross Price:</span>
+                    <span className="font-bold font-mono">₹{tier.approxSystemCost.toLocaleString()}</span>
                   </div>
+                  <div className="flex justify-between">
+                    <span className={tier.bestValue ? "text-slate-300" : "text-slate-600"}>Central Subsidy:</span>
+                    <span className={`font-bold font-mono ${tier.bestValue ? "text-emerald-300" : "text-emerald-700"}`}>
+                      -₹{tier.centralSubsidy.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className={tier.bestValue ? "text-slate-300" : "text-slate-600"}>UP State Subsidy:</span>
+                    <span className={`font-bold font-mono ${tier.bestValue ? "text-emerald-300" : "text-emerald-700"}`}>
+                      -₹{tier.upStateSubsidy.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={`p-3 rounded-2xl ${tier.bestValue ? "bg-white/10" : "bg-blue-50/80 border border-blue-100"}`}>
+                  <span className={`text-[10px] font-bold uppercase block ${tier.bestValue ? "text-sky-200" : "text-blue-900"}`}>
+                    Est. Net Payable
+                  </span>
+                  <span className={`text-2xl font-black font-mono ${tier.bestValue ? "text-white" : "text-blue-950"}`}>
+                    ₹{tier.netPayable.toLocaleString()}*
+                  </span>
+                </div>
+
+                <div className={`flex items-start gap-1.5 text-[11px] ${tier.bestValue ? "text-slate-200" : "text-slate-600"}`}>
+                  <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${tier.bestValue ? "text-sky-300" : "text-emerald-600"}`} />
+                  <span>{tier.monthlyUnits} / mo • {tier.idealFor}</span>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="p-6 pt-0 flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedFlyer(flyer)}
-                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Inspect Full Resolution</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleWhatsAppQuote(flyer.title)}
-                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 fill-white" />
-                  <span>Get This Rate</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => handleWhatsAppQuote(tier)}
+                className={`mt-4 w-full py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                  tier.bestValue
+                    ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+                    : "bg-[#0a1e3b] hover:bg-blue-800 text-white"
+                }`}
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Get This Quote</span>
+              </button>
             </div>
           ))}
         </div>
 
-        {/* Partner Brands Grid Banner */}
-        <div className="mt-8 sm:mt-10 bg-white rounded-3xl p-6 sm:p-8 border border-slate-300 shadow-sm space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-900">
-              Direct Manufacturer Associations
-            </span>
-            <h3 className="text-2xl font-black text-slate-900">
-              Our Official Partner Brands
-            </h3>
-            <p className="text-xs text-slate-700">
-              We supply only 100% genuine Tier-1 solar panels, batteries, inverters, and electronics.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-3 text-center sm:text-left">
-              Solar Panels & Inverter Brands:
-            </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-              {businessData.partnerBrands.solar.map((b, idx) => (
-                <div key={idx} className="bg-slate-50 border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-800 shadow-2xs hover:border-blue-500 transition group">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-slate-900 group-hover:text-blue-900 transition">{b.name}</span>
-                    {b.role && (
-                      <span className="text-[9px] bg-blue-50 text-blue-900 px-1.5 py-0.5 rounded font-black uppercase tracking-wide">
-                        {b.role}
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-[10px] text-slate-600 block font-normal">{b.category}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-slate-200">
-            <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-3 text-center sm:text-left">
-              Batteries, Inverters & Home Appliances Brands:
-            </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-              {businessData.partnerBrands.electronicsAndBatteries.map((b, idx) => (
-                <div key={idx} className="bg-slate-50 border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-800 shadow-2xs hover:border-blue-500 transition">
-                  <span className="text-slate-900">{b.name}</span>
-                  <span className="text-[10px] text-slate-600 block font-normal">{b.category}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
+        <p className="text-[11px] text-slate-600 text-center mt-4">
+          *Estimated pricing as per PM Surya Ghar (UPNEDA) guidelines; 6–7% bank loan available via JanSamarth. Final quote confirmed after free roof survey.
+        </p>
       </div>
-
-      {/* Full Modal Viewer */}
-      {selectedFlyer && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
-          onClick={() => setSelectedFlyer(null)}
-        >
-          <div
-            className="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-4 bg-slate-900 text-white flex justify-between items-center">
-              <div>
-                <h3 className="font-bold text-sm sm:text-base">{selectedFlyer.title}</h3>
-                <p className="text-xs text-sky-400">{selectedFlyer.subtitle}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href={selectedFlyer.image}
-                  download={`satyarthi-solar-${selectedFlyer.id}.jpg`}
-                  className="bg-[#0a1e3b] hover:bg-blue-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download</span>
-                </a>
-                <button
-                  onClick={() => setSelectedFlyer(null)}
-                  className="text-slate-400 hover:text-white p-1 cursor-pointer"
-                >
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-            </div>
-
-            <div className="p-4 overflow-y-auto flex-1 bg-slate-950 flex items-center justify-center">
-              <img
-                src={selectedFlyer.image}
-                alt={selectedFlyer.title}
-                className="max-h-[75vh] object-contain shadow-2xl rounded-lg"
-              />
-            </div>
-
-            <div className="p-4 bg-white border-t border-slate-200 text-xs text-slate-600 flex justify-between items-center">
-              <span className="text-blue-900 font-semibold">Satyarthi Solar Solution • Gorakhpur (273202)</span>
-              <button
-                type="button"
-                onClick={() => handleWhatsAppQuote(selectedFlyer.title)}
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl transition cursor-pointer"
-              >
-                Inquire for This Offer
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
