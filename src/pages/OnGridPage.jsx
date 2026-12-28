@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ShieldCheck, Banknote, ArrowRight, Zap, Phone } from "lucide-react";
 import { businessData } from "../data/businessData";
+import { usePricing } from "../context/PricingContext";
 import CurtainSection from "../components/CurtainSection";
 import Footer from "../components/Footer";
 import {
@@ -13,6 +14,7 @@ import {
 
 export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, onOpenCalculator }) {
   const { subsidyData } = businessData;
+  const { tiers: liveTiers } = usePricing();
 
   const stepsBilingual = [
     { 
@@ -159,7 +161,7 @@ export default function OnGridPage({ onNavigateHome, onNavigate, onOpenAdmin, on
           </div>
 
           <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-5" style={{ perspective: "1100px" }}>
-            {subsidyData.tiers.map((tier, idx) => (
+            {liveTiers.map((tier, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 16 }}

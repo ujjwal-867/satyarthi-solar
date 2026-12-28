@@ -413,27 +413,27 @@ function Contact({ prefilledData }) {
                 </p>
 
                 <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-800">
-                  <span>✅ Inquiry Received (Ref: {submittedLead?.id})</span>
+                  <span>✅ Saved &amp; Emailed to Team (Ref: {submittedLead?.id})</span>
                 </div>
 
-                {/* Optional Instant WhatsApp & Call Actions */}
+                {/* Instant WhatsApp & Call Actions */}
                 <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 max-w-lg mx-auto text-left space-y-3">
                   <div className="flex items-center gap-2 text-blue-950 font-bold text-sm">
-                    <MessageCircle className="w-4 h-4 text-blue-700" />
-                    <span>Want a faster response? Connect directly</span>
+                    <MessageCircle className="w-4 h-4 text-emerald-600" />
+                    <span>Tap to Send Quote / Free Visit Request on WhatsApp</span>
                   </div>
                   <p className="text-xs text-slate-600">
-                    Your inquiry is saved with our team. You can also message our Primary Helpline, Office Number ({businessData.officeNumber}), or send a copy via Email:
+                    Your Quote / Free Site Visit request is logged in our portal and emailed to {businessData.email}. Tap below to also send it directly on WhatsApp (+91 {businessData.whatsapp[0]}):
                   </p>
 
                   <div className="grid sm:grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() => openWhatsAppLead(businessData.whatsapp[0])}
-                      className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+                      className="sm:col-span-2 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-md cursor-pointer"
                     >
                       <MessageCircle className="w-4 h-4 fill-white shrink-0" />
-                      <span>WhatsApp (+91 {businessData.whatsapp[0]})</span>
+                      <span>Send Request on WhatsApp (+91 {businessData.whatsapp[0]})</span>
                     </button>
 
                     <button

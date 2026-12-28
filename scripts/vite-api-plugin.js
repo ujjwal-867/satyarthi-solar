@@ -12,6 +12,7 @@ export function localApiPlugin() {
   const dataDir = path.resolve(".dev-data"); // outside public/, so never built or deployed
   const leadsFile = path.join(dataDir, "leads.json");
   const sessionsFile = path.join(dataDir, "sessions.json");
+  const pricingFile = path.join(dataDir, "pricing.json");
 
   // Ensure data dir exists
   if (!fs.existsSync(dataDir)) {
@@ -258,6 +259,44 @@ export function localApiPlugin() {
               res.statusCode = 404;
               return res.end(JSON.stringify({ error: "Lead not found." }));
             }
+          }
+
+          res.statusCode = 405;
+          return res.end(JSON.stringify({ error: "Method not allowed." }));
+        }
+
+        // ====================================================================
+        // 4. /api/pricing.php (Public GET, Admin-protected POST)
+        // ====================================================================
+        if (pathname === "/api/pricing.php") {
+          res.setHeader("Content-Type", "application/json");
+          if (req.method === "GET") {
+            const saved = readJson(pricingFile, {});
+            res.statusCode = 200;
+            return res.end(JSON.stringify({
+              success: true,
+              tiers: saved.tiers || null,
+              offer: saved.offer || null,
+              updatedAt: saved.updatedAt || null
+            }));
+          }
+
+          if (req.method === "POST") {
+            const authHeader = req.headers["authorization"] || "";
+            const token = authHeader.replace(/^Bearer\s+/i, "");
+            if (!token || !readJson(sessionsFile, []).some((s) => s.token === token)) {
+              res.statusCode = 401;
+              return res.end(JSON.stringify({ error: "Unauthorized. Admin token required." }));
+            }
+            const body = await parseBody(req);
+            const payload = {
+              tiers: Array.isArray(body.tiers) ? body.tiers : null,
+              offer: body.offer || null,
+              updatedAt: new Date().toISOString()
+            };
+            writeJson(pricingFile, payload);
+            res.statusCode = 200;
+            return res.end(JSON.stringify({ success: true, ...payload }));
           }
 
           res.statusCode = 405;

@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { businessData } from "../data/businessData";
+import { usePricing } from "../context/PricingContext";
 import {
   Calculator as CalcIcon,
   ArrowRight,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 
 function Calculator({ onSelectQuote }) {
+  const { tiers } = usePricing();
   const [bill, setBill] = useState(3500);
   const [roofArea, setRoofArea] = useState(400);
   const [propertyType, setPropertyType] = useState("residential");
@@ -34,19 +36,34 @@ function Calculator({ onSelectQuote }) {
     const maxKwByRoof = Math.floor(roofArea / 85);
     const recommendedKw = Math.max(1, Math.min(idealKw, Math.max(1, maxKwByRoof)));
 
+    const tierPrice = (kw, fallback) => {
+      const found = tiers.find((t) => String(t.capacity || "").startsWith(`${kw} `));
+      return found ? Number(found.approxSystemCost) || fallback : fallback;
+    };
+    const tierSubsidy = (kw, fallback) => {
+      const found = tiers.find((t) => String(t.capacity || "").startsWith(`${kw} `));
+      return found ? Number(found.totalSubsidy) || fallback : fallback;
+    };
+
+    const p1 = tierPrice(1, 85000);
+    const p2 = tierPrice(2, 140000);
+    const p3 = tierPrice(3, 190000);
+    const p5 = tierPrice(5, 300000);
+    const p10 = tierPrice(10, 600000);
+
     let grossCost = 0;
-    if (recommendedKw === 1) grossCost = 85000;
-    else if (recommendedKw === 2) grossCost = 140000;
-    else if (recommendedKw === 3) grossCost = 190000;
-    else if (recommendedKw <= 5) grossCost = 190000 + (recommendedKw - 3) * 55000;
-    else if (recommendedKw <= 10) grossCost = 300000 + (recommendedKw - 5) * 60000;
-    else grossCost = recommendedKw * 60000;
+    if (recommendedKw === 1) grossCost = p1;
+    else if (recommendedKw === 2) grossCost = p2;
+    else if (recommendedKw === 3) grossCost = p3;
+    else if (recommendedKw <= 5) grossCost = p3 + (recommendedKw - 3) * ((p5 - p3) / 2);
+    else if (recommendedKw <= 10) grossCost = p5 + (recommendedKw - 5) * ((p10 - p5) / 5);
+    else grossCost = recommendedKw * (p10 / 10);
 
     let subsidy = 0;
     if (propertyType === "residential") {
-      if (recommendedKw === 1) subsidy = 45000;
-      else if (recommendedKw === 2) subsidy = 90000;
-      else subsidy = 108000;
+      if (recommendedKw === 1) subsidy = tierSubsidy(1, 45000);
+      else if (recommendedKw === 2) subsidy = tierSubsidy(2, 90000);
+      else subsidy = tierSubsidy(3, 108000);
     }
 
     const netCost = Math.max(0, grossCost - subsidy);
@@ -73,7 +90,7 @@ function Calculator({ onSelectQuote }) {
       paybackYears,
       panelCount
     };
-  }, [bill, roofArea, propertyType]);
+  }, [bill, roofArea, propertyType, tiers]);
 
   const loanCalc = useMemo(() => {
     const monthlyRate = 0.07 / 12;

@@ -6,6 +6,7 @@ import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import LazySection from "./components/LazySection";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { LanguageProvider } from "./context/LanguageContext";
+import { PricingProvider } from "./context/PricingContext";
 
 // Lazy-loaded Below-the-Fold Sections (Dramatically accelerates initial phone page load)
 const PMSuryaGharSection = lazy(() => import("./components/PMSuryaGharSection"));
@@ -26,6 +27,7 @@ const OffGridPage = lazy(() => import("./pages/OffGridPage"));
 const ElectronicsPage = lazy(() => import("./pages/ElectronicsPage"));
 const GalleryPage = lazy(() => import("./pages/GalleryPage"));
 const CertificatesPage = lazy(() => import("./pages/CertificatesPage"));
+const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 function AppContent() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
@@ -66,6 +68,7 @@ function AppContent() {
     if (path.includes("appliance") || path.includes("electronic") || hash === "#appliances" || hash === "#electronics") return "/appliances";
     if (path.includes("gallery") || hash === "#gallery") return "/gallery";
     if (path.includes("certificate") || hash === "#certificates") return "/certificates";
+    if (path.includes("admin") || hash === "#admin") return "/admin";
     return "/";
   };
 
@@ -79,7 +82,8 @@ function AppContent() {
       "/off-grid": "Off-Grid Solar & Aata Chakki Price List in Gorakhpur & UP | Satyarthi Solar",
       "/appliances": "Solar Smart Appliances & Electronics Showroom in Motiram Adda Gorakhpur | Satyarthi Solar",
       "/gallery": "Real Solar Installation Sites in Gorakhpur & Purvanchal | Satyarthi Solar",
-      "/certificates": "UPNEDA Empanelled Solar Vendor Certificates (Code: GKP2604066741) | Satyarthi Solar"
+      "/certificates": "UPNEDA Empanelled Solar Vendor Certificates (Code: GKP2604066741) | Satyarthi Solar",
+      "/admin": "Admin Portal | Satyarthi Solar Solution"
     };
 
     if (titles[currentRoute]) {
@@ -138,7 +142,7 @@ function AppContent() {
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 text-slate-900 font-sans selection:bg-blue-600 selection:text-white flex flex-col justify-between pb-14 sm:pb-0">
       {/* Persistent Global Navigation Panel across Every Window (Desktop + 1-Tap Mobile Strip) */}
       <Navbar 
-        onOpenAdmin={() => setIsAdminOpen(true)} 
+        onOpenAdmin={() => navigateTo("/admin")} 
         onNavigate={navigateTo}
         onOpenCalculator={() => setIsCalculatorOpen(true)}
         currentRoute={currentRoute}
@@ -152,39 +156,41 @@ function AppContent() {
           </div>
         }
       >
-        {currentRoute === "/on-grid" ? (
+        {currentRoute === "/admin" ? (
+          <AdminPage onNavigateHome={() => navigateTo("/")} />
+        ) : currentRoute === "/on-grid" ? (
           <OnGridPage 
             onNavigateHome={() => navigateTo("/")}
             onNavigate={navigateTo}
-            onOpenAdmin={() => setIsAdminOpen(true)}
+            onOpenAdmin={() => navigateTo("/admin")}
             onOpenCalculator={() => setIsCalculatorOpen(true)}
           />
         ) : currentRoute === "/off-grid" ? (
           <OffGridPage 
             onNavigateHome={() => navigateTo("/")}
             onNavigate={navigateTo}
-            onOpenAdmin={() => setIsAdminOpen(true)}
+            onOpenAdmin={() => navigateTo("/admin")}
             onOpenCalculator={() => setIsCalculatorOpen(true)}
           />
         ) : currentRoute === "/appliances" || currentRoute === "/electronics" ? (
           <ElectronicsPage 
             onNavigateHome={() => navigateTo("/")}
             onNavigate={navigateTo}
-            onOpenAdmin={() => setIsAdminOpen(true)}
+            onOpenAdmin={() => navigateTo("/admin")}
             onOpenCalculator={() => setIsCalculatorOpen(true)}
           />
         ) : currentRoute === "/gallery" ? (
           <GalleryPage 
             onNavigateHome={() => navigateTo("/")}
             onNavigate={navigateTo}
-            onOpenAdmin={() => setIsAdminOpen(true)}
+            onOpenAdmin={() => navigateTo("/admin")}
             onOpenCalculator={() => setIsCalculatorOpen(true)}
           />
         ) : currentRoute === "/certificates" ? (
           <CertificatesPage 
             onNavigateHome={() => navigateTo("/")}
             onNavigate={navigateTo}
-            onOpenAdmin={() => setIsAdminOpen(true)}
+            onOpenAdmin={() => navigateTo("/admin")}
             onOpenCalculator={() => setIsCalculatorOpen(true)}
           />
         ) : (
@@ -257,7 +263,7 @@ function AppContent() {
               <LazySection minHeight="160px">
                 <Suspense fallback={<div className="min-h-[160px]" />}>
                   <Footer 
-                    onOpenAdmin={() => setIsAdminOpen(true)} 
+                    onOpenAdmin={() => navigateTo("/admin")} 
                     onNavigate={navigateTo}
                   />
                 </Suspense>
@@ -306,7 +312,9 @@ function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-        <AppContent />
+        <PricingProvider>
+          <AppContent />
+        </PricingProvider>
       </LanguageProvider>
     </ErrorBoundary>
   );

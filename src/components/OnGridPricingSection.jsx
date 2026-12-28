@@ -1,5 +1,6 @@
 import { businessData } from "../data/businessData";
-import { Sun, MessageCircle, CheckCircle2, ShieldCheck, Zap, Landmark, Award } from "lucide-react";
+import { usePricing } from "../context/PricingContext";
+import { Sun, MessageCircle, CheckCircle2, ShieldCheck, Zap, Landmark, Award, Tag } from "lucide-react";
 
 const INCLUSIONS = [
   {
@@ -25,7 +26,7 @@ const INCLUSIONS = [
 ];
 
 export default function OnGridPricingSection() {
-  const { tiers } = businessData.subsidyData;
+  const { tiers, offer } = usePricing();
 
   const handleQuote = (tier) => {
     const text = `Hello Er. Satyaprakash, I checked the ${tier.capacity} On-Grid Solar price (Gross ₹${tier.approxSystemCost.toLocaleString()}, Est. Net ₹${tier.netPayable.toLocaleString()}) on your homepage. Please share a site survey & quotation.`;
@@ -57,6 +58,28 @@ export default function OnGridPricingSection() {
             Valid till 31 March 2027
           </span>
         </div>
+
+        {offer?.enabled && offer?.title && (
+          <div className="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                <Tag className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="inline-block text-[10px] font-black uppercase tracking-wider bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">
+                  {offer.badge || "Special Offer"}
+                </span>
+                <h3 className="text-sm sm:text-base font-black text-slate-900 mt-1">{offer.title}</h3>
+                {offer.description && <p className="text-xs text-slate-700 mt-0.5">{offer.description}</p>}
+              </div>
+            </div>
+            {offer.validTill && (
+              <span className="text-xs font-bold text-amber-950 bg-white border border-amber-300 px-3 py-1.5 rounded-xl shrink-0">
+                Valid till: {offer.validTill}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* 5-Card Pricing Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">

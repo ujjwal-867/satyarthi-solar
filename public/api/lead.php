@@ -192,7 +192,7 @@ if (!empty(DB_USER) && !empty(DB_NAME)) {
 // ==============================================================================
 if (defined('NOTIFICATION_EMAIL') && !empty(NOTIFICATION_EMAIL)) {
     $to = NOTIFICATION_EMAIL;
-    $subject = "☀️ New Solar Lead: " . $lead['name'] . " (" . $lead['location'] . ")";
+    $subject = "☀️ New Quote / Free Site Visit: " . $lead['name'] . " (" . $lead['location'] . ")";
     $body = "New Solar & Electronics Inquiry from Website:\n\n"
           . "Name: " . $lead['name'] . "\n"
           . "Phone: " . $lead['phone'] . "\n"

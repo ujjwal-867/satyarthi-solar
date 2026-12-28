@@ -97,6 +97,16 @@ const routes = [
         <h1>Official Government &amp; Dealership Certificates</h1>
         <p>UPNEDA Empanelment Vendor Code: GKP2604066741 | GSTIN: 09JCNPS2666N1ZE | MSME Udyam: UDYAM-UP-32-0049022 | Authorized Dealer Certificates.</p>
       </main>`
+  },
+  {
+    route: "/admin",
+    title: "Admin Portal | Satyarthi Solar Solution",
+    description: "Staff and admin portal for managing leads, solar prices, and offers.",
+    bodyHtml: `
+      <main style="font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#0f172a;line-height:1.6;">
+        <h1>Satyarthi Solar Admin Portal</h1>
+        <p>Please enable JavaScript to sign in and manage quotes, site visits, solar pricing, and offers.</p>
+      </main>`
   }
 ];
 
