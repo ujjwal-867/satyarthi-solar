@@ -7,23 +7,38 @@ import {
   MessageCircle, 
   Phone, 
   HelpCircle, 
-  MapPin, 
-  Zap, 
   RotateCcw, 
   CheckCircle2, 
   Sun,
   ShieldCheck,
   ChevronRight,
-  ExternalLink
+  CalendarCheck2,
+  Loader2,
+  AlertCircle
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { usePricing } from "../context/PricingContext";
+
+const formatINR = (num) => Number(num || 0).toLocaleString("en-IN");
 
 export function AIChatbot() {
   const { lang } = useLanguage();
+  const { tiers } = usePricing();
   const [isOpen, setIsOpen] = useState(false);
   const [inputMessage, setInputMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
+  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [bookingSubmitting, setBookingSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState("");
+  const [bookingForm, setBookingForm] = useState({
+    name: "",
+    phone: "",
+    location: "Gorakhpur",
+    service: "Free Site Survey (PM Surya Ghar On-Grid)",
+    bill: "",
+    website: "" // honeypot
+  });
   const messagesEndRef = useRef(null);
 
   // Quick Basic FAQs
@@ -70,10 +85,10 @@ export function AIChatbot() {
       time: "Just now",
       text: "नमस्ते! I am **Surya Mitra AI (सूर्य साथी)**, the official solar assistant of **Satyarthi Solar Solution & Electronics**, Gorakhpur.\n\nI can help you calculate solar subsidies, system costs, home appliances, or book a **100% Free Site Survey**.",
       quickReplies: [
+        "📅 Book Free Visit",
         "3kW Subsidy?",
         "Home Appliances",
-        "Solar Aata Chakki",
-        "Google Maps Location"
+        "Solar Aata Chakki"
       ]
     }
   ]);
@@ -87,7 +102,7 @@ export function AIChatbot() {
       scrollToBottom();
       setHasUnread(false);
     }
-  }, [isOpen, messages, isTyping]);
+  }, [isOpen, messages, isTyping, showBookingForm]);
 
   // AI Response Generator
   const generateResponse = (query) => {
@@ -95,8 +110,11 @@ export function AIChatbot() {
 
     // 1. Subsidy / PM Surya Ghar / 3kW / 2kW / 1kW
     if (q.includes("subsidy") || q.includes("subcidy") || q.includes("अनुदान") || q.includes("surya ghar") || q.includes("3kw") || q.includes("3 kw") || q.includes("1kw") || q.includes("2kw")) {
+      const t1 = tiers[0] || businessData.subsidyData.tiers[0];
+      const t2 = tiers[1] || businessData.subsidyData.tiers[1];
+      const t3 = tiers[2] || businessData.subsidyData.tiers[2];
       return {
-        text: `**PM Surya Ghar: Muft Bijli Yojana (आधिकारिक नई दरें व सब्सिडी):**\n\n• **1 kW On-Grid:** ₹85,000 से शुरू | कुल सब्सिडी ₹45,000 ➔ **नेट लागत मात्र ₹40,000***\n• **2 kW On-Grid:** ₹1,40,000 से शुरू | कुल सब्सिडी ₹90,000 ➔ **नेट लागत मात्र ₹50,000***\n• **3 kW On-Grid:** ₹1,90,000 से शुरू | कुल सब्सिडी ₹1,08,000 (अधिकतम) ➔ **नेट लागत मात्र ₹82,000***\n\n• **आसान बैंक लोन:** 6-7% न्यूनतम ब्याज दर पर आसान EMI (₹650 - ₹1,800/माह)।\n• **मासिक बचत:** हर महीने ₹1,200 से ₹4,500 की सीधी बिजली बिल बचत!`,
+        text: `**PM Surya Ghar: Muft Bijli Yojana (आधिकारिक नई दरें व सब्सिडी):**\n\n• **1 kW On-Grid:** ₹${formatINR(t1.totalCost)} से शुरू | कुल सब्सिडी ₹${formatINR(t1.totalSubsidy)} ➔ **नेट लागत मात्र ₹${formatINR(t1.netCost)}***\n• **2 kW On-Grid:** ₹${formatINR(t2.totalCost)} से शुरू | कुल सब्सिडी ₹${formatINR(t2.totalSubsidy)} ➔ **नेट लागत मात्र ₹${formatINR(t2.netCost)}***\n• **3 kW On-Grid:** ₹${formatINR(t3.totalCost)} से शुरू | कुल सब्सिडी ₹${formatINR(t3.totalSubsidy)} (अधिकतम) ➔ **नेट लागत मात्र ₹${formatINR(t3.netCost)}***\n\n• **आसान बैंक लोन:** 6-7% न्यूनतम ब्याज दर पर आसान EMI (₹650 - ₹1,800/माह)।\n• **मासिक बचत:** हर महीने ₹1,200 से ₹4,500 की सीधी बिजली बिल बचत!`,
         action: {
           label: "View Rates & Subsidy | दरें देखें",
           url: "/on-grid"
@@ -106,8 +124,10 @@ export function AIChatbot() {
 
     // 2. 5kW / 10kW / Commercial Cost & Savings
     if (q.includes("5kw") || q.includes("5 kw") || q.includes("10kw") || q.includes("commercial") || q.includes("cost") || q.includes("saving") || q.includes("खर्च") || q.includes("बचत") || q.includes("price") || q.includes("रेट")) {
+      const t5 = tiers[3] || businessData.subsidyData.tiers[3];
+      const t10 = tiers[4] || businessData.subsidyData.tiers[4];
       return {
-        text: `**5 kW एवं 10 kW On-Grid Solar (आधिकारिक नई विशेष दर):**\n\n• **5 kW System:** नई विशेष दर **₹3,00,000** (सब्सिडी के बाद नेट लागत ₹1,92,000*) — बड़े घरों एवं 1.5 टन एसी के लिए आदर्श। मासिक बचत ~₹7,500!\n• **10 kW System:** नई विशेष दर **₹6,00,000** (सब्सिडी के बाद नेट लागत ₹4,92,000*) — स्कूल, अस्पताल, शोरूम एवं व्यावसायिक प्रतिष्ठानों हेतु। मासिक बचत ~₹15,000+!\n• **Tax Benefit:** व्यावसायिक प्रतिष्ठानों हेतु 40% टैक्स डिप्रिसिएशन लाभ उपलब्ध।\n• **वारंटी:** 25 साल की पैनल परफॉर्मेंस वारंटी + 5 साल की फ्री ऑन-साइट सर्विस।`,
+        text: `**5 kW एवं 10 kW On-Grid Solar (आधिकारिक नई विशेष दर):**\n\n• **5 kW System:** नई विशेष दर **₹${formatINR(t5.totalCost)}** (सब्सिडी के बाद नेट लागत ₹${formatINR(t5.netCost)}*) — बड़े घरों एवं 1.5 टन एसी के लिए आदर्श। मासिक बचत ~₹7,500!\n• **10 kW System:** नई विशेष दर **₹${formatINR(t10.totalCost)}** (सब्सिडी के बाद नेट लागत ₹${formatINR(t10.netCost)}*) — स्कूल, अस्पताल, शोरूम एवं व्यावसायिक प्रतिष्ठानों हेतु। मासिक बचत ~₹15,000+!\n• **Tax Benefit:** व्यावसायिक प्रतिष्ठानों हेतु 40% टैक्स डिप्रिसिएशन लाभ उपलब्ध।\n• **वारंटी:** 25 साल की पैनल परफॉर्मेंस वारंटी + 5 साल की फ्री ऑन-साइट सर्विस।`,
         action: {
           label: "Inquire on WhatsApp",
           url: `https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent("Hello Er. Satyaprakash, please share customized quotation for 5kW/10kW solar system.")}`
@@ -171,13 +191,10 @@ export function AIChatbot() {
     }
 
     // 8. Survey / Booking
-    if (q.includes("survey") || q.includes("book") || q.includes("site visit") || q.includes("quote") || q.includes("survey book")) {
+    if (q.includes("survey") || q.includes("book") || q.includes("visit") || q.includes("quote") || q.includes("विजिट") || q.includes("सर्वे")) {
       return {
-        text: `📋 **Book a 100% Free Site Survey:**\n\nOur certified solar engineers will visit your roof, perform precision 3D shadow analysis, check your electricity meter connection, and calculate your exact subsidy.\n\n👉 Simply scroll to the **Contact Form** or message us directly with your Address & Phone Number!`,
-        action: {
-          label: "Go to Contact Form",
-          url: "#contact"
-        }
+        openBooking: true,
+        text: `📅 **Book a 100% Free Site Visit & Roof Survey:**\n\nOur solar engineer will inspect your roof, check shadow & meter load, and give you an exact subsidy & cost estimate.\n\nFill your details below to book instantly (saved to our Admin Portal & emailed to our team):`
       };
     }
 
@@ -216,11 +233,91 @@ export function AIChatbot() {
         action: botResponse.action
       };
       setMessages((prev) => [...prev, newBotMsg]);
+      if (botResponse.openBooking) {
+        setBookingError("");
+        setShowBookingForm(true);
+      }
       setIsTyping(false);
-    }, 600);
+    }, 500);
+  };
+
+  const handleBookingSubmit = async (e) => {
+    e.preventDefault();
+    setBookingError("");
+
+    const cleanName = bookingForm.name.trim();
+    const digitsOnly = bookingForm.phone.replace(/\D/g, "").slice(-10);
+    if (!cleanName || digitsOnly.length !== 10 || !/^[6-9]\d{9}$/.test(digitsOnly)) {
+      setBookingError("Please enter your name and a valid 10-digit Indian mobile number.");
+      return;
+    }
+
+    setBookingSubmitting(true);
+    try {
+      const response = await fetch("/api/lead.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          phone: digitsOnly,
+          location: bookingForm.location.trim() || "Gorakhpur",
+          service: bookingForm.service,
+          bill: bookingForm.bill.trim(),
+          message: "Booked Free Site Visit / Survey via Surya Mitra AI Help Desk",
+          website: bookingForm.website
+        })
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Could not submit booking right now.");
+      }
+
+      const waText = [
+        "*Free Site Visit / Survey Booking (Help Desk)*",
+        `Ref ID: ${result.leadId || "NEW"}`,
+        `Name: ${cleanName}`,
+        `Mobile: ${digitsOnly}`,
+        `Location: ${bookingForm.location.trim() || "Gorakhpur"}`,
+        `Service: ${bookingForm.service}`,
+        bookingForm.bill.trim() ? `Monthly Bill: ₹${bookingForm.bill.trim()}` : null
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      setShowBookingForm(false);
+      setBookingForm({
+        name: "",
+        phone: "",
+        location: "Gorakhpur",
+        service: "Free Site Survey (PM Surya Ghar On-Grid)",
+        bill: "",
+        website: ""
+      });
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: "msg-" + Date.now(),
+          sender: "bot",
+          time: "Just now",
+          text: `✅ **Free Site Visit Booked!**\n\n• **Ref ID:** ${result.leadId || "Confirmed"}\n• **Name:** ${cleanName} (+91 ${digitsOnly})\n• **Location:** ${bookingForm.location.trim() || "Gorakhpur"}\n\nYour request has been saved to our Admin Portal and emailed to our engineering team. Tap below to also send it directly on WhatsApp:`,
+          action: {
+            label: "Send Booking on WhatsApp (+91 8112991941)",
+            url: `https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent(waText)}`
+          }
+        }
+      ]);
+    } catch (err) {
+      setBookingError(err.message || "Network error. Please tap WhatsApp or Call below.");
+    } finally {
+      setBookingSubmitting(false);
+    }
   };
 
   const handleResetChat = () => {
+    setShowBookingForm(false);
+    setBookingError("");
     setMessages([
       {
         id: "msg-1",
@@ -228,10 +325,10 @@ export function AIChatbot() {
         time: "Just now",
         text: "Conversation reset! How can I assist you with your solar or appliances inquiry today?",
         quickReplies: [
-          "💰 3kW Subsidy?",
-          "❄️ Home Appliances",
-          "🌾 Solar Aata Chakki",
-          "📍 Google Maps Location"
+          "📅 Book Free Visit",
+          "3kW Subsidy?",
+          "Home Appliances",
+          "Solar Aata Chakki"
         ]
       }
     ]);
@@ -321,6 +418,17 @@ export function AIChatbot() {
 
           {/* Quick FAQ Strip Header */}
           <div className="bg-slate-100 border-b border-slate-200 p-2 overflow-x-auto scrollbar-none flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setBookingError("");
+                setShowBookingForm(true);
+              }}
+              className="text-[11px] font-black bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-full transition shrink-0 shadow-xs inline-flex items-center gap-1 cursor-pointer"
+            >
+              <CalendarCheck2 className="w-3 h-3" />
+              <span>Book Free Visit</span>
+            </button>
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-1 shrink-0 flex items-center gap-1">
               <HelpCircle className="w-3 h-3 text-blue-600" />
               FAQs:
@@ -397,6 +505,127 @@ export function AIChatbot() {
                 )}
               </div>
             ))}
+
+            {/* Inline Free Site Visit / Survey Booking Card */}
+            {showBookingForm && (
+              <form
+                onSubmit={handleBookingSubmit}
+                className="bg-white rounded-2xl p-3.5 border-2 border-blue-200 shadow-md space-y-2.5"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-black text-blue-950">
+                    <CalendarCheck2 className="w-4 h-4 text-emerald-600" />
+                    <span>Book Free Site Visit / Survey</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowBookingForm(false)}
+                    className="text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+                    aria-label="Close booking form"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {bookingError && (
+                  <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-2 text-[11px] font-semibold flex items-start gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p>{bookingError}</p>
+                      <div className="flex flex-wrap gap-2">
+                        <a
+                          href={`https://wa.me/91${businessData.whatsapp[0]}?text=${encodeURIComponent(`Hello Satyarthi Solar, please book a Free Site Visit for ${bookingForm.name || "me"} (${bookingForm.phone || ""}) at ${bookingForm.location || "Gorakhpur"}.`)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline text-emerald-700 font-bold"
+                        >
+                          Book on WhatsApp
+                        </a>
+                        <a href={`tel:${businessData.whatsapp[0]}`} className="underline text-blue-800 font-bold">
+                          Call +91 {businessData.whatsapp[0]}
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <input
+                  type="text"
+                  required
+                  value={bookingForm.name}
+                  onChange={(e) => setBookingForm({ ...bookingForm, name: e.target.value })}
+                  placeholder="Your Full Name *"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                />
+
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="tel"
+                    required
+                    maxLength={10}
+                    value={bookingForm.phone}
+                    onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })}
+                    placeholder="10-digit Mobile *"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                  />
+                  <input
+                    type="text"
+                    value={bookingForm.location}
+                    onChange={(e) => setBookingForm({ ...bookingForm, location: e.target.value })}
+                    placeholder="City / Village"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                  />
+                </div>
+
+                <select
+                  value={bookingForm.service}
+                  onChange={(e) => setBookingForm({ ...bookingForm, service: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                >
+                  <option value="Free Site Survey (PM Surya Ghar On-Grid)">Free Site Survey (PM Surya Ghar On-Grid)</option>
+                  <option value="Commercial / School / Hospital Solar">Commercial / School / Hospital Solar</option>
+                  <option value="Off-Grid / Solar Aata Chakki">Off-Grid / Solar Aata Chakki</option>
+                  <option value="Home Appliances Inquiry">Home Appliances Inquiry</option>
+                </select>
+
+                <input
+                  type="text"
+                  value={bookingForm.bill}
+                  onChange={(e) => setBookingForm({ ...bookingForm, bill: e.target.value })}
+                  placeholder="Monthly Electricity Bill in ₹ (Optional)"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                />
+
+                {/* Honeypot */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={bookingForm.website}
+                  onChange={(e) => setBookingForm({ ...bookingForm, website: e.target.value })}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
+                <button
+                  type="submit"
+                  disabled={bookingSubmitting}
+                  className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-black py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                  {bookingSubmitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Booking Visit...</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Confirm Free Site Visit</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
 
             {/* Typing Indicator */}
             {isTyping && (
