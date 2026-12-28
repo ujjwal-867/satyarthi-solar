@@ -20,7 +20,6 @@ const Footer = lazy(() => import("./components/Footer"));
 const AIChatbot = lazy(() => import("./components/AIChatbot"));
 
 // Lazy-loaded Modals & Independent Portal Pages for Fast Initial Mobile Load
-const AdminModal = lazy(() => import("./components/AdminModal"));
 const CalculatorModal = lazy(() => import("./components/CalculatorModal"));
 const OnGridPage = lazy(() => import("./pages/OnGridPage"));
 const OffGridPage = lazy(() => import("./pages/OffGridPage"));
@@ -30,7 +29,6 @@ const CertificatesPage = lazy(() => import("./pages/CertificatesPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 function AppContent() {
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
   const [prefilledQuote, setPrefilledQuote] = useState(null);
   const [loadChatbot, setLoadChatbot] = useState(false);
@@ -293,13 +291,6 @@ function AppContent() {
                 setIsCalculatorOpen(false);
                 navigateTo("/#contact");
               }}
-            />
-          )}
-
-          {isAdminOpen && (
-            <AdminModal 
-              isOpen={isAdminOpen} 
-              onClose={() => setIsAdminOpen(false)} 
             />
           )}
         </ErrorBoundary>
