@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { businessData } from "../data/businessData";
 import { 
   Phone, 
@@ -98,7 +97,7 @@ function Navbar({
     <header
       className={`fixed top-0 inset-x-0 z-50 w-full max-w-full overflow-x-clip transition-all duration-300 ${
         useLightNavbar
-          ? "bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+          ? "bg-white border-b border-slate-200/90 shadow-xs"
           : "bg-gradient-to-b from-[#0a1e3b]/85 via-[#0a1e3b]/45 to-transparent border-b border-transparent"
       }`}
     >
@@ -151,18 +150,17 @@ function Navbar({
             {navLinks.map((link, idx) => {
               const active = isRouteActive(link.route);
               return (
-                <motion.button
+                <button
                   key={idx}
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.97 }}
+                  type="button"
                   onClick={() => handleNavClick(link)}
-                  className={`relative px-3 py-2 rounded-xl transition cursor-pointer flex items-center leading-tight group overflow-hidden whitespace-nowrap ${
+                  className={`relative px-3 py-2 rounded-xl transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer flex items-center leading-tight group overflow-hidden whitespace-nowrap ${
                     useLightNavbar
                       ? active
                         ? "bg-blue-50 text-blue-700 font-bold border border-blue-200/80 shadow-2xs"
                         : "text-slate-800 hover:text-blue-700 hover:bg-slate-50 font-semibold"
                       : active
-                      ? "bg-white/15 text-white font-bold border border-white/25 backdrop-blur-sm"
+                      ? "bg-white/20 text-white font-bold border border-white/25"
                       : "text-white/90 hover:text-white hover:bg-white/10 font-semibold"
                   }`}
                 >
@@ -174,27 +172,24 @@ function Navbar({
                   } ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`} />
-                </motion.button>
+                </button>
               );
             })}
           </nav>
 
           {/* Action CTAs: Solar Calculator & Get Quote */}
           <div className="hidden sm:flex items-center gap-2 shrink-0">
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.02, y: -1 }}
-              whileTap={{ scale: 0.97 }}
               onClick={onOpenCalculator}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-xl transition shadow-xs cursor-pointer border border-blue-500 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-xl transition-all duration-150 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.97] shadow-xs cursor-pointer border border-blue-500 whitespace-nowrap"
             >
               <Calculator className="w-3.5 h-3.5 text-white shrink-0" />
               <span>Calculator</span>
-            </motion.button>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02, y: -1 }}
-              whileTap={{ scale: 0.97 }}
+            <button
+              type="button"
               onClick={() => {
                 if (currentRoute !== "/" && onNavigate) {
                   onNavigate("/#contact");
@@ -203,11 +198,11 @@ function Navbar({
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0a1e3b] hover:bg-blue-900 px-3 py-2 rounded-xl transition shadow-md shadow-blue-950/20 cursor-pointer border border-blue-900 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0a1e3b] hover:bg-blue-900 px-3 py-2 rounded-xl transition-all duration-150 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.97] shadow-md shadow-blue-950/20 cursor-pointer border border-blue-900 whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5 text-sky-300 shrink-0" />
               <span>Get Quote</span>
-            </motion.button>
+            </button>
           </div>
 
           {/* Mobile Right Controls: Compact so Brand Name stays on 1 Line */}

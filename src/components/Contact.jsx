@@ -236,7 +236,7 @@ function Contact({ prefilledData }) {
             {/* Quick Contact 3D Bento Card */}
             <motion.div
               whileHover={{ y: -2 }}
-              className="relative bg-white border border-slate-200 hover:border-blue-400 rounded-3xl p-5 sm:p-7 backdrop-blur-md space-y-4 shadow-xl transition-all duration-300 group overflow-hidden"
+              className="relative bg-white border border-slate-200 hover:border-blue-400 rounded-3xl p-5 sm:p-7 space-y-4 shadow-lg transition-all duration-200 group overflow-hidden"
             >
               <div className="relative z-10 flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>

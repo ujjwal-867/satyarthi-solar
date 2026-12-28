@@ -22,9 +22,9 @@ function Hero({ onOpenCalculator }) {
           fetchPriority="high"
           loading="eager"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center filter brightness-75 contrast-105"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1e3b]/95 via-[#0a1e3b]/80 to-[#0a1e3b]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1e3b]/95 via-[#0a1e3b]/85 to-[#0a1e3b]/65" />
       </div>
 
       {/* 2-Column Hero: Text on Left, Larger Engineer Photo on Right */}
