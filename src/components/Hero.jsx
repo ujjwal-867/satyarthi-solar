@@ -98,7 +98,7 @@ function Hero({ onOpenCalculator }) {
                 onClick={() => {
                   if (onOpenCalculator) onOpenCalculator();
                 }}
-                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-2xl border border-white/25 transition cursor-pointer text-sm"
+                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3 rounded-2xl border border-white/25 transition cursor-pointer text-sm toggle-squash"
               >
                 <Calculator className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>Solar Calculator</span>
@@ -106,7 +106,7 @@ function Hero({ onOpenCalculator }) {
 
               <a
                 href={`tel:${businessData.phone[0]}`}
-                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 rounded-2xl border border-white/25 transition text-sm"
+                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-3 rounded-2xl border border-white/25 transition text-sm toggle-squash"
               >
                 <Phone className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>+91 {businessData.phone[0]}</span>

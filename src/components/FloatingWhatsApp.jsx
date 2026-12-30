@@ -17,7 +17,7 @@ function FloatingWhatsApp() {
           href={whatsappHref}
           target="_blank"
           rel="noreferrer"
-          className="group relative flex items-center justify-center w-13 h-13 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white cursor-pointer"
+          className="group relative flex items-center justify-center w-13 h-13 bg-[#25D366] hover:bg-[#20ba59] text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-300 border-2 border-white cursor-pointer toggle-squash"
           aria-label="Chat on WhatsApp"
           title="WhatsApp 24×7"
         >

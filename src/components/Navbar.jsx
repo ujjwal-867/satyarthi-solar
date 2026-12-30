@@ -211,7 +211,7 @@ function Navbar({
             <button
               type="button"
               onClick={onOpenCalculator}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-xl transition-all duration-150 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.97] shadow-xs cursor-pointer border border-blue-500 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-xl transition-all duration-150 hover:scale-[1.02] hover:-translate-y-0.5 shadow-xs cursor-pointer border border-blue-500 whitespace-nowrap toggle-squash"
             >
               <Calculator className="w-3.5 h-3.5 text-white shrink-0" />
               <span>Calculator</span>
@@ -227,7 +227,7 @@ function Navbar({
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0a1e3b] hover:bg-blue-900 px-3 py-2 rounded-xl transition-all duration-150 hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.97] shadow-md shadow-blue-950/20 cursor-pointer border border-blue-900 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0a1e3b] hover:bg-blue-900 px-3 py-2 rounded-xl transition-all duration-150 hover:scale-[1.02] hover:-translate-y-0.5 shadow-md shadow-blue-950/20 cursor-pointer border border-blue-900 whitespace-nowrap toggle-squash"
             >
               <FileText className="w-3.5 h-3.5 text-sky-300 shrink-0" />
               <span>Get Quote</span>
@@ -247,7 +247,7 @@ function Navbar({
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-1.5 sm:p-2 rounded-xl transition border ${
+              className={`p-1.5 sm:p-2 rounded-xl transition border toggle-squash ${
                 useLightNavbar
                   ? "text-slate-700 hover:bg-slate-100 border-slate-200/80"
                   : "text-white hover:bg-white/15 border-white/25"

@@ -187,7 +187,7 @@ function Calculator({ onSelectQuote }) {
                       key={item.id}
                       type="button"
                       onClick={() => setPropertyType(item.id)}
-                      className={`py-2 px-2 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`py-2 px-2 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer toggle-squash ${
                         active
                           ? "bg-blue-600 text-white border-blue-600 shadow-xs"
                           : "bg-white border-slate-200 text-slate-700 hover:border-blue-400"
@@ -301,7 +301,7 @@ function Calculator({ onSelectQuote }) {
               <button
                 type="button"
                 onClick={() => setCalcMode("subsidy")}
-                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer toggle-squash ${
                   calcMode === "subsidy"
                     ? "bg-white text-slate-900 shadow-xs border border-slate-200"
                     : "text-slate-600 hover:text-slate-900"
@@ -313,7 +313,7 @@ function Calculator({ onSelectQuote }) {
               <button
                 type="button"
                 onClick={() => setCalcMode("loan")}
-                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer toggle-squash ${
                   calcMode === "loan"
                     ? "bg-blue-600 text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -348,7 +348,7 @@ function Calculator({ onSelectQuote }) {
                       key={yrs}
                       type="button"
                       onClick={() => setLoanTenure(yrs)}
-                      className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
+                      className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border toggle-squash ${
                         loanTenure === yrs
                           ? "bg-blue-600 text-white border-blue-600"
                           : "bg-white text-slate-700 border-slate-200"
