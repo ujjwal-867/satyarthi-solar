@@ -172,7 +172,7 @@ function Navbar({
                 width: `${pillStyle.width}px`,
                 opacity: pillStyle.opacity
               }}
-              className={`absolute top-0 bottom-0 left-0 rounded-xl pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute top-0 bottom-0 left-0 rounded-xl pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 useLightNavbar
                   ? "bg-blue-50 border border-blue-200/80 shadow-2xs"
                   : "bg-white/20 border border-white/25"

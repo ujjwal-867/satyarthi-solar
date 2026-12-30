@@ -726,7 +726,7 @@ export default function AdminPage({ onNavigateHome }) {
                     }`}
                   >
                     <span
-                      className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                      className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                         editableOffer.enabled ? "translate-x-5" : "translate-x-0"
                       }`}
                     />
