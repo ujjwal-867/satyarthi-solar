@@ -369,9 +369,9 @@ export function AIChatbot() {
         </button>
       </div>
 
-      {/* Expanded AI Chatbot Window */}
+      {/* Expanded AI Chatbot Window (Origin-Aware Menu from bottom-right trigger) */}
       {isOpen && (
-        <div className="fixed bottom-28 right-2.5 sm:bottom-24 sm:right-6 z-50 w-[95vw] sm:w-[410px] max-h-[75vh] sm:max-h-[80vh] h-[540px] sm:h-[580px] bg-white rounded-3xl shadow-2xl border border-slate-300/80 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="fixed bottom-28 right-2.5 sm:bottom-24 sm:right-6 z-50 w-[95vw] sm:w-[410px] max-h-[75vh] sm:max-h-[80vh] h-[540px] sm:h-[580px] bg-white rounded-3xl shadow-2xl border border-slate-300/80 flex flex-col overflow-hidden origin-menu-bottom-right">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0a1e3b] via-blue-950 to-slate-950 text-white p-4 flex items-center justify-between border-b border-slate-800">
@@ -610,19 +610,27 @@ export function AIChatbot() {
                 <button
                   type="submit"
                   disabled={bookingSubmitting}
-                  className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-black py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                  className="relative overflow-hidden w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-90 text-white font-black py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
                 >
-                  {bookingSubmitting ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Booking Visit...</span>
-                    </>
-                  ) : (
-                    <>
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Confirm Free Site Visit</span>
-                    </>
+                  {bookingSubmitting && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-1/2 bg-white/25 btn-progress-sweep"
+                    />
                   )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {bookingSubmitting ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Booking Visit...</span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Confirm Free Site Visit</span>
+                      </>
+                    )}
+                  </span>
                 </button>
               </form>
             )}

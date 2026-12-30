@@ -701,17 +701,25 @@ function Contact({ prefilledData }) {
                   ></textarea>
                 </div>
 
-                {/* Submit Button */}
+                {/* Submit Button (Button to Progress) */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#0a1e3b] hover:bg-blue-900 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-blue-950/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="relative overflow-hidden w-full bg-[#0a1e3b] hover:bg-blue-900 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-blue-950/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-90"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>
-                    {isSubmitting 
-                      ? "Submitting Inquiry..." 
-                      : "Submit Quote Request • निःशुल्क कोटेशन"}
+                  {isSubmitting && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-1/2 bg-sky-400/25 btn-progress-sweep"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <Send className={`w-4 h-4 ${isSubmitting ? "animate-pulse" : ""}`} />
+                    <span>
+                      {isSubmitting 
+                        ? "Saving & Emailing Request..." 
+                        : "Submit Quote Request • निःशुल्क कोटेशन"}
+                    </span>
                   </span>
                 </button>
 

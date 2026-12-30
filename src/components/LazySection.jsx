@@ -84,16 +84,20 @@ export default function LazySection({
       style={!shouldMount ? { minHeight } : undefined}
     >
       {shouldMount ? (
-        children
+        <div className="handoff-reveal">{children}</div>
       ) : (
         <div
           style={{ minHeight }}
-          className="w-full flex items-center justify-center p-8 bg-slate-50/40"
+          className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center gap-4"
           aria-hidden="true"
         >
-          <span className="text-xs font-medium text-slate-400">
-            Loading section...
-          </span>
+          <div className="h-5 w-40 rounded-full skeleton-shimmer" />
+          <div className="h-8 w-72 max-w-full rounded-xl skeleton-shimmer" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
+            <div className="h-32 rounded-2xl skeleton-shimmer" />
+            <div className="h-32 rounded-2xl skeleton-shimmer hidden sm:block" />
+            <div className="h-32 rounded-2xl skeleton-shimmer hidden sm:block" />
+          </div>
         </div>
       )}
     </div>

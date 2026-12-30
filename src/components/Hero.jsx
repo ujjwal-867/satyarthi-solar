@@ -1,9 +1,26 @@
+import { useRef } from "react";
 import { businessData } from "../data/businessData";
 import { ArrowRight, Phone, FileText, Calculator, ShieldCheck } from "lucide-react";
 
 const HERO_IMAGE = "/images/projects/mono-perc-array-closeup.webp";
 
 function Hero({ onOpenCalculator }) {
+  const magneticRef = useRef(null);
+
+  const handleMagneticMove = (e) => {
+    if (!magneticRef.current || window.matchMedia("(pointer: coarse)").matches) return;
+    const rect = magneticRef.current.getBoundingClientRect();
+    const dx = Math.max(-5, Math.min(5, ((e.clientX - rect.left) / rect.width - 0.5) * 10));
+    const dy = Math.max(-4, Math.min(4, ((e.clientY - rect.top) / rect.height - 0.5) * 8));
+    magneticRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleMagneticLeave = () => {
+    if (magneticRef.current) {
+      magneticRef.current.style.transform = "translate3d(0, 0, 0)";
+    }
+  };
+
   const scrollTo = (id) => {
     const el = document.querySelector(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -64,9 +81,12 @@ function Hero({ onOpenCalculator }) {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
+                ref={magneticRef}
                 type="button"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={handleMagneticLeave}
                 onClick={() => scrollTo("#contact")}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg transition cursor-pointer text-sm border border-blue-400/40"
+                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-2xl shadow-lg transition-transform duration-150 ease-out cursor-pointer text-sm border border-blue-400/40 will-change-transform"
               >
                 <FileText className="w-4 h-4 shrink-0" />
                 <span>Book Free Survey</span>

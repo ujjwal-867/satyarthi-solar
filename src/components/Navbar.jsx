@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { businessData } from "../data/businessData";
 import { 
   Phone, 
@@ -26,6 +26,9 @@ function Navbar({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navRef = useRef(null);
+  const tabRefs = useRef([]);
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 36);
@@ -36,6 +39,21 @@ function Navbar({
 
   const isLightPageTop = currentRoute === "/gallery" || currentRoute === "/certificates";
   const useLightNavbar = isScrolled || isLightPageTop || mobileMenuOpen;
+
+  // Tab Pill Glide: measure active desktop link and glide pill smoothly
+  useEffect(() => {
+    const activeIndex = navLinks.findIndex((l) => isRouteActive(l.route));
+    const el = tabRefs.current[activeIndex];
+    if (el && navRef.current) {
+      setPillStyle({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        opacity: 1
+      });
+    } else {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+    }
+  }, [currentRoute]);
 
   // Simultaneous English + Hindi Navigation Links across all windows (Compact to fit 1280px screens cleanly)
   const navLinks = [
@@ -145,33 +163,44 @@ function Navbar({
             </div>
           </button>
 
-          {/* Streamlined Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-1 text-sm font-semibold min-w-0">
+          {/* Streamlined Desktop Navigation Links with Tab Pill Glide */}
+          <nav ref={navRef} className="relative hidden xl:flex items-center gap-1 text-sm font-semibold min-w-0">
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                width: `${pillStyle.width}px`,
+                opacity: pillStyle.opacity
+              }}
+              className={`absolute top-0 bottom-0 left-0 rounded-xl pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                useLightNavbar
+                  ? "bg-blue-50 border border-blue-200/80 shadow-2xs"
+                  : "bg-white/20 border border-white/25"
+              }`}
+            />
             {navLinks.map((link, idx) => {
               const active = isRouteActive(link.route);
               return (
                 <button
                   key={idx}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
                   type="button"
                   onClick={() => handleNavClick(link)}
-                  className={`relative px-3 py-2 rounded-xl transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer flex items-center leading-tight group overflow-hidden whitespace-nowrap ${
+                  className={`relative z-10 px-3 py-2 rounded-xl transition-colors duration-150 cursor-pointer flex items-center leading-tight group whitespace-nowrap ${
                     useLightNavbar
                       ? active
-                        ? "bg-blue-50 text-blue-700 font-bold border border-blue-200/80 shadow-2xs"
-                        : "text-slate-800 hover:text-blue-700 hover:bg-slate-50 font-semibold"
+                        ? "text-blue-700 font-bold"
+                        : "text-slate-800 hover:text-blue-700 font-semibold"
                       : active
-                      ? "bg-white/20 text-white font-bold border border-white/25"
-                      : "text-white/90 hover:text-white hover:bg-white/10 font-semibold"
+                      ? "text-white font-bold"
+                      : "text-white/90 hover:text-white font-semibold"
                   }`}
                 >
                   <span className="text-xs 2xl:text-sm transition">
                     {link.en}
                   </span>
-                  <span className={`absolute bottom-0 inset-x-2 h-0.5 transition-transform duration-300 origin-center rounded-full ${
-                    useLightNavbar ? "bg-blue-600" : "bg-sky-300"
-                  } ${
-                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`} />
                 </button>
               );
             })}
@@ -232,9 +261,9 @@ function Navbar({
         </div>
       </div>
 
-      {/* Mobile Hamburger Drawer */}
+      {/* Mobile Hamburger Drawer (Origin-Aware Menu from top-right) */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 shadow-xl animate-fadeIn">
+        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 shadow-xl origin-menu-top-right">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link, idx) => {
               const active = isRouteActive(link.route);

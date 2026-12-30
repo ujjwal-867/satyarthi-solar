@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, ChevronLeft, ChevronRight, MapPin, ZoomIn, Camera } from "lucide-react";
 
 const GALLERY_ITEMS = [
@@ -48,8 +48,51 @@ const GALLERY_ITEMS = [
 
 export function BentoGallery() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const gridRef = useRef(null);
 
   const currentItem = lightboxIndex !== null ? GALLERY_ITEMS[lightboxIndex] : null;
+
+  // Subtle GPU-only scroll velocity tilt on desktop (resets to 0deg when idle)
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let lastY = window.scrollY;
+    let rafId = null;
+    let resetTimer = null;
+
+    const applyTilt = (deg) => {
+      if (gridRef.current) {
+        gridRef.current.style.transform = deg === 0 ? "perspective(1000px) rotateX(0deg)" : `perspective(1000px) rotateX(${deg}deg)`;
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        const dy = window.scrollY - lastY;
+        lastY = window.scrollY;
+        const clamped = Math.max(-1.6, Math.min(1.6, dy * 0.04));
+        applyTilt(Number(clamped.toFixed(2)));
+        rafId = null;
+
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => applyTilt(0), 140);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resetTimer) clearTimeout(resetTimer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -82,7 +125,10 @@ export function BentoGallery() {
         </div>
 
         {/* Compact 1-Page Grid (Fits comfortably inside a single viewport) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mt-4">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mt-4 transition-transform duration-200 ease-out will-change-transform"
+        >
           {GALLERY_ITEMS.map((item, idx) => (
             <button
               key={item.id}

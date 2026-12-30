@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Lock,
   Users,
@@ -34,6 +34,8 @@ export default function AdminPage({ onNavigateHome }) {
   const [leads, setLeads] = useState([]);
   const [statusFilter, setStatusFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const searchInputRef = useRef(null);
 
   // Pricing & Offer Editor State
   const [editableTiers, setEditableTiers] = useState(tiers);
@@ -428,14 +430,35 @@ export default function AdminPage({ onNavigateHome }) {
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2 flex-1">
-                    <div className="relative flex-1 min-w-[200px] max-w-xs">
-                      <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    {/* Search Expand */}
+                    <div
+                      className={`relative flex items-center overflow-hidden rounded-xl border border-slate-300 bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        searchExpanded || searchQuery ? "w-56 sm:w-64" : "w-9"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchExpanded(true);
+                          setTimeout(() => searchInputRef.current?.focus(), 60);
+                        }}
+                        aria-label="Expand search"
+                        className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-blue-700 shrink-0 cursor-pointer"
+                      >
+                        <Search className="w-4 h-4" />
+                      </button>
                       <input
+                        ref={searchInputRef}
                         type="text"
                         placeholder="Search name, phone, city..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-blue-600"
+                        onBlur={() => {
+                          if (!searchQuery.trim()) setSearchExpanded(false);
+                        }}
+                        className={`w-full pr-3 py-2 text-xs bg-transparent focus:outline-none transition-opacity duration-200 ${
+                          searchExpanded || searchQuery ? "opacity-100" : "opacity-0 pointer-events-none"
+                        }`}
                       />
                     </div>
                     <select
@@ -664,31 +687,51 @@ export default function AdminPage({ onNavigateHome }) {
                     type="button"
                     onClick={handleSavePricingAndOffer}
                     disabled={savingPricing}
-                    className="bg-[#0a1e3b] hover:bg-blue-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="relative overflow-hidden bg-[#0a1e3b] hover:bg-blue-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-90"
                   >
-                    <Save className="w-4 h-4" />
-                    <span>{savingPricing ? "Saving..." : "Save Offer"}</span>
+                    {savingPricing && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-1/2 bg-sky-400/25 btn-progress-sweep"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      <Save className="w-4 h-4" />
+                      <span>{savingPricing ? "Saving..." : "Save Offer"}</span>
+                    </span>
                   </button>
                 </div>
 
                 {saveNotice && (
-                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2">
+                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-2 handoff-reveal">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>{saveNotice}</span>
                   </div>
                 )}
 
-                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={Boolean(editableOffer.enabled)}
-                    onChange={(e) => setEditableOffer((prev) => ({ ...prev, enabled: e.target.checked }))}
-                    className="w-4 h-4 accent-blue-600"
-                  />
+                {/* Toggle Squash Switch */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={Boolean(editableOffer.enabled)}
+                  onClick={() => setEditableOffer((prev) => ({ ...prev, enabled: !prev.enabled }))}
+                  className="w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/80 transition"
+                >
                   <span className="text-sm font-bold text-slate-900">
                     Show Offer Banner Live on Website
                   </span>
-                </label>
+                  <span
+                    className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 toggle-squash ${
+                      editableOffer.enabled ? "bg-emerald-600" : "bg-slate-300"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                        editableOffer.enabled ? "translate-x-5" : "translate-x-0"
+                      }`}
+                    />
+                  </span>
+                </button>
 
                 <div className="space-y-3 text-xs">
                   <div>
